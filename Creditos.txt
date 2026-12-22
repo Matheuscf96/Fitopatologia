@@ -1,0 +1,11 @@
+FITOPATOLOGIA — A jornada de um cientista
+Música da abertura: Orchestral crescendo, nolhananas (Freesound, 2023).
+https://freesound.org/people/nolhananas/sounds/683770/
+Licença CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Áudio MP3 de prévia incorporado ao HTML para uso offline.
+Os níveis de prestígio, recursos e preços são regras fictícias do jogo, não preços de mercado ou critérios reais da premiação.
+
+Trilha Fazenda Santa Rita e motor: audio original sintetizado para o jogo (v0.8.1).
+
+Trilhas de tela inicial, departamento, sala de aula e efeito de virar folha: áudio original sintetizado para a versão 0.8.3.
+Imagens de inspeção: ilustrações didáticas em pixel art, sem escala.
