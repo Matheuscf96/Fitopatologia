@@ -166,7 +166,7 @@ function lensSwish(){if(muted||performance.now()-lastLensSwish<115)return;lastLe
 $('#sound').onclick=()=>{muted=!muted;if(openingAudio)openingAudio.muted=muted;syncFieldAudio();syncNewMusic();$('#sound').textContent=muted?'Som desligado':'Som ligado';if(muted){if(winAudio)winAudio.pause();if(audio)audio.suspend().catch(()=>{})}else{wakeAudio()}}
 function show(m,b,html,h){walking=false;c.style.touchAction=m==='inspection'?'none':'manipulation';if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
 function panel(m,b,html,h='Use o mouse ou Tab e Enter para escolher.'){show(m,b,'<section class="panel">'+html+'</section>',h)}
-function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.5 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
+function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.6 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
 function talk(b,who,lines,done){
  let j=0,clock,txt
  function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
@@ -342,6 +342,11 @@ function walk(dt){
  else if(route.length){let [a,b]=route.at(-1);dx=a-x;dy=b-y;if(Math.hypot(dx,dy)<=speed)route.pop()}
  let m=Math.hypot(dx,dy),f=autopilot?Math.min(speed/(m||1),1):speed/(m||1)
  const oldX=x,oldY=y;if(m){dir=Math.abs(dx)>Math.abs(dy)?(dx>0?3:1):(dy>0?0:2);if(ok(x+dx*f,y))x+=dx*f;if(ok(x,y+dy*f))y+=dy*f;step+=dt*.018}else step=0;walking=Math.hypot(x-oldX,y-oldY)>.01;if(!walking)step=0;
+ // Raphaella calls the player over from the corridor before the first class.
+ // This is a proximity event, independent of crossing the coffee-room doorway.
+ if(area===0&&walking&&!cafe&&!lessonStarted&&!lens&&inRect(x,y,[390,585,474,735])){
+  visited.add(1);coffee();return
+ }
  if(area===0&&walking&&crossCampusDoor(oldX,oldY))return
  let id=route.length?-1:rooms.findIndex((r,i)=>area===2&&i>=1&&i<=4?farmAccess(x,y,i):dist(x,y,r[1],r[2])<65||(r===gardenRoom&&dist(x,y,bergX,bergY)<92))
  if(id!==active){active=id;let el=$('#action');el.hidden=id<0;if(id>=0){el.textContent='E · '+rooms[id][0]}}
