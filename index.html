@@ -151,7 +151,7 @@ input[type=text],input:not([type]),textarea{font-size:max(16px,1em)}
 <script>
 const queuedImageSources=new Map();
 function gameImage(url){const im=new Image();queuedImageSources.set(im,url);return im}
-const imgs=["fp094_03.webp","fp094_04.webp","fp094_05.webp","fp094_06.webp","fp094_07.webp","fp094_08.webp","fp094_09.webp","fp094_10.webp","fp094_11.webp","fp094_12.webp","fp094_13.webp"].map(gameImage)
+const imgs=["fp095_departamento.webp","fp094_04.webp","fp094_05.webp","fp094_06.webp","fp094_07.webp","fp094_08.webp","fp094_09.webp","fp094_10.webp","fp094_11.webp","fp094_12.webp","fp094_13.webp"].map(gameImage)
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),ui=$('#ui'),hint=$('#hint')
 const fadeCanvas=$('#sceneFade'),fadeCtx=fadeCanvas.getContext('2d'),fadeOld=document.createElement('canvas');fadeOld.width=1536;fadeOld.height=1024;
 let fadeStart=null;
@@ -159,14 +159,18 @@ function beginSceneFade(){if(fadeStart!==null){fadeOld.getContext('2d').drawImag
 function drawSceneFade(now){if(fadeStart===null)return;let elapsed=Math.max(0,now-fadeStart);fadeCtx.clearRect(0,0,1536,1024);if(elapsed>=430){fadeStart=null;fadeCanvas.hidden=true;ui.inert=false;return}let alpha;if(elapsed<190){fadeCtx.drawImage(fadeOld,0,0);alpha=elapsed/190}else{alpha=1-(elapsed-190)/240}fadeCtx.fillStyle='rgba(0,0,0,'+alpha+')';fadeCtx.fillRect(0,0,1536,1024)}
 let mode='',scene=0,hero=0,nome='',x,y,dir,route=[],keys={},t0=0,active=-1,step=0,advance,audio,muted=false,visited=new Set(),fail=0
 function ping(f=520){if(muted)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),v=audio.createGain();o.type='triangle';o.frequency.value=f;o.connect(v);v.connect(audio.destination);v.gain.setValueAtTime(.07,audio.currentTime);v.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.18);o.start();o.stop(audio.currentTime+.19)}catch{}}
+// Original, quiet interface sounds; no additional audio files required.
+function dialogClick(){if(muted)return;try{wakeAudio();const t=audio.currentTime,o=audio.createOscillator(),v=audio.createGain();o.type='sine';o.frequency.setValueAtTime(780,t);o.frequency.exponentialRampToValueAtTime(510,t+.055);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(.028,t+.009);v.gain.exponentialRampToValueAtTime(.0001,t+.065);o.connect(v);v.connect(audio.destination);o.start(t);o.stop(t+.07)}catch{}}
+let lastLensSwish=-Infinity;
+function lensSwish(){if(muted||performance.now()-lastLensSwish<115)return;lastLensSwish=performance.now();try{wakeAudio();const t=audio.currentTime,d=.12,b=audio.createBuffer(1,Math.ceil(audio.sampleRate*d),audio.sampleRate),samples=b.getChannelData(0);let p=0;for(let i=0;i<samples.length;i++){p=.67*p+.33*(Math.random()*2-1);samples[i]=p}const n=audio.createBufferSource(),f=audio.createBiquadFilter(),v=audio.createGain();n.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(820,t);f.frequency.exponentialRampToValueAtTime(410,t+d);f.Q.value=.7;v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(.065,t+.028);v.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(f);f.connect(v);v.connect(audio.destination);n.start(t);n.stop(t+d)}catch{}}
 $('#sound').onclick=()=>{muted=!muted;if(openingAudio)openingAudio.muted=muted;syncFieldAudio();syncNewMusic();$('#sound').textContent=muted?'Som desligado':'Som ligado';if(muted){if(winAudio)winAudio.pause();if(audio)audio.suspend().catch(()=>{})}else{wakeAudio()}}
-function show(m,b,html,h){walking=false;if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
+function show(m,b,html,h){walking=false;c.style.touchAction=m==='inspection'?'none':'manipulation';if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
 function panel(m,b,html,h='Use o mouse ou Tab e Enter para escolher.'){show(m,b,'<section class="panel">'+html+'</section>',h)}
-function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.4 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
+function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.5 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
 function talk(b,who,lines,done){
  let j=0,clock,txt
  function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
- advance=()=>{ping();if(txt.textContent!==lines[j]){clock=-1e6;txt.textContent=lines[j];return}if(++j<lines.length)line();else done()};ui.querySelector('.talk').onclick=advance}
+ advance=()=>{dialogClick();if(txt.textContent!==lines[j]){clock=-1e6;txt.textContent=lines[j];return}if(++j<lines.length)line();else done()};ui.querySelector('.talk').onclick=advance}
  line();function type(){if(mode!=='talk'||txt!==$('#line'))return;txt.textContent=lines[j].slice(0,Math.floor((performance.now()-clock)/17));requestAnimationFrame(type)}type()
 }
 const trophyArt='fp094_14.webp';
@@ -185,10 +189,40 @@ function startStory(){chadReturning=false;chadReturnMoving=false;prestige=0;cash
 function choose(){panel('select',0,'<h2>Escolha seu personagem</h2>'+['Matheus','Amanda'].map((n,i)=>'<button class="hero" onclick="pick('+i+')"><span class="portrait" style="background-image:url('+imgs[3+i].src+')"></span>'+n+'</button>').join('')+'<p><label>Nome <input maxlength="16" id="name" autocomplete="off"></label></p><button onclick="begin()">Ir ao departamento ▶</button>','Escolha a aparência e edite o nome, se quiser.');pick(0);advance=begin}
 function pick(i){hero=i;document.querySelectorAll('.hero').forEach((e,j)=>e.classList.toggle('chosen',j===i));$('#name').value=['Matheus','Amanda'][i]}
 function begin(){started=true;updateCareerHUD();nome=$('#name').value.trim()||['Matheus','Amanda'][hero];x=750;y=865;dir=2;talk(1,'Prof. Bergamin',['Vamos lá, '+nome+'! Tenho um presente para você: o Fitodex. Nele você poderá consultar as doenças que encontrar durante sua jornada.','Você também receberá ligações de produtores que precisam de ajuda para resolver problemas fitopatológicos. Fique atento às ligações!','Para começar, você terá R$ 150 de auxílio para materiais. Veja seu dinheiro e seu prestígio no canto da tela. O laboratório tem uma seção de equipamentos.','A primeira aula com a professora Lilian já vai começar. Siga pelo corredor à esquerda. E nada de parar para tomar café, para não se atrasar!'],()=>reward('dex','Fitodex','Registra doenças descobertas e recebe ligações de produtores.',()=>reward('book','Caderno de anotações','Guarda os pontos principais das aulas.',map)))}
-const rooms=[['Anfiteatro',280,500,295,280],['Copa',410,650,230,660],['Laboratório',1270,510,1290,325],['Casa de vegetação',760,270,750,130]]
-const paths=[[712,741,790,900],[392,741,1105,775],[392,510,426,775],[255,500,445,540],[261,477,305,530],[458,335,486,535],[458,329,1100,356],[742,244,778,755],[1080,340,1105,775],[1080,505,1295,549],[1250,479,1290,545]]
+const rooms=[['Anfiteatro',275,480,295,280],['Copa',365,705,230,660],['Laboratório',1290,480,1290,325],['Casa de vegetação',755,265,750,130]]
+// Foot-point collision regions, aligned to the exposed tiled floor of the new campus.
+// Garden beds (including the trees and benches), walls and furniture are solid.
+const paths=[
+ [716,742,785,970],[390,737,1145,765],[390,513,474,760],
+ [5,505,474,531],[252,465,297,530],[354,683,429,730],
+ [455,315,1115,335],[455,320,477,531],[730,255,781,340],
+ [733,325,776,757],[1080,320,1110,758],[1085,505,1435,532],
+ [1267,465,1315,530],[1085,692,1530,724],[1430,510,1445,536]
+];
+const inRect=(a,b,[l,t,r,d])=>a>=l&&a<=r&&b>=t&&b<=d;
+const bergX=700,bergY=605;
+function campusRoomHit(r,a,b){
+ if(r===rooms[0])return inRect(a,b,[105,180,449,495])
+ if(r===rooms[1])return inRect(a,b,[60,550,380,770])
+ if(r===rooms[2])return inRect(a,b,[1115,175,1480,495])
+ if(r===rooms[3])return inRect(a,b,[510,15,940,275])
+ if(r===gardenRoom)return dist(a,b,bergX,bergY)<75
+ if(r===gateRoom)return inRect(a,b,[0,493,220,536])
+ if(r===specializedRoom)return inRect(a,b,[1170,555,1536,730])
+ return false
+}
+function campusDoorSpecs(){return [
+ [rooms[0],[252,465,297,488],[275,520]],
+ [rooms[1],[354,683,378,730],[410,705]],
+ [rooms[2],[1267,465,1315,488],[1290,520]],
+ [rooms[3],[730,255,781,273],[755,310]],
+ [gateRoom,[5,505,40,531],[150,520]],
+ [specializedRoom,[1490,692,1530,724],[1430,705]]
+]}
+function crossCampusDoor(oldX,oldY){for(const [r,rect,exit] of campusDoorSpecs()){if(inRect(x,y,rect)&&!inRect(oldX,oldY,rect)){const id=availableRooms().indexOf(r);if(id<0)continue;[x,y]=exit;active=id;interact();return true}}return false}
+
 function ok(a,b){return validPosition(a,b)&&!npcCollision(a,b)}
-function map(){if(!escort&&npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=550}}show('map',area===2?15:area===1?11:0,'<button id="action" hidden></button>','Vá ao anfiteatro à esquerda · Setas ou WASD e E · Ou clique no destino');$('#action').onclick=interact;if(lens)hint.textContent=callState===1?'Atenda a ligação no Fitodex ou converse com Bergamin no jardim.':objective();if(area===2&&missionStage===8&&inspectionReady()&&!field.notified){field.notified=true;autoSave();box('<h2>Investigação concluída!</h2><p>Você analisou os quatro talhões. Vá falar com João e apresente sua hipótese de diagnóstico.</p><button onclick="dismiss()">Falar com João ▶</button>','inventory')}}
+function map(){if(area===0&&!validPosition(x,y,0)){x=750;y=855}if(!escort&&npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}show('map',area===2?15:area===1?11:0,'<button id="action" hidden></button>','Vá ao anfiteatro à esquerda · Setas ou WASD e E · Ou clique no destino');$('#action').onclick=interact;if(lens)hint.textContent=callState===1?'Atenda a ligação no Fitodex ou converse com Bergamin no jardim.':objective();if(area===2&&missionStage===8&&inspectionReady()&&!field.notified){field.notified=true;autoSave();box('<h2>Investigação concluída!</h2><p>Você analisou os quatro talhões. Vá falar com João e apresente sua hipótese de diagnóstico.</p><button onclick="dismiss()">Falar com João ▶</button>','inventory')}}
 const labGoods=[
  {id:'coleta',name:'Kit de coleta',price:60,desc:'Tubos, sacos e etiquetas para organizar amostras.'},
  {id:'laminas',name:'Kit de microscopia',price:120,desc:'Lâminas e lamínulas para examinar estruturas.'},
@@ -208,7 +242,7 @@ function buyEquipment(i){const it=labGoods[i];if(!it||equipment.includes(it.id)|
 function interact(){if(mode!=='map'||active<0||escort||chadReturning)return
  let r=availableRooms()[active];if(!r)return;
  if(area===2)return farmInteract(active);if(area===1){if(active===0)return leaveParking();if(active===1)return meetChad();if(active===2)return carInteract()}
- if(r===gardenRoom)return meetBergamin();if(r===gateRoom)return enterParking();
+ if(r===gardenRoom)return meetBergamin();if(r===gateRoom)return enterParking();if(r===specializedRoom)return talk(0,'Laboratórios especializados',['Este corredor dá acesso aos laboratórios especializados. A ala será aberta numa próxima etapa.'],map);
  if(active===0)return aula()
  visited.add(active);if(active===1)return coffee();if(active===2)return talk(0,'Técnico do laboratório',['Aqui ficam os microscópios e os materiais de diagnóstico. Você pode investir seus recursos em equipamentos para aprimorar suas futuras análises.'],labShop)
  let d=[null,['Colega da copa',['Chegou bem na hora, '+nome+'! Eu sou a Bia. Quer um café?','O pessoal foi para o anfiteatro, aqui em cima. Depois me conta o que você achou da aula!']],['Técnico do laboratório',['Aqui ficam os microscópios. Na aula prática vamos comparar o que vemos a olho nu com a imagem ampliada.']],['Casa de vegetação',['Há vasos de soja alinhados nas bancadas. Uma etiqueta diz “Turma de Fitopatologia”.']]][active];talk(0,...d,map)}
@@ -262,7 +296,7 @@ function lesson(){
  notes=Math.max(notes,page+1);autoSave();pose=[0,0,1,2,1,0,2,1,0][page];const msg=cards[page][4],el=$('#line');let start=performance.now()
  function typeLine(){if(el!==$('#line'))return;el.textContent=msg.slice(0,Math.floor((performance.now()-start)/14));if(el.textContent!==msg)requestAnimationFrame(typeLine)}
  typeLine()
- advance=()=>{ping();if(el.textContent!==msg){start=-1e6;el.textContent=msg;return}if(page===cards.length-1)finishLesson();else{page++;lesson()}}
+ advance=()=>{dialogClick();if(el.textContent!==msg){start=-1e6;el.textContent=msg;return}if(page===cards.length-1)finishLesson();else{page++;lesson()}}
  $('#speech').onclick=advance
 }
 function enlarge(){
@@ -287,7 +321,7 @@ c.onclick=e=>{
  if(mode==='travel')return; if(mode==='talk')return advance()
  if(mode!=='map'||escort)return
  let rooms=availableRooms();let box=c.getBoundingClientRect(),a=(e.clientX-box.left)*1536/box.width,b=(e.clientY-box.top)*(area===2?FARM_HEIGHT:1024)/box.height
- const id=rooms.findIndex(([,u,v,l,t],i)=>area===2?(dist(a,b,u,v)<65||dist(a,b,l,t)<65||(i>=1&&i<=4&&farmPlotAt(a,b)===i)||(i===5&&a>=450&&a<=695&&b>=965&&b<=1095)):dist(a,b,u,v)<50||Math.abs(a-l)<(i===3?225:178)&&Math.abs(b-t)<(i===3?110:155))
+ const id=rooms.findIndex((r,i)=>{const [,u,v,l,t]=r;return area===0?campusRoomHit(r,a,b):area===2?(dist(a,b,u,v)<65||dist(a,b,l,t)<65||(i>=1&&i<=4&&farmPlotAt(a,b)===i)||(i===5&&a>=450&&a<=695&&b>=965&&b<=1095)):dist(a,b,u,v)<50||Math.abs(a-l)<(i===3?225:178)&&Math.abs(b-t)<(i===3?110:155)})
  if(id>=0){if(active===id)return interact();a=rooms[id][1];b=rooms[id][2]}
  const start=Math.round(x/5)+Math.round(y/5)*400,prev=new Map([[start,null]]),q=[start]
  let best=start,d=Infinity
@@ -308,8 +342,8 @@ function walk(dt){
  else if(route.length){let [a,b]=route.at(-1);dx=a-x;dy=b-y;if(Math.hypot(dx,dy)<=speed)route.pop()}
  let m=Math.hypot(dx,dy),f=autopilot?Math.min(speed/(m||1),1):speed/(m||1)
  const oldX=x,oldY=y;if(m){dir=Math.abs(dx)>Math.abs(dy)?(dx>0?3:1):(dy>0?0:2);if(ok(x+dx*f,y))x+=dx*f;if(ok(x,y+dy*f))y+=dy*f;step+=dt*.018}else step=0;walking=Math.hypot(x-oldX,y-oldY)>.01;if(!walking)step=0;
- if(area===0&&!cafe&&!lessonStarted&&dist(x,y,rooms[1][1],rooms[1][2])<65){visited.add(1);coffee();return}
- let id=route.length?-1:rooms.findIndex((r,i)=>area===2&&i>=1&&i<=4?farmAccess(x,y,i):dist(x,y,r[1],r[2])<65||(r===gardenRoom&&dist(x,y,760,500)<92))
+ if(area===0&&walking&&crossCampusDoor(oldX,oldY))return
+ let id=route.length?-1:rooms.findIndex((r,i)=>area===2&&i>=1&&i<=4?farmAccess(x,y,i):dist(x,y,r[1],r[2])<65||(r===gardenRoom&&dist(x,y,bergX,bergY)<92))
  if(id!==active){active=id;let el=$('#action');el.hidden=id<0;if(id>=0){el.textContent='E · '+rooms[id][0]}}
 }
 function draw(now){
@@ -319,11 +353,8 @@ function draw(now){
  if(!paused&&mode==='map'&&fadeStart===null)walk(dt)
  if(scene===14)drawTravel(now);else if(scene===15)drawFarm();else if(scene===16)drawFarmerPortrait();else if(scene===17)drawInspection(now);else if(scene===11)drawParking();else if(scene===12)drawOffice();else if(scene===13)drawGarden();else g.drawImage(imgs[scene===1&&concern?8:scene],0,0)
  if(scene===0){
- if(bergPresent()&&(missionStage<=1||missionStage===10))markTarget(760,500,'Bergamin')
- // Piso livre, reaproveitando a textura do corredor central do próprio mapa.
- for(const left of [723,742,761])g.drawImage(imgs[0],704,777,19,101,left,777,19,101);
- if(missionStage>=2)markTarget(750,990,'Estacionamento');
- if(mode==='map'||mode==='talk')drawMapActors();else if(bergPresent())drawNpcActor({x:760,y:500,dir:0,kind:'berg'})
+ if(mode==='map'||mode==='talk'){drawMapActors();drawPortalForeground()}else if(bergPresent())drawNpcActor({x:bergX,y:bergY,dir:0,kind:'berg'})
+ if(bergPresent()&&(missionStage<=1||missionStage===10))markTarget(bergX,bergY,'Bergamin')
  }
  if(scene===2&&projected){g.drawImage(projected,370,88,911,467);g.fillStyle='#04291f';g.fillRect(0,748,1536,276)}
  if(scene===2){
@@ -429,9 +460,11 @@ async function loadGame(s=readSlot()){
  return loadGameCore(s)
 }
 function loadGameCore(s){
+ // Move a save from the older map onto walkable flooring without losing progress.
+ if(s?.v===3&&(s.area??0)===0&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!validPosition(s.x,s.y,0))s={...s,x:750,y:855};
  if(s?.v===3&&s.area===1&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!parkingGround(s.x,s.y))s={...s,x:s.missionStage>=5?875:740,y:s.missionStage>=5?590:905};
  if(!s||s.v!==3||typeof s.nome!=='string'||s.nome.length>16||![0,1].includes(s.hero)||!Number.isInteger(s.page)||!cards[s.page]||!Number.isInteger(s.notes)||s.notes<0||s.notes>9||!Array.isArray(s.visited)||!Number.isFinite(s.x)||!Number.isFinite(s.y)||!validPosition(s.x,s.y,s.area===2?2:s.area===1?1:0,s.missionStage??0)||![0,1,2,3].includes(s.dir))throw Error()
- stopOpening();dismiss();started=true;prestige=Number.isSafeInteger(s.prestige)&&s.prestige>=0?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>labGoods.some(it=>it.id===id)))]:[];completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=550}}return map()};
+ stopOpening();dismiss();started=true;prestige=Number.isSafeInteger(s.prestige)&&s.prestige>=0?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>labGoods.some(it=>it.id===id)))]:[];completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}return map()};
  if(s.pos==='end')return end()
  if(s.pos==='coffee'&&!lessonStarted&&!cafe)return coffee()
  if(!lens&&(s.pos==='lesson'||s.pos==='quiz')){lesson();return}
@@ -492,9 +525,9 @@ function reward(key,name,desc,done){show('reward',scene,'<section class="panel r
 // Capítulo 2: visita à fazenda. Coordenadas do mapa em 1536 x 1024.
 let area=0,missionStage=0,attempts=0,chadPose=0,escort=false,escortProgress=0;
 let chadReturning=false,chadReturnMoving=false,chadReturnProgress=0;
-const gardenRoom=['Prof. Bergamin',760,550,760,500],gateRoom=['Estacionamento',750,965,750,990];
+const gardenRoom=['Prof. Bergamin',760,605,bergX,bergY],gateRoom=['Estacionamento',25,520,150,510],specializedRoom=['Laboratórios especializados',1510,705,1310,630];
 const parkingRooms=[['Departamento',740,955,740,985],['Sala de Chaddad',555,305,555,205],['Carro',875,590,970,495]];
-function availableRooms(){return area===2?farmRooms:area===1?parkingRooms:rooms.concat(bergPresent()?[gardenRoom]:[],missionStage>=2?[gateRoom]:[])}
+function availableRooms(){return area===2?farmRooms:area===1?parkingRooms:rooms.concat(bergPresent()?[gardenRoom]:[],[gateRoom,specializedRoom])}
 function parkingGround(a,b){
  if(b>=870&&b<=1000)return a>=650&&a<=810;
  if(b>=805&&b<870)return a>=430+(b-805)*3.3&&a<=970-(b-805)*2.45;
@@ -505,24 +538,24 @@ function parkingGround(a,b){
  if(a>=865&&a<=1065&&b>=430&&b<=552)return false; // carro físico
  return true
 }
-function validPosition(a,b,z=area,stage=missionStage){return z===2?farmGround(a,b):z===1?parkingGround(a,b):paths.some(([l,t,r,d])=>a>=l&&a<=r&&b>=t&&b<=d)||(stage>=2&&a>=710&&a<=790&&b>=880&&b<=995)}
+function validPosition(a,b,z=area,stage=missionStage){return z===2?farmGround(a,b):z===1?parkingGround(a,b):paths.some(rect=>inRect(a,b,rect))}
 const escortPoints=[[555,285],[555,360],[700,590],[960,590]];
 const escortLength=escortPoints.slice(1).reduce((n,p,i)=>n+Math.hypot(p[0]-escortPoints[i][0],p[1]-escortPoints[i][1]),0);
 function escortPoint(s){s=Math.max(0,Math.min(escortLength,s));for(let i=1;i<escortPoints.length;i++){let [u,v]=escortPoints[i-1],[a,b]=escortPoints[i],d=Math.hypot(a-u,b-v);if(s<=d||i===escortPoints.length-1){let f=Math.min(1,s/d);return [u+(a-u)*f,v+(b-v)*f,Math.abs(a-u)>Math.abs(b-v)?(a>u?3:1):(b>v?0:2)]}s-=d}return [960,590,0]}
 function bergPresent(){return started&&lens}
 function npcPositions(){
  if(area===2)return [{x:285,y:465,kind:'farmer',dir:0},{x:390,y:1090,kind:'chad',dir:0}];
- if(area===0&&bergPresent())return [{x:760,y:500,kind:'berg',dir:0}];
+ if(area===0&&bergPresent())return [{x:bergX,y:bergY,kind:'berg',dir:0}];
  if(area===1&&chadReturning){const [a,b,d]=escortPoint(escortLength*(1-chadReturnProgress));return [{x:a,y:b,kind:'chad',dir:chadReturnMoving?([2,3,0,1][d]):0}] }
  if(area===1&&missionStage>=4&&missionStage<10){const [a,b,d]=escort?escortPoint(85+(escortLength-85)*escortProgress):[960,590,0];return [{x:a,y:b,kind:'chad',dir:d}]}
  return []
 }
 function npcCollision(a,b){return npcPositions().some(n=>((a-n.x)/53)**2+((b-n.y)/39)**2<1)}
-function objective(){return ['Aguarde o chamado do produtor.','Encontre o professor Bergamin no centro do jardim.','Vá ao estacionamento pela saída sul do departamento.','Converse com Chaddad na salinha e peça uma carona.','Acompanhe Chaddad até o carro.','Entre no carro e prepare-se para a viagem.','Partida para a Fazenda Santa Rita.','Converse com João, perto da casa.','Investigue os talhões e entregue o diagnóstico ao João.','✓ Visita concluída. Volte para a ESALQ pelo carro.','Volte ao departamento e converse com Bergamin no jardim.','Vá ao anfiteatro para a aula de Patologia de Sementes.','Aula 02 · Patologia de Sementes.'][missionStage]||''}
+function objective(){return ['Aguarde o chamado do produtor.','Encontre o professor Bergamin no centro do jardim.','Vá ao estacionamento pelo corredor à esquerda, entre o anfiteatro e a copa.','Converse com Chaddad na salinha e peça uma carona.','Acompanhe Chaddad até o carro.','Entre no carro e prepare-se para a viagem.','Partida para a Fazenda Santa Rita.','Converse com João, perto da casa.','Investigue os talhões e entregue o diagnóstico ao João.','✓ Visita concluída. Volte para a ESALQ pelo carro.','Volte ao departamento e converse com Bergamin no jardim.','Vá ao anfiteatro para a aula de Patologia de Sementes.','Aula 02 · Patologia de Sementes.'][missionStage]||''}
 function startField(){area=0;missionStage=Math.max(1,missionStage);map();autoSave()}
 function meetBergamin(){if(missionStage===9&&area===0)missionStage=10;if(missionStage===10)return talk(13,'Prof. Bergamin',['Parabéns, '+nome+'! Você realizou sua primeira recomendação de campo. Muito bem!','Agora precisamos continuar sua formação. A professora Daiana Bampi vai ministrar uma nova aula, sobre Patologia de Sementes.','Vá ao anfiteatro. A próxima aula já vai começar!'],()=>{missionStage=11;map();autoSave()});if(missionStage>=11)return talk(13,'Prof. Bergamin',['A próxima aula é sobre Patologia de Sementes, com a professora Daiana Bampi.'],map);if(callState!==2)return talk(13,'Prof. Bergamin',['Parabéns pela primeira aula, '+nome+'! Fique atento ao Fitodex. Parece que há uma ligação de um produtor esperando por você.'],map);if(missionStage>=2)return talk(13,'Prof. Bergamin',[missionStage>=5?'Boa viagem! Observe as plantas com atenção quando chegar.':'O Chaddad está no estacionamento. Fale com ele para organizar a visita.'],map);talk(13,'Prof. Bergamin',['Ah, '+nome+'! Já recebeu o chamado do produtor? Muito bem, chegou a hora da sua primeira visita técnica.','Pegue sua lupa e seu caderno. Antes de ir, passe no estacionamento. Lá fica a sala do técnico Chaddad.','O Chaddad é um pouco preguiçoso, então você vai precisar insistir um pouquinho para ele te levar. Você não pode dirigir sozinho porque ainda não tem prestígio suficiente.'],()=>{missionStage=2;map();autoSave()})}
-function enterParking(){area=1;x=740;y=905;dir=2;missionStage=Math.max(3,missionStage);map();autoSave()}
-function leaveParking(){area=0;x=750;y=855;dir=2;map();autoSave()}
+function enterParking(){if(missionStage<2)return talk(0,'Estacionamento',['Antes de sair do departamento, fale com o professor Bergamin.'],map);area=1;x=740;y=905;dir=2;missionStage=Math.max(3,missionStage);map();autoSave()}
+function leaveParking(){area=0;x=150;y=520;dir=3;map();autoSave()}
 function snore(){if(muted)return;try{wakeAudio();const t=audio.currentTime;for(let i=0;i<3;i++){const a=t+i*1.25,o=audio.createOscillator(),v=audio.createGain(),f=audio.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(72,a);o.frequency.linearRampToValueAtTime(43,a+.65);f.type='lowpass';f.frequency.value=240;v.gain.setValueAtTime(.0001,a);v.gain.linearRampToValueAtTime(.09,a+.18);v.gain.exponentialRampToValueAtTime(.0001,a+.85);o.connect(f);f.connect(v);v.connect(audio.destination);o.start(a);o.stop(a+.9)}}catch{}}
 function meetChad(){if(missionStage>=10){snore();return talk(11,'Sala de Chaddad',['Zzz... Rrrronc... Zzz...','Parece que Chaddad pegou no sono. Melhor não incomodar.'],map)}if(missionStage>=5){return talk(11,'Estacionamento',['Chaddad está esperando junto ao carro.'],map)}if(missionStage===4)return beginEscort();chadPose=Math.min(attempts,2);talk(12,'Chaddad',['Opa, '+nome+'! Tudo bem? O Bergamin mandou você aqui?','Ir até uma fazenda agora? Poxa, eu estava descansando um pouquinho...'],chadChoice)}
 function chadChoice(){panel('chadChoice',12,'<h2>Chaddad</h2><p>O que você vai dizer?</p><button onclick="insistChad()">Insistir na visita técnica</button><button onclick="map()">Voltar depois</button>','Converse com o técnico.');ui.querySelector('.panel').classList.add('chadChoice')}
@@ -534,8 +567,8 @@ function carInteract(){if(missionStage>=9)return talk(11,'Chaddad',['A visita à
 const parkingBG=gameImage('fp094_28.webp');
 const officeBG=gameImage('fp094_29.webp');
 const npcSheet=gameImage('fp094_30.webp');
-const chadPortrait=gameImage('fp094_31.webp');
-const gardenBG=gameImage('fp094_32.webp');
+const chadPortrait=gameImage('fp095_chaddad.webp');
+const gardenBG=gameImage('fp095_jardim.webp');
 function actorShadow(cx,cy){g.fillStyle='#23160966';g.beginPath();g.ellipse(cx,cy-3,25,8,0,0,7);g.fill()}
 const npcCrops=[[[129,76,187,365],[500,76,184,365],[858,77,187,364],[1219,76,182,365]],[[129,579,182,386],[496,578,188,387],[853,579,190,386],[1221,578,184,387]]];
 function drawNpcActor(n){const {x:cx,y:cy,kind,dir:d}=n;actorShadow(cx,cy);g.imageSmoothingEnabled=false;
@@ -555,11 +588,13 @@ function strideSprite(im,sx,sy,sw,sh,dx,dy,dw,dh,d,moving,hip){
  const phase=Math.sin(step),bob=Math.abs(phase)*2.4;
  g.save();g.translate(dx+dw/2,dy+dh-bob);g.rotate(phase*.025);g.drawImage(im,sx,sy,sw,sh,-dw/2,-dh,dw,dh);g.restore();
 }
-function drawPlayer(){actorShadow(x,y);g.imageSmoothingEnabled=false;strideSprite(imgs[3+hero],dir*543,0,543,724,x-50,y-111,100,133,dir,mode==='map'&&walking&&!paused,.69);g.imageSmoothingEnabled=true;if(route.length){g.strokeStyle='#fff';g.beginPath();g.arc(...route[0],10,0,7);g.stroke()}}
+function drawPlayer(){actorShadow(x,y);g.imageSmoothingEnabled=false;const k=area===0?.82:1;strideSprite(imgs[3+hero],dir*543,0,543,724,x-50*k,y-111*k,100*k,133*k,dir,mode==='map'&&walking&&!paused,.69);g.imageSmoothingEnabled=true;if(route.length){g.strokeStyle='#fff';g.beginPath();g.arc(...route[0],10,0,7);g.stroke()}}
+// Lintels are rendered above the sprites, so characters pass UNDER the structure.
+function drawPortalForeground(){const lintels=[[217,418,114,32],[1234,418,113,32],[717,138,86,24],[712,316,90,31],[712,656,90,31],[668,758,155,39]];g.imageSmoothingEnabled=false;for(const [a,b,w,h] of lintels)g.drawImage(imgs[0],a,b,w,h,a,b,w,h);g.imageSmoothingEnabled=true}
 function drawMapActors(){let actors=npcPositions().map(n=>({y:n.y,draw:()=>drawNpcActor(n)}));actors.push({y,draw:drawPlayer});actors.sort((a,b)=>a.y-b.y).forEach(n=>n.draw())}
 function drawParking(){g.imageSmoothingEnabled=false;g.drawImage(parkingBG,0,0,1536,1024);g.imageSmoothingEnabled=true;if(mode==='map'||mode==='talk')drawMapActors();else npcPositions().forEach(drawNpcActor)}
 function drawOffice(){g.imageSmoothingEnabled=false;g.drawImage(officeBG,0,0,1536,1024);
- if(chadPortrait.complete&&chadPortrait.naturalWidth){const bounds=[[0,396],[398,744],[746,1153],[1154,1536]], [l,r]=bounds[chadPose],h=560,w=r-l,k=1.18;g.imageSmoothingEnabled=true;g.drawImage(chadPortrait,l,225,w,h,768-w*k/2,747-h*k,w*k,h*k)}
+ if(chadPortrait.complete&&chadPortrait.naturalWidth){const bounds=[[0,396],[398,744],[744,1146],[1146,1536]], [l,r]=bounds[chadPose],h=565,w=r-l,k=1.18;g.imageSmoothingEnabled=true;g.drawImage(chadPortrait,l,225,w,h,768-w*k/2,747-h*k,w*k,h*k)}
  g.imageSmoothingEnabled=true
 }
 const roadBG=gameImage('fp094_33.webp');
@@ -617,6 +652,12 @@ function askFarmer(i){if(!questions[i])return;if(!field.interview.includes(i))fi
 function startInspection(){missionStage=Math.max(8,missionStage);dismiss();map();autoSave()}
 let inspection={i:0,leaf:false,back:false,lens:false,flipAt:-1e9,previousBack:false};
 function recordObservation(i,k){let s=field.sites[i];if(s&&!s.includes(k))s.push(k);autoSave()}
+let lensPointer=null,lensLastSoundX=840,lensLastSoundY=285;
+function lensCoords(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*1536/r.width,(e.clientY-r.top)*1024/r.height]}
+function moveLens(e){const [a,b]=lensCoords(e);inspection.lensX=Math.max(640,Math.min(960,a));inspection.lensY=Math.max(200,Math.min(385,b));if(dist(inspection.lensX,inspection.lensY,lensLastSoundX,lensLastSoundY)>=12){lensLastSoundX=inspection.lensX;lensLastSoundY=inspection.lensY;lensSwish()}}
+c.addEventListener('pointerdown',e=>{if(mode!=='inspection'||!inspection.lens||paused||fadeStart!==null)return;const [a,b]=lensCoords(e);if(b>650||a<350||a>1200)return;e.preventDefault();lensPointer=e.pointerId;try{c.setPointerCapture(e.pointerId)}catch{}moveLens(e)});
+c.addEventListener('pointermove',e=>{if(e.pointerId!==lensPointer||mode!=='inspection'||!inspection.lens||paused)return;e.preventDefault();moveLens(e)});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(event,e=>{if(e.pointerId===lensPointer)lensPointer=null});
 function inspectSite(i){
  if(i<0||i>3||missionStage!==8)return;
  inspection={i,leaf:false,back:false,lens:false,flipAt:-1e9,previousBack:false};
@@ -626,7 +667,7 @@ function renderInspection(){
  const {i,leaf,back,lens:zoomed}=inspection;
  const action=(label,cmd)=>'<button onclick="'+cmd+'">'+label+'</button>';
  let buttons=leaf?action('Virar folha','flipLeaf()')+action(zoomed?'Guardar lupa':'Utilizar lupa','toggleFieldLens()')+action('Caderno','inspectionNotebook()')+action('Voltar','leaveLeaf()'):action('Pegar uma folha','pickLeaf()')+action('Voltar','map()');
- const msg=leaf?zoomed?'Observe a superfície da folha.':back?'Face inferior do folíolo.':'Face superior do folíolo.':i<2?'Esse talhão parece saudável.':'Esse talhão parece doente.';
+ const msg=leaf?zoomed?'Arraste a lupa sobre o folíolo.':back?'Face inferior do folíolo.':'Face superior do folíolo.':i<2?'Esse talhão parece saudável.':'Esse talhão parece doente.';
  show('inspection',17,'<section class="talk inspectTalk"><span class="label">'+(leaf?'◆ Inspeção':'◆ '+fieldNames[i].split(' · ')[0])+'</span><p>'+msg+'</p><div class="inspectActions">'+buttons+'</div></section>',leaf?'Examine a folha ou consulte suas anotações.':'Observe a lavoura e examine uma folha.');
 }
 function pickLeaf(){inspection.leaf=true;inspection.back=false;inspection.lens=false;recordObservation(inspection.i,'leaf');renderInspection()}
@@ -634,7 +675,7 @@ function flipLeaf(){
  if(!inspection.leaf)return;inspection.previousBack=inspection.back;inspection.back=!inspection.back;inspection.flipAt=performance.now();if(inspection.back){recordObservation(inspection.i,'reverse');if(inspection.lens)recordObservation(inspection.i,'lens')}
  if(!muted&&typeof Audio!=='undefined'){const s=new Audio(leafSound);s.volume=.66;s.play().catch(()=>{})}renderInspection()
 }
-function toggleFieldLens(){if(!lens)return;inspection.lens=!inspection.lens;if(inspection.lens&&inspection.back)recordObservation(inspection.i,'lens');renderInspection()}
+function toggleFieldLens(){if(!lens)return;inspection.lens=!inspection.lens;if(inspection.lens&&inspection.back)recordObservation(inspection.i,'lens');lensSwish();renderInspection()}
 function leaveLeaf(){inspection.leaf=false;inspection.lens=false;inspection.flipAt=-1e9;renderInspection()}
 function inspectionNotebook(){box('<h2>Caderno de anotações</h2>'+(notes?'<button onclick="inspectionLessonNotes()">Aula 1</button>':'<p>Nenhuma aula anotada.</p>')+'<button onclick="dismiss()">◀ Voltar à inspeção</button>','inventory')}
 function inspectionLessonNotes(){box('<h2>Aula 1 — Ferrugem-asiática da soja</h2><div class="sheet"><ul>'+noteLines.slice(0,notes).map(n=>'<li>'+n+'</li>').join('')+'</ul></div><button onclick="dismiss()">◀ Voltar à inspeção</button>','notebook')}
@@ -642,11 +683,14 @@ function drawInspection(now){
  const s=inspection,sick=s.i>=2;
  if(!s.leaf){g.drawImage(sick?fieldSick:fieldHealthy,0,0,1536,1024);return}
  const t=Math.min(1,Math.max(0,(now-s.flipAt)/300)),back=t<.5?s.previousBack:s.back,idx=(sick?2:0)+(back?1:0);
- if(s.lens&&back&&t>=1){g.drawImage(sick?lensSick:lensHealthy,0,0,1536,1024);return}
  g.imageSmoothingEnabled=false;g.drawImage(fieldSoil,0,0,1536,1024);
- const W=leafHands.naturalWidth/4,H=leafHands.naturalHeight,scale=s.lens?1.25:1.38,dx=s.lens?300:395,dy=45,fw=W*scale;
+ const W=leafHands.naturalWidth/4,H=leafHands.naturalHeight,scale=s.lens?1.25:1.38,dx=s.lens?390:395,dy=45,fw=W*scale;
  if(W&&H){g.save();g.translate(dx+fw/2,0);g.scale(Math.max(.055,Math.abs(Math.cos(Math.PI*t))),1);g.drawImage(leafHands,idx*W,0,W,H,-fw/2,dy,fw,H*scale);g.restore()}
- if(s.lens&&W){const sc=.94,cx=840,cy=285,rad=217*sc;g.drawImage(heldLens,cx-397*sc,cy-342*sc,heldLens.naturalWidth*sc,heldLens.naturalHeight*sc);g.save();g.beginPath();g.arc(cx,cy,rad,0,Math.PI*2);g.clip();g.drawImage(leafHands,idx*W+W*.44,H*.12,W*.28,H*.22,cx-rad,cy-rad,rad*2,rad*2);g.restore()}
+ if(s.lens&&W){const sc=.94,cx=s.lensX??840,cy=s.lensY??285,rad=217*sc;g.drawImage(heldLens,cx-397*sc,cy-342*sc,heldLens.naturalWidth*sc,heldLens.naturalHeight*sc);g.save();g.beginPath();g.arc(cx,cy,rad,0,Math.PI*2);g.clip();
+ // Keep the original didactic detail while allowing the lens to move.
+ if(back&&t>=1){const detail=sick?lensSick:lensHealthy,sz=338,ox=840+(cx-840)*.09,oy=285+(cy-285)*.09;g.drawImage(detail,ox-sz/2,oy-sz/2,sz,sz,cx-rad,cy-rad,rad*2,rad*2)}
+ else {const fx=Math.max(.39,Math.min(.57,.47+(cx-840)/(W*scale)*.50)),fy=Math.max(.12,Math.min(.26,.16+(cy-285)/(H*scale)*.55));g.drawImage(leafHands,idx*W+W*fx,H*fy,W*.28,H*.22,cx-rad,cy-rad,rad*2,rad*2)}
+ g.restore()}
  g.imageSmoothingEnabled=true
 }
 function countSites(){return field.sites.filter(s=>s.length).length}
