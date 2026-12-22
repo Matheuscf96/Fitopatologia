@@ -130,6 +130,39 @@ body.focusMobile main{width:min(calc(100vw - env(safe-area-inset-left) - env(saf
 @supports not (height:100dvh){body{min-height:100vh}main{width:min(98vw,137vh,1150px)}@media(orientation:landscape){main{width:min(100vw,calc((100vh - 38px)*1.5))}}}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input[type=text],input:not([type]),textarea{font-size:max(16px,1em)}
+/* First-person laboratory */
+.labhead{position:absolute;left:1.5%;top:1.5%;background:#163d2de8;border:2px solid #b88b56;box-shadow:0 2px #38281c;border-radius:5px;text-align:left;padding:.7cqw 1.3cqw;color:#fff2d1;display:flex;flex-direction:column;gap:.1cqw;font:700 clamp(12px,2.3cqw,25px)/1.13 MenuEczar,Georgia,serif;pointer-events:none}
+.labhead span{font-size:.8em;color:#f6dca1}
+.labturn{position:absolute;top:30%;width:6.5%;min-width:30px;min-height:32px;height:12%;font-size:clamp(15px,3.6cqw,32px);padding:0;display:grid;place-items:center;background:#274c36e8;border:2px solid #b98b53;touch-action:manipulation}
+.labprev{left:1%}.labnext{right:1%}
+.labnav{position:absolute;left:50%;bottom:1.1%;transform:translateX(-50%);display:flex;gap:.6cqw;align-items:center;padding:.4cqw .75cqw;background:#183b2eec;border:2px solid #b98a58;border-radius:5px;box-shadow:0 2px #39291b;white-space:nowrap;pointer-events:auto;font:700 clamp(11px,2.2cqw,22px)/1.2 MenuEczar,Georgia,serif}
+.labnav button{margin:.2cqw;padding:.6cqw 1.2cqw;min-height:28px}.labview{color:#f7dba2;padding:0 .5cqw}
+.labnotice{position:absolute;top:13%;left:50%;transform:translateX(-50%);max-width:90%;background:#234b36ee;color:#faf0d0;border:2px solid #d1aa65;border-radius:5px;padding:.6cqw 1.1cqw;font:700 clamp(10px,2cqw,20px)/1.2 MenuEczar,Georgia,serif;pointer-events:none;animation:labNotice 5s both}
+@keyframes labNotice{0%,80%{opacity:1}100%{opacity:0}}
+#screen dialog.labCatalog{width:94%;max-height:91%;padding:1.3cqw 2cqw;overflow:auto;z-index:20;font:700 clamp(11px,1.95cqw,20px)/1.25 MenuEczar,Georgia,serif}
+.labcataloghead{display:flex;gap:1.1cqw;align-items:center;justify-content:space-between;position:sticky;top:-1.3cqw;background:#254632;padding:.7cqw .2cqw;border-bottom:1px solid #a87c49;z-index:2}
+#screen dialog.labCatalog .labcataloghead h2{margin:0;font-size:1.25em}.labcataloghead b{color:#ffe6a0;white-space:nowrap}
+#screen dialog.labCatalog .labcataloghead button{width:auto;margin:0;white-space:nowrap;padding:.45em .7em}
+.labgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8cqw 1.1cqw;margin-top:1cqw}
+.labgood{padding:.8cqw;background:#173c2b;border:1px solid #7d754d;border-radius:4px;display:flex;flex-direction:column;gap:.4cqw}
+.labgoodname{display:flex;justify-content:space-between;gap:.65cqw;align-items:flex-start}.labgoodname span{white-space:nowrap;color:#ffe3a1}
+.labgood small{font-size:.78em;color:#dedaba;letter-spacing:0}
+#screen dialog.labCatalog .labgood button{margin-top:auto;text-align:center;padding:.35em .4em;font-size:.94em;width:100%;min-height:25px}
+/* LABnelson storefront is available by clicking the computer only. */
+.labpc{position:absolute;left:1.8%;top:44.2%;width:18.6%;height:26.2%;display:flex;align-items:flex-end;justify-content:center;background:transparent;border:2px solid transparent;box-shadow:none;padding:0;margin:0;border-radius:5px;z-index:3}
+.labpc span{background:#153b2de8;color:#fff2d0;border:1px solid #bf9a60;border-radius:3px;font:700 clamp(10px,1.65cqw,16px)/1.15 MenuEczar,Georgia,serif;padding:.25cqw .65cqw}
+.labpc:hover,.labpc:focus-visible{background:#ffe9a012;border-color:#e9bd62;box-shadow:0 0 0 2px #725638}
+.labnelson{color:#f4cc7e;font-style:italic}
+#screen dialog.labCatalog .labcataloghead small{display:block;font-size:.65em;letter-spacing:0;color:#d1dfbd}
+#screen dialog.labCatalog button.labad{margin:0;display:flex;gap:.8cqw;align-items:center;min-width:0;width:100%;padding:.65cqw .8cqw;text-align:left;min-height:60px}
+.labadthumb{position:relative;inset:auto;width:22%;height:auto;aspect-ratio:4/3;flex-shrink:0;image-rendering:pixelated;background:#102d22;border:1px solid #8c784c;border-radius:3px}
+.labadtext{display:flex;flex:1;min-width:0;flex-direction:column;gap:.1cqw}.labadtext strong{font-size:.9em;line-height:1.16}.labprice{color:#ffdf92;font-size:1.06em}.labadtext small{font-size:.7em;letter-spacing:0;color:#c3d2ad}
+.labdetail{display:grid;grid-template-columns:45% 55%;gap:.8cqw;align-items:center;margin:1.4cqw 0;min-height:40%}
+.labproductwrap{background:#122f24;border:2px solid #94764a;border-radius:5px;padding:.6cqw;display:flex}
+.labproductart{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:440/340;image-rendering:pixelated}
+.labproductinfo{padding:0 1cqw 0 .4cqw}.labproductinfo .labprice{font-size:1.45em}.labproductinfo p{font-size:.95em;color:#e6e4d3}
+#screen dialog.labCatalog .labproductinfo button{font-size:1em;text-align:center;min-height:32px;margin-top:1cqw}
+@media(orientation:portrait){.labgrid{grid-template-columns:1fr}.labnav button{font-size:clamp(10px,2.8cqw,17px)}.labdetail{grid-template-columns:1fr}.labproductwrap{max-height:130px;justify-content:center}.labproductart{width:auto;max-width:100%;height:115px}}
 </style>
 <main><div id="screen"><canvas width="1536" height="1024"></canvas><div id="ui"></div><div id="loadOverlay"><div class="loadContent"><h2 id="loadTitle">Carregando a ESALQ...</h2><progress id="loadProgress" value="0" max="100"></progress><p id="loadMessage">Iniciando motor do jogo. Se esta tela não mudar, tente abrir o link no Chrome ou Safari.</p><button id="loadRetry" hidden>Recarregar</button><noscript>Ative o JavaScript para jogar.</noscript></div></div><div id="careerHUD" hidden><span><strong>★</strong> <b id="prestigeValue">0</b></span><span id="prestigeDelta" hidden></span><span id="cashValue">R$ 0,00</span></div><canvas id="sceneFade" width="1536" height="1024" hidden></canvas></div>
 <footer><span id="hint">Carregando a ESALQ…</span><button id="sound">Som ligado</button><button id="full">⛶ Tela cheia</button><button id="menu">Menu</button></footer></main>
@@ -168,7 +201,7 @@ function lensSwish(){if(muted||performance.now()-lastLensSwish<115)return;lastLe
 $('#sound').onclick=()=>{muted=!muted;if(openingAudio)openingAudio.muted=muted;syncFieldAudio();syncNewMusic();$('#sound').textContent=muted?'Som desligado':'Som ligado';if(muted){if(winAudio)winAudio.pause();if(audio)audio.suspend().catch(()=>{})}else{wakeAudio()}}
 function show(m,b,html,h){walking=false;c.style.touchAction=m==='inspection'?'none':'manipulation';if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
 function panel(m,b,html,h='Use o mouse ou Tab e Enter para escolher.'){show(m,b,'<section class="panel">'+html+'</section>',h)}
-function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.7 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
+function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.8 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
 function talk(b,who,lines,done){
  let j=0,clock,txt
  function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
@@ -187,7 +220,7 @@ function intro(){
  advance=finishOpening;openingTimer=setTimeout(finishOpening,11800)
 }
 function finishOpening(){if(mode!=='cinematic')return;stopOpening();startStory()}
-function startStory(){chadReturning=false;chadReturnMoving=false;prestige=0;cash=150;equipment=[];completedCases=[];field=freshField();area=0;missionStage=0;attempts=0;escort=false;started=false;lessonStarted=false;notes=0;lens=false;cafe=0;callState=0;page=0;visited.clear();fail=0;hero=0;talk(1,'Prof. Bergamin',['Seja bem-vindo ao Departamento de Fitopatologia da ESALQ! Este é nosso laboratório, onde investigamos doenças de plantas.','A partir de hoje, você é um fitopatologista. Ainda tem muito a aprender, e aqui na ESALQ terá muitas oportunidades de desenvolver habilidades técnicas e científicas.','Sua grande meta será conquistar a Bota Fitopatológica, um símbolo de reconhecimento pela contribuição à ciência.','Para chegar lá, resolva problemas dos produtores, estude e faça bons diagnósticos. Seu prestígio vai crescer e abrir oportunidades, inclusive convites para congressos.','Cada serviço concluído poderá gerar uma remuneração. Invista esse dinheiro em materiais e equipamentos do laboratório para aprimorar suas análises.','Antes de começarmos, como posso chamar você?'],choose)}
+function startStory(){chadReturning=false;chadReturnMoving=false;prestige=0;cash=150;equipment=[];labPlates=0;completedCases=[];field=freshField();area=0;missionStage=0;attempts=0;escort=false;started=false;lessonStarted=false;notes=0;lens=false;cafe=0;callState=0;page=0;visited.clear();fail=0;hero=0;talk(1,'Prof. Bergamin',['Seja bem-vindo ao Departamento de Fitopatologia da ESALQ! Este é nosso laboratório, onde investigamos doenças de plantas.','A partir de hoje, você é um fitopatologista. Ainda tem muito a aprender, e aqui na ESALQ terá muitas oportunidades de desenvolver habilidades técnicas e científicas.','Sua grande meta será conquistar a Bota Fitopatológica, um símbolo de reconhecimento pela contribuição à ciência.','Para chegar lá, resolva problemas dos produtores, estude e faça bons diagnósticos. Seu prestígio vai crescer e abrir oportunidades, inclusive convites para congressos.','Cada serviço concluído poderá gerar uma remuneração. Invista esse dinheiro em materiais e equipamentos do laboratório para aprimorar suas análises.','Antes de começarmos, como posso chamar você?'],choose)}
 function choose(){panel('select',0,'<h2>Escolha seu personagem</h2>'+['Matheus','Amanda'].map((n,i)=>'<button class="hero" onclick="pick('+i+')"><span class="portrait" style="background-image:url('+imgs[3+i].src+')"></span>'+n+'</button>').join('')+'<p><label>Nome <input maxlength="16" id="name" autocomplete="off"></label></p><button onclick="begin()">Ir ao departamento ▶</button>','Escolha a aparência e edite o nome, se quiser.');pick(0);advance=begin}
 function pick(i){hero=i;document.querySelectorAll('.hero').forEach((e,j)=>e.classList.toggle('chosen',j===i));$('#name').value=['Matheus','Amanda'][i]}
 function begin(){started=true;updateCareerHUD();nome=$('#name').value.trim()||['Matheus','Amanda'][hero];x=750;y=865;dir=2;talk(1,'Prof. Bergamin',['Vamos lá, '+nome+'! Tenho um presente para você: o Fitodex. Nele você poderá consultar as doenças que encontrar durante sua jornada.','Você também receberá ligações de produtores que precisam de ajuda para resolver problemas fitopatológicos. Fique atento às ligações!','Para começar, você terá R$ 150 de auxílio para materiais. Veja seu dinheiro e seu prestígio no canto da tela. O laboratório tem uma seção de equipamentos.','A primeira aula com a professora Lilian já vai começar. Siga pelo corredor à esquerda. E nada de parar para tomar café, para não se atrasar!'],()=>reward('dex','Fitodex','Registra doenças descobertas e recebe ligações de produtores.',()=>reward('book','Caderno de anotações','Guarda os pontos principais das aulas.',map)))}
@@ -225,28 +258,109 @@ function crossCampusDoor(oldX,oldY){for(const [r,rect,exit] of campusDoorSpecs()
 
 function ok(a,b){return validPosition(a,b)&&!npcCollision(a,b)}
 function map(){if(area===0&&!validPosition(x,y,0)){x=750;y=855}if(!escort&&npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}show('map',area===2?15:area===1?11:0,'<button id="action" hidden></button>','Vá ao anfiteatro à esquerda · Setas ou WASD e E · Ou clique no destino');$('#action').onclick=interact;if(lens)hint.textContent=callState===1?'Atenda a ligação no Fitodex ou converse com Bergamin no jardim.':objective();if(area===2&&missionStage===8&&inspectionReady()&&!field.notified){field.notified=true;autoSave();box('<h2>Investigação concluída!</h2><p>Você analisou os quatro talhões. Vá falar com João e apresente sua hipótese de diagnóstico.</p><button onclick="dismiss()">Falar com João ▶</button>','inventory')}}
+// Laboratory catalogue. Coordinates source (sprite crop), face, world position and width.
 const labGoods=[
- {id:'coleta',name:'Kit de coleta',price:60,desc:'Tubos, sacos e etiquetas para organizar amostras.'},
- {id:'laminas',name:'Kit de microscopia',price:120,desc:'Lâminas e lamínulas para examinar estruturas.'},
- {id:'microscopio',name:'Microscópio aprimorado',price:450,desc:'Melhora a capacidade de observação no laboratório.'},
- {id:'molecular',name:'Kit de diagnóstico molecular',price:1000,desc:'Materiais para futuras análises moleculares.'}
+ {id:'placas',name:'10 placas vertidas com BDA',price:50,face:0,sprite:[42,85,301,212],place:[295,695,145],repeat:true,desc:'Lote de dez placas de Petri com meio BDA (batata-dextrose-ágar) já vertido, para futuras atividades de isolamento e cultivo.'},
+ {id:'pincas',name:'Kit de pinças e espátulas',price:25,face:0,sprite:[412,90,328,206],place:[446,707,145],desc:'Conjunto de pinças e espátulas de aço inoxidável para manuseio de amostras e materiais no laboratório.'},
+ {id:'lamparina',name:'Lamparina',price:10,face:0,sprite:[863,71,202,234],place:[600,690,80],desc:'Lamparina de laboratório, representada apagada, para futuras atividades de bancada.'},
+ {id:'fosforo',name:'Caixa de fósforo e álcool',price:10,face:0,sprite:[1191,37,289,253],place:[687,697,112],desc:'Uma caixa de fósforos e um frasco de álcool, para o conjunto de materiais de bancada.'},
+ {id:'autoclave',name:'Autoclave',price:500,face:2,sprite:[81,352,227,314],place:[375,913,327],desc:'Autoclave vertical para esterilização de materiais e meios de cultura por vapor sob pressão.'},
+ {id:'verter',name:'Kit de vidrarias para verter BDA',price:150,face:0,sprite:[406,381,320,262],place:[807,687,145],desc:'Conjunto de frascos, erlenmeyers, béquer e proveta para preparo e manipulação de meios de cultura.'},
+ {id:'bod',name:'Incubadora BOD',price:600,face:2,sprite:[862,361,196,304],place:[915,913,345],desc:'Incubadora BOD para manter culturas sob condições controladas de temperatura.'},
+ {id:'fluxo',name:'Cabine de fluxo laminar',price:800,face:1,sprite:[1188,366,311,299],place:[382,912,625],desc:'Cabine com fluxo de ar filtrado para auxiliar na proteção das amostras contra contaminação durante manipulações.'},
+ {id:'microscopio',name:'Microscópio óptico',price:350,face:0,sprite:[85,700,212,309],place:[960,694,119],desc:'Microscópio óptico binocular para observar estruturas microscópicas de fungos e outros materiais.'},
+ {id:'laminas',name:'Kit de microscopia',price:100,face:0,sprite:[401,734,319,257],place:[1087,710,124],desc:'Lâminas, lamínulas, conta-gotas e materiais básicos para preparação de amostras de microscopia.'},
+ {id:'molecular',name:'Kit molecular',price:2500,face:0,sprite:[777,732,364,270],place:[1219,707,255],desc:'Termociclador para PCR, sistema de eletroforese e conjunto inicial de reagentes para análises moleculares.'}
 ];
+const labFaces=['Bancada principal','Fluxo laminar','Autoclave e BOD','Entrada e pia'];
+const labBackground=gameImage('fp098_laboratorio.webp'),labSprites=gameImage('fp098_equipamentos.webp'),labPC=gameImage('fp098_pc.webp');
+let labFace=0,labPlates=0,labAssetsReady=false,labLoadPromise=null;
+function ownsLabItem(it){return it.id==='placas'?labPlates>0:equipment.includes(it.id)}
+function drawLab(){
+ g.imageSmoothingEnabled=false;
+ const w=labBackground.naturalWidth/2,h=labBackground.naturalHeight/2;
+ g.drawImage(labBackground,(labFace%2)*w+2,Math.floor(labFace/2)*h+2,w-4,h-4,0,0,1536,1024);
+ // The computer is a fixed furnishing, present even in a brand-new laboratory.
+ if(labFace===0){g.drawImage(labPC,318,126,931,796,37,478,250,214)}
+ for(const it of labGoods){if(it.face!==labFace||!ownsLabItem(it))continue;
+  const [sx,sy,sw,sh]=it.sprite,[dx,base,dw]=it.place,dh=dw*sh/sw;
+  g.fillStyle='rgba(55,34,22,.20)';g.beginPath();g.ellipse(dx+dw/2,base-4,dw*.46,Math.max(4,dw*.025),0,0,Math.PI*2);g.fill();
+  g.drawImage(labSprites,sx,sy,sw,sh,dx,base-dh,dw,dh);
+  if(it.id==='placas'){g.fillStyle='#173b2de8';g.fillRect(dx+dw*.52,base-30,64,30);g.font='bold 20px monospace';g.textAlign='center';g.fillStyle='#fff1cf';g.fillText(String(labPlates),dx+dw*.52+32,base-8);g.textAlign='left'}
+ }
+ g.imageSmoothingEnabled=true;
+}
+async function ensureLabAssets(){
+ if(labAssetsReady)return true;
+ if(labLoadPromise)return labLoadPromise;
+ assetLoading=true;const previousHint=hint.textContent,wasPaused=paused;paused=true;
+ labLoadPromise=(async()=>{try{await loadGroup([labBackground,labSprites,labPC],'Preparando o laboratório…');labAssetsReady=true;$('#loadOverlay').hidden=true;hint.textContent=previousHint;return true}
+ catch(e){assetError(e);return false}
+ finally{assetLoading=false;paused=wasPaused;labLoadPromise=null}})();
+ return labLoadPromise;
+}
+async function enterLab(){
+ if(mode!=='map'||area!==0||assetLoading)return;
+ route=[];keys={};walking=false;
+ if(!await ensureLabAssets())return;
+ showLab(0);
+}
+function showLab(face=labFace,message=''){
+ labFace=(face+4)%4;
+ show('lab',18,'<div class="labhead"><b>Laboratório</b><span>'+labFaces[labFace]+'</span></div>'+
+ '<button type="button" class="labturn labprev" aria-label="Virar para a esquerda" onclick="turnLab(-1)">◀</button>'+
+ '<button type="button" class="labturn labnext" aria-label="Virar para a direita" onclick="turnLab(1)">▶</button>'+
+ (labFace===0?'<button class="labpc" onclick="labShop()" aria-label="Usar computador e abrir a LABnelson"><span>Computador</span></button>':'')+
+ '<div class="labnav"><span class="labview">'+(labFace+1)+' / 4</span><button onclick="leaveLab()">Sair</button></div>'+
+ (message?'<div class="labnotice" role="status">'+message+'</div>':''),'Use as setas para explorar o laboratório.');
+}
+function turnLab(d){if(mode!=='lab'||paused)return;showLab(labFace+d);dialogClick()}
+function leaveLab(){if(mode!=='lab')return;dismiss();x=1290;y=520;dir=0;area=0;map()}
+function drawProductArt(canvas,it){
+ if(!canvas||!it)return;
+ const ctx=canvas.getContext('2d'),[sx,sy,sw,sh]=it.sprite,W=canvas.width,H=canvas.height,k=Math.min(W*.93/sw,H*.91/sh);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;ctx.drawImage(labSprites,sx,sy,sw,sh,(W-sw*k)/2,(H-sh*k)/2,sw*k,sh*k)
+}
+function labShop(){
+ if(mode!=='lab'||labFace!==0)return;
+ const content=labGoods.map((it,i)=>{
+  const owned=ownsLabItem(it);
+  return '<button class="labad" onclick="labDetail('+i+')"><canvas class="labadthumb" data-lab-item="'+i+'" width="140" height="105" aria-hidden="true"></canvas><span class="labadtext"><strong>'+it.name+'</strong><span class="labprice">'+money(it.price)+'</span><small>'+(it.repeat?'Estoque: '+labPlates+' placas':owned?'✓ Adquirido':'Ver anúncio')+'</small></span></button>'
+ }).join('');
+ box('<div class="labcataloghead"><div><h2>LAB<span class="labnelson">nelson</span></h2><small>Materiais e equipamentos</small></div><b>Saldo: '+money(cash)+'</b><button onclick="dismiss()">Fechar ✕</button></div><div class="labgrid">'+content+'</div>','labCatalog caseChoice')
+ document.querySelectorAll('.labadthumb').forEach(el=>drawProductArt(el,labGoods[Number(el.dataset.labItem)]))
+}
+function labDetail(i){
+ if(mode!=='lab'||labFace!==0)return;
+ const it=labGoods[i];if(!it)return;
+ const owned=ownsLabItem(it),poor=cash<it.price,blocked=(!it.repeat&&owned)||poor;
+ const label=!it.repeat&&owned?'✓ Adquirido':poor?'Saldo insuficiente':'Comprar por '+money(it.price);
+ box('<div class="labcataloghead"><h2>LAB<span class="labnelson">nelson</span></h2><b>Saldo: '+money(cash)+'</b><button onclick="labShop()">◀ Anúncios</button></div>'+
+ '<div class="labdetail"><div class="labproductwrap"><canvas id="labProductArt" class="labproductart" width="440" height="340" aria-label="Ilustração de '+it.name+'"></canvas></div><div class="labproductinfo"><h2>'+it.name+'</h2><strong class="labprice">'+money(it.price)+'</strong><p>'+it.desc+'</p>'+
+ (it.repeat?'<p>Você tem '+labPlates+' placas.</p>':'')+'<button '+(blocked?'disabled':'')+' onclick="buyEquipment('+i+')">'+label+'</button></div></div>','labCatalog caseChoice');
+ drawProductArt($('#labProductArt'),it)
+}
+function buyEquipment(i){
+ const it=labGoods[i];if(mode!=='lab'||!it||(!it.repeat&&ownsLabItem(it))||cash<it.price)return;
+ cash-=it.price;
+ if(it.id==='placas')labPlates+=10;
+ if(!equipment.includes(it.id))equipment.push(it.id);
+ updateCareerHUD();dismiss();showLab(it.face,it.id==='placas'?'10 placas adquiridas · Estoque: '+labPlates:'Adquirido: '+it.name);
+ autoSave();victory()
+}
 let prestige=0,cash=150,equipment=[],completedCases=[];
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function updateCareerHUD(){$('#careerHUD').hidden=!started;$('#prestigeValue').textContent=prestige;$('#cashValue').textContent=money(cash)}
 function careerTier(){return prestige>=100?'Candidato à Bota':prestige>=50?'Pesquisador de referência':prestige>=20?'Fitopatologista reconhecido':prestige>=10?'Fitopatologista em ascensão':'Fitopatologista iniciante'}
-function analysisLevel(){return equipment.length}
+function analysisLevel(){return labGoods.filter(ownsLabItem).length}
 function addPrestige(points){prestige=Math.max(0,prestige+points);updateCareerHUD();autoSave()}
 function finishCase(caseId,basePay,points=5){if(completedCases.includes(caseId))return false;const payout=Math.round(basePay*(1+Math.min(prestige,100)/100));completedCases.push(caseId);cash+=payout;prestige+=points;updateCareerHUD();autoSave();return true}
-function career(){box('<h2>Minha carreira</h2><div class="careerGoal"><img src="'+trophyArt+'" alt="Bota Fitopatológica"><p><b>Conquistar a Bota Fitopatológica</b><br>'+careerTier()+'<br>★ '+prestige+' / 100</p></div><progress class="careerprogress" max="100" value="'+Math.min(100,prestige)+'"></progress><p>Saldo: '+money(cash)+' · Equipamentos: '+analysisLevel()+'/4</p><p>★ 10 — ampliar chamados de produtores<br>★ 20 — convites para congressos<br>★ 50 — serviços de maior valor<br>★ 100 — candidatura à Bota</p><p><small>Metas do jogo. Novos casos, congressos e a premiação entram nos próximos capítulos.</small></p><button onclick="pauseMenu()">◀ Voltar</button>','inventory')}
-function labShop(msg=''){box('<h2>Laboratório · Equipamentos</h2><p>Disponível: '+money(cash)+'</p>'+(msg?'<p>'+msg+'</p>':'')+labGoods.map((it,i)=>'<div class="shoprow"><strong>'+it.name+'</strong><small>'+it.desc+'</small><button onclick="buyEquipment('+i+')" '+(equipment.includes(it.id)||cash<it.price?'disabled':'')+'>'+(equipment.includes(it.id)?'✓ Adquirido':money(it.price))+'</button></div>').join('')+'<button onclick="dismiss();map()">◀ Voltar ao departamento</button>','inventory')}
-function buyEquipment(i){const it=labGoods[i];if(!it||equipment.includes(it.id)||cash<it.price)return;cash-=it.price;equipment.push(it.id);updateCareerHUD();autoSave();victory();labShop('Equipamento adquirido!')}
+function career(){box('<h2>Minha carreira</h2><div class="careerGoal"><img src="'+trophyArt+'" alt="Bota Fitopatológica"><p><b>Conquistar a Bota Fitopatológica</b><br>'+careerTier()+'<br>★ '+prestige+' / 100</p></div><progress class="careerprogress" max="100" value="'+Math.min(100,prestige)+'"></progress><p>Saldo: '+money(cash)+' · Equipamentos: '+analysisLevel()+'/'+labGoods.length+'</p><p>★ 10 — ampliar chamados de produtores<br>★ 20 — convites para congressos<br>★ 50 — serviços de maior valor<br>★ 100 — candidatura à Bota</p><p><small>Metas do jogo. Novos casos, congressos e a premiação entram nos próximos capítulos.</small></p><button onclick="pauseMenu()">◀ Voltar</button>','inventory')}
 function interact(){if(mode!=='map'||active<0||escort||chadReturning)return
  let r=availableRooms()[active];if(!r)return;
  if(area===2)return farmInteract(active);if(area===1){if(active===0)return leaveParking();if(active===1)return meetChad();if(active===2)return carInteract()}
  if(r===gardenRoom)return meetBergamin();if(r===gateRoom)return enterParking();if(r===specializedRoom)return talk(0,'Laboratórios especializados',['Este corredor dá acesso aos laboratórios especializados. A ala será aberta numa próxima etapa.'],map);
  if(active===0)return aula()
- visited.add(active);if(active===1)return coffee();if(active===2)return talk(0,'Técnico do laboratório',['Aqui ficam os microscópios e os materiais de diagnóstico. Você pode investir seus recursos em equipamentos para aprimorar suas futuras análises.'],labShop)
+ visited.add(active);if(active===1)return coffee();if(active===2)return enterLab()
  let d=[null,['Colega da copa',['Chegou bem na hora, '+nome+'! Eu sou a Bia. Quer um café?','O pessoal foi para o anfiteatro, aqui em cima. Depois me conta o que você achou da aula!']],['Técnico do laboratório',['Aqui ficam os microscópios. Na aula prática vamos comparar o que vemos a olho nu com a imagem ampliada.']],['Casa de vegetação',['Há vasos de soja alinhados nas bancadas. Uma etiqueta diz “Turma de Fitopatologia”.']]][active];talk(0,...d,map)}
 const cards=[
 [0,'Aula 01','Ferrugem-asiática|da soja','','Bom dia, pessoal! Hoje vamos ter a nossa primeira aula de Fitopatologia. Vamos aprender sobre a ferrugem-asiática da soja.'],
@@ -321,6 +435,7 @@ c.onclick=e=>{
  if(!bootReady||assetLoading||fadeStart!==null)return;
  if(mode==='lesson'){let b=c.getBoundingClientRect();if((e.clientX-b.left)/b.width>.56&&(e.clientY-b.top)/b.height<.57)enlarge();else advance();return}
  if(mode==='travel')return; if(mode==='talk')return advance()
+ if(mode==='lab'){if(!paused){let r=c.getBoundingClientRect(),a=(e.clientX-r.left)*1536/r.width,b=(e.clientY-r.top)*1024/r.height;if(labFace===0&&inRect(a,b,[22,445,310,720]))labShop();else if(labFace===3&&inRect(a,b,[90,85,470,830]))leaveLab()}return}
  if(mode!=='map'||escort)return
  let rooms=availableRooms();let box=c.getBoundingClientRect(),a=(e.clientX-box.left)*1536/box.width,b=(e.clientY-box.top)*(area===2?FARM_HEIGHT:1024)/box.height
  const id=rooms.findIndex((r,i)=>{const [,u,v,l,t]=r;return area===0?campusRoomHit(r,a,b):area===2?(dist(a,b,u,v)<65||dist(a,b,l,t)<65||(i>=1&&i<=4&&farmPlotAt(a,b)===i)||(i===5&&a>=450&&a<=695&&b>=965&&b<=1095)):dist(a,b,u,v)<50||Math.abs(a-l)<(i===3?225:178)&&Math.abs(b-t)<(i===3?110:155)})
@@ -358,7 +473,7 @@ function draw(now){
  let dt=Math.min(40,now-t0);t0=now
  if(mode==='cinematic'){g.fillStyle='#000';g.fillRect(0,0,1536,1024);drawSceneFade(now);requestAnimationFrame(draw);return}
  if(!paused&&mode==='map'&&fadeStart===null)walk(dt)
- if(scene===14)drawTravel(now);else if(scene===15)drawFarm();else if(scene===16)drawFarmerPortrait();else if(scene===17)drawInspection(now);else if(scene===11)drawParking();else if(scene===12)drawOffice();else if(scene===13)drawGarden();else g.drawImage(imgs[scene===1&&concern?8:scene],0,0)
+ if(scene===14)drawTravel(now);else if(scene===15)drawFarm();else if(scene===16)drawFarmerPortrait();else if(scene===17)drawInspection(now);else if(scene===18)drawLab();else if(scene===11)drawParking();else if(scene===12)drawOffice();else if(scene===13)drawGarden();else g.drawImage(imgs[scene===1&&concern?8:scene],0,0)
  if(scene===0){
  if(mode==='map'||mode==='talk'){drawMapActors();drawPortalForeground()}else if(bergPresent())drawNpcActor({x:bergX,y:bergY,dir:0,kind:'berg'})
  if(bergPresent()&&(missionStage<=1||missionStage===10))markTarget(bergX,bergY,'Bergamin')
@@ -380,6 +495,7 @@ window.onkeydown=e=>{if(!bootReady||assetLoading||paused||fadeStart!==null)retur
  if(mode==='zoom'){if(e.key==='Escape')closePhoto();return}
  let k=e.key.toLowerCase()
  if(e.target.tagName==='INPUT'&&k!=='enter')return
+ if(mode==='lab'&&(k==='arrowleft'||k==='a'||k==='arrowright'||k==='d')){if(!e.repeat)turnLab(k==='arrowleft'||k==='a'?-1:1);e.preventDefault();return}
  if(mode==='map'&&/^(arrowup|arrowdown|arrowleft|arrowright|w|a|s|d)$/.test(k)){keys[k]=1;e.preventDefault();return}
  if(e.repeat)return
  if(k==='enter'&&e.target.tagName==='BUTTON'&&mode!=='talk')return
@@ -440,7 +556,7 @@ function loadMenu(msg=''){
 }
 async function restoreLocal(){if(started&&!confirm('Carregar o último salvamento? O progresso atual será substituído.'))return;try{await loadGame()}catch{loadMenu('O salvamento não pôde ser carregado. Tente restaurar um backup.')}}
 function state(){
- return {v:3,field,prestige,cash,equipment:[...equipment],completedCases:[...completedCases],area,missionStage,attempts,lessonStarted,callState,hero,nome,x,y,dir,cafe,notes,lens,page,fail,visited:[...visited],pos:lens&&scene===2?'end':scene===2&&!['refs'].includes(mode)?(mode==='quiz'?'quiz':'lesson'):['end','refs'].includes(mode)?'end':mode==='coffee'?'coffee':'map',date:new Date().toLocaleString('pt-BR')}
+ return {v:3,field,prestige,cash,labPlates,equipment:[...equipment],completedCases:[...completedCases],area,missionStage,attempts,lessonStarted,callState,hero,nome,x,y,dir,cafe,notes,lens,page,fail,visited:[...visited],pos:lens&&scene===2?'end':scene===2&&!['refs'].includes(mode)?(mode==='quiz'?'quiz':'lesson'):['end','refs'].includes(mode)?'end':mode==='coffee'?'coffee':'map',date:new Date().toLocaleString('pt-BR')}
 }
 function autoSave(){try{localStorage.setItem(slot,JSON.stringify(state()))}catch{}}
 function saveGame(){
@@ -471,7 +587,7 @@ function loadGameCore(s){
  if(s?.v===3&&(s.area??0)===0&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!validPosition(s.x,s.y,0))s={...s,x:750,y:855};
  if(s?.v===3&&s.area===1&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!parkingGround(s.x,s.y))s={...s,x:s.missionStage>=5?875:740,y:s.missionStage>=5?590:905};
  if(!s||s.v!==3||typeof s.nome!=='string'||s.nome.length>16||![0,1].includes(s.hero)||!Number.isInteger(s.page)||!cards[s.page]||!Number.isInteger(s.notes)||s.notes<0||s.notes>9||!Array.isArray(s.visited)||!Number.isFinite(s.x)||!Number.isFinite(s.y)||!validPosition(s.x,s.y,s.area===2?2:s.area===1?1:0,s.missionStage??0)||![0,1,2,3].includes(s.dir))throw Error()
- stopOpening();dismiss();started=true;prestige=Number.isSafeInteger(s.prestige)&&s.prestige>=0?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>labGoods.some(it=>it.id===id)))]:[];completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}return map()};
+ stopOpening();dismiss();started=true;prestige=Number.isSafeInteger(s.prestige)&&s.prestige>=0?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>id==='coleta'||labGoods.some(it=>it.id===id)))]:[];labPlates=Number.isSafeInteger(s.labPlates)&&s.labPlates>=0?s.labPlates:equipment.includes('placas')?10:0;if(labPlates>0&&!equipment.includes('placas'))equipment.push('placas');completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}return map()};
  if(s.pos==='end')return end()
  if(s.pos==='coffee'&&!lessonStarted&&!cafe)return coffee()
  if(!lens&&(s.pos==='lesson'||s.pos==='quiz')){lesson();return}
