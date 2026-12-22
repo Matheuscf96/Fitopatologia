@@ -151,6 +151,8 @@ input[type=text],input:not([type]),textarea{font-size:max(16px,1em)}
 <script>
 const queuedImageSources=new Map();
 function gameImage(url){const im=new Image();queuedImageSources.set(im,url);return im}
+// v097: actual animated sprites, with stable head and foot anchors in every frame.
+const walkAtlases=[{"file":"fp097_walk_matheus.png","height":268.5,"frames":[[[106,20,128,277,64.0,274],[404,21,136,276,71.0,273],[716,23,131,274,66.0,271],[1023,22,130,275,65.5,272]],[[100,332,137,273,69.0,270],[403,332,136,270,68.0,267],[713,332,135,272,67.5,269],[1019,332,139,272,70.0,269]],[[101,643,134,276,67.0,273],[403,643,138,276,71.5,273],[714,645,135,274,68.0,271],[1022,645,135,274,68.0,271]],[[101,953,135,278,67.5,275],[406,955,136,276,67.5,273],[714,955,138,277,69.0,274],[1019,956,139,274,68.5,271]]]},{"file":"fp097_walk_amanda.png","height":261.0,"frames":[[[88,23,137,267,68.5,264],[403,23,136,267,67.5,264],[715,23,137,267,69.0,264],[1029,23,137,266,69.0,263]],[[91,333,144,270,72.0,267],[400,333,148,266,75.5,263],[717,333,144,269,72.5,266],[1031,333,144,265,72.5,262]],[[88,647,139,270,69.5,267],[399,647,141,269,70.5,266],[715,649,139,267,69.0,264],[1027,649,140,265,70.5,262]],[[80,962,144,269,72.0,266],[394,961,145,264,72.0,261],[707,962,144,269,72.0,266],[1021,962,144,263,72.0,260]]]},{"file":"fp097_walk_chaddad.png","height":271.0,"frames":[[[115,34,136,276,67.5,273],[402,34,139,276,71.0,273],[708,34,143,277,72.0,274],[1004,34,141,276,72.5,273]],[[111,339,143,278,71.0,275],[402,339,146,275,75.0,272],[713,339,141,278,70.5,275],[1008,339,144,278,73.5,275]],[[112,651,142,276,70.5,273],[400,651,142,276,71.5,273],[711,651,138,277,69.5,274],[1004,651,143,277,73.0,274]],[[110,950,143,280,71.5,277],[400,950,144,280,71.5,277],[708,950,145,280,72.5,277],[1001,950,149,280,72.0,277]]]}].map(a=>({...a,image:gameImage(a.file)}));
 const imgs=["fp095_departamento.webp","fp094_04.webp","fp094_05.webp","fp094_06.webp","fp094_07.webp","fp094_08.webp","fp094_09.webp","fp094_10.webp","fp094_11.webp","fp094_12.webp","fp094_13.webp"].map(gameImage)
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),ui=$('#ui'),hint=$('#hint')
 const fadeCanvas=$('#sceneFade'),fadeCtx=fadeCanvas.getContext('2d'),fadeOld=document.createElement('canvas');fadeOld.width=1536;fadeOld.height=1024;
@@ -166,7 +168,7 @@ function lensSwish(){if(muted||performance.now()-lastLensSwish<115)return;lastLe
 $('#sound').onclick=()=>{muted=!muted;if(openingAudio)openingAudio.muted=muted;syncFieldAudio();syncNewMusic();$('#sound').textContent=muted?'Som desligado':'Som ligado';if(muted){if(winAudio)winAudio.pause();if(audio)audio.suspend().catch(()=>{})}else{wakeAudio()}}
 function show(m,b,html,h){walking=false;c.style.touchAction=m==='inspection'?'none':'manipulation';if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
 function panel(m,b,html,h='Use o mouse ou Tab e Enter para escolher.'){show(m,b,'<section class="panel">'+html+'</section>',h)}
-function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.6 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
+function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.7 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
 function talk(b,who,lines,done){
  let j=0,clock,txt
  function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
@@ -579,7 +581,7 @@ const npcCrops=[[[129,76,187,365],[500,76,184,365],[858,77,187,364],[1219,76,182
 function drawNpcActor(n){const {x:cx,y:cy,kind,dir:d}=n;actorShadow(cx,cy);g.imageSmoothingEnabled=false;
  if(kind==='farmer'){const sx=[100,652,1170,1734][d]??100;g.drawImage(farmerSheet,sx,15,390,690,cx-29,cy-92,58,102);g.imageSmoothingEnabled=true;return}
  const [sx,sy,sw,sh]=npcCrops[kind==='berg'?0:1][d];let h=91,w=h*sw/sh;
- strideSprite(npcSheet,sx,sy,sw,sh,cx-w/2,cy-h+9,w,h,d,kind==='chad'&&(escort||chadReturnMoving)&&mode==='map'&&!paused,kind==='chad'?.77:.73);g.imageSmoothingEnabled=true
+ if(kind!=='chad'||!drawWalkSprite(walkAtlases[2],d,cx,cy+9,h,(escort||chadReturnMoving)&&mode==='map'&&!paused,6))g.drawImage(npcSheet,sx,sy,sw,sh,cx-w/2,cy-h+9,w,h);g.imageSmoothingEnabled=true
 }
 function drawGarden(){
  g.drawImage(gardenBG,0,0,1536,1024);
@@ -587,13 +589,19 @@ function drawGarden(){
  for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);
  g.closePath();g.clip();g.drawImage(imgs[1],0,0);g.restore()
 }
-function strideSprite(im,sx,sy,sw,sh,dx,dy,dw,dh,d,moving,hip){
- if(!moving){g.drawImage(im,sx,sy,sw,sh,dx,dy,dw,dh);return}
- // Keep the entire original sprite intact; gentle gait without sliced feet.
- const phase=Math.sin(step),bob=Math.abs(phase)*2.4;
- g.save();g.translate(dx+dw/2,dy+dh-bob);g.rotate(phase*.025);g.drawImage(im,sx,sy,sw,sh,-dw/2,-dh,dw,dh);g.restore();
+function drawWalkSprite(atlas,dir,cx,footY,height,moving,fps){
+ const im=atlas.image;if(!im.complete||!im.naturalWidth)return false;
+ const elapsed=step/.018;
+ const frame=moving?Math.floor(elapsed*fps/1000+1)%4:0;
+ const [sx,sy,sw,sh,ax,ay]=atlas.frames[dir][frame];
+ const scale=height/atlas.height;
+ g.drawImage(im,sx,sy,sw,sh,cx-ax*scale,footY-ay*scale,sw*scale,sh*scale);
+ return true;
 }
-function drawPlayer(){actorShadow(x,y);g.imageSmoothingEnabled=false;const k=area===0?.82:1;strideSprite(imgs[3+hero],dir*543,0,543,724,x-50*k,y-111*k,100*k,133*k,dir,mode==='map'&&walking&&!paused,.69);g.imageSmoothingEnabled=true;if(route.length){g.strokeStyle='#fff';g.beginPath();g.arc(...route[0],10,0,7);g.stroke()}}
+function drawPlayer(){actorShadow(x,y);g.imageSmoothingEnabled=false;const k=area===0?.82:1;
+ if(!drawWalkSprite(walkAtlases[hero],dir,x,y,90*k,mode==='map'&&walking&&!paused,8))
+  g.drawImage(imgs[3+hero],dir*543,0,543,724,x-50*k,y-111*k,100*k,133*k);
+ g.imageSmoothingEnabled=true;if(route.length){g.strokeStyle='#fff';g.beginPath();g.arc(...route[0],10,0,7);g.stroke()}}
 // Lintels are rendered above the sprites, so characters pass UNDER the structure.
 function drawPortalForeground(){const lintels=[[217,418,114,32],[1234,418,113,32],[717,138,86,24],[712,316,90,31],[712,656,90,31],[668,758,155,39]];g.imageSmoothingEnabled=false;for(const [a,b,w,h] of lintels)g.drawImage(imgs[0],a,b,w,h,a,b,w,h);g.imageSmoothingEnabled=true}
 function drawMapActors(){let actors=npcPositions().map(n=>({y:n.y,draw:()=>drawNpcActor(n)}));actors.push({y,draw:drawPlayer});actors.sort((a,b)=>a.y-b.y).forEach(n=>n.draw())}
@@ -750,7 +758,7 @@ function drawFarm(){g.save();g.scale(1,1024/FARM_HEIGHT);g.imageSmoothingEnabled
 function markTarget(x,y,label){g.fillStyle='#173b2d';g.fillRect(x-100,y-151,200,32);g.strokeStyle='#daba71';g.lineWidth=3;g.strokeRect(x-100,y-151,200,32);g.fillStyle='#ffefc2';g.font='bold 18px monospace';g.textAlign='center';g.fillText(label,x,y-128);g.textAlign='left'}
 
 // Load only the first chapter at startup, without forcing all images to decode at once.
-const campusAssets=[...imgs,...lessonArt,parkingBG,officeBG,npcSheet,chadPortrait,gardenBG];
+const campusAssets=[...walkAtlases.map(a=>a.image),...imgs,...lessonArt,parkingBG,officeBG,npcSheet,chadPortrait,gardenBG];
 const fieldAssets=[roadBG,carBG,farmBG,sickPlotsBG,farmerSheet,farmerDialogueBG,farmerPoses,parkedCar,fieldHealthy,fieldSick,fieldSoil,leafHands,heldLens,lensHealthy,lensSick];
 const mobileRender=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
 let bootReady=false,assetLoading=false,fieldAssetsReady=false,fieldLoadPromise=null;
