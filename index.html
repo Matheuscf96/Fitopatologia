@@ -163,6 +163,63 @@ input[type=text],input:not([type]),textarea{font-size:max(16px,1em)}
 .labproductinfo{padding:0 1cqw 0 .4cqw}.labproductinfo .labprice{font-size:1.45em}.labproductinfo p{font-size:.95em;color:#e6e4d3}
 #screen dialog.labCatalog .labproductinfo button{font-size:1em;text-align:center;min-height:32px;margin-top:1cqw}
 @media(orientation:portrait){.labgrid{grid-template-columns:1fr}.labnav button{font-size:clamp(10px,2.8cqw,17px)}.labdetail{grid-template-columns:1fr}.labproductwrap{max-height:130px;justify-content:center}.labproductart{width:auto;max-width:100%;height:115px}}
+/* 0.99: original desktop shell and in-game web storefront */
+.pc-desktop{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;pointer-events:auto;overflow:hidden;background:#244e69;color:#eef6ff;font:500 clamp(10px,1.65cqw,18px)/1.28 Arial,Helvetica,sans-serif;text-align:left}
+.pc-desktop *{box-sizing:border-box}
+.pc-desktop button,.pc-desktop input{font:inherit;letter-spacing:normal;text-shadow:none;outline-offset:2px;box-shadow:none;margin:0;white-space:normal;border-radius:3px}
+.pc-desktop button{cursor:pointer;color:inherit;background:transparent;border:1px solid transparent;padding:.4em .6em}
+.pc-desktop button:focus-visible,.pc-desktop input:focus-visible{outline:2px solid #0b91d0;outline-offset:1px}
+.pc-desktop button:disabled{opacity:.46;cursor:default}
+.pc-workspace{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 83% 25%,#4aa9a5 0%,transparent 48%),linear-gradient(145deg,#1b3954 10%,#347c88 70%,#78afb0)}
+.pc-wallpaper-mark{position:absolute;width:53%;height:80%;right:8%;top:8%;transform:rotate(-28deg);background:linear-gradient(135deg,#b8f3ec20,#28557710);border:1px solid #bcf1ed30;border-radius:4% 60% 5% 47%;pointer-events:none}
+.pc-wallpaper-mark:after{content:"";position:absolute;inset:13%;border:1px solid #b7e4d64f;border-radius:35% 10% 45% 10%}
+.pc-shortcuts{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:1.3cqw;padding:3.2cqw 2.4cqw;width:max-content}
+.pc-desktop button.pc-shortcut{width:13cqw;min-width:66px;min-height:65px;display:flex;flex-direction:column;align-items:center;gap:.45em;color:white;font-weight:600;text-align:center;font-size:clamp(10px,1.6cqw,17px);text-shadow:0 1px 2px #163845;padding:.65em .3em}
+.pc-desktop button.pc-shortcut:hover{background:#e9fbff20;border-color:#e1f9ff66}
+.pc-ln-icon,.pc-internet-icon{display:grid;place-items:center;width:5.8cqw;height:5.8cqw;min-width:36px;min-height:36px;border:1px solid #f1ffff88;box-shadow:0 .4cqw .75cqw #102c3c80;border-radius:13%;font:bold clamp(17px,2.5cqw,30px) Arial;background:#f4f9f9;color:#0e6570;text-shadow:none}
+.pc-internet-icon{border-radius:50%;background:linear-gradient(145deg,#a9e5f0,#2787ba);color:#fff}
+.pc-taskbar{display:flex;align-items:stretch;gap:.6cqw;padding:.45cqw .6cqw;min-height:30px;height:8.7%;background:linear-gradient(#d5e2e9,#b8ceda);border-top:2px solid #ebf6f8;color:#213a4b;flex-shrink:0}
+.pc-desktop button.pc-start,.pc-desktop button.pc-task-app,.pc-desktop button.pc-exit{font-weight:600;color:#254252;background:#eaf2f6;border:1px solid #91a9b7;display:flex;align-items:center;gap:.4em;padding:.25em .8em;white-space:nowrap}
+.pc-desktop button.pc-start{background:#236e67;color:white;border-color:#1a5b55}
+.pc-desktop button.pc-start:hover,.pc-desktop button.pc-task-app:hover,.pc-desktop button.pc-exit:hover{filter:brightness(1.08)}
+.pc-task-spacer{flex:1}.pc-system-time{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:8.5cqw;white-space:nowrap;line-height:1.08;font-variant-numeric:tabular-nums;font-weight:600}.pc-system-time small{font-size:.72em;letter-spacing:0;color:#425866}
+.pc-startmenu{position:absolute;bottom:8.7%;left:.6%;z-index:5;width:min(34cqw,70%);min-width:180px;display:flex;flex-direction:column;color:#17384b;background:#f4f7fa;box-shadow:0 2px 12px #001d4255;border:1px solid #8ca8b9;padding:7px;gap:4px;border-radius:6px 6px 2px 2px}
+.pc-startmenu b{padding:.7em .5em;border-bottom:1px solid #c6d3da;font-size:.92em}
+.pc-desktop .pc-startmenu button{text-align:left;padding:.7em .5em;color:#1c3c50}
+.pc-desktop .pc-startmenu button:hover{background:#d7e8ef}
+.pc-browser{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0;background:#fff;color:#25333c}
+.pc-titlebar{display:flex;align-items:center;gap:.55cqw;padding:.35cqw .6cqw;background:#dbe7ee;border-bottom:1px solid #acbec9;min-height:24px;color:#304c5e;font-size:.92em}
+.pc-titlebar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.pc-browser-symbol{color:#13798c;font-size:1.2em}
+.pc-desktop .pc-titlebar button{width:4.6cqw;min-width:30px;height:100%;font-weight:600;line-height:1;padding:.3em}.pc-desktop .pc-titlebar button:hover{background:#bcd3df}.pc-desktop .pc-titlebar button:last-child:hover{background:#c84b4b;color:white}
+.pc-browserbar{display:flex;align-items:center;gap:.35cqw;padding:.55cqw .8cqw;background:#f0f4f7;border-bottom:1px solid #bbcbd5;min-height:29px}
+.pc-desktop .pc-browserbar>button{font-size:1.08em;min-width:22px;padding:.2em .35em;color:#3e5665}
+.pc-desktop .pc-browserbar>button:hover{background:#dce7ed}
+.pc-address-form{display:flex;gap:.45cqw;flex:1;min-width:0;align-items:center}
+.pc-desktop .pc-address-form input,.pc-desktop .pc-site-search input{flex:1;width:0;min-width:0;border:1px solid #b5c9d4;background:white;color:#263b48;border-radius:4px;padding:.4em .6em;font-size:clamp(11px,1.6cqw,17px)}
+.pc-desktop .pc-address-form button{border:1px solid #b6c9d3;color:#264a5d;background:#e3edf3;padding:.35em .7em}
+.pc-webpage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:white;color:#263b42;scrollbar-width:thin}
+.pc-site-head{display:flex;align-items:center;gap:1.5cqw;padding:1.4cqw 2.4cqw;background:#fff;border-bottom:1px solid #dce5e7}
+.pc-desktop button.pc-brand{white-space:nowrap;padding:0;line-height:1;font-size:clamp(16px,3.4cqw,37px);font-weight:bold;letter-spacing:-.045em;color:#123c57;border:none;align-self:center}.pc-brand b{color:#22978c;font-weight:700}
+.pc-site-search{flex:1;display:flex;min-width:0;gap:.35cqw;align-items:stretch}.pc-desktop .pc-site-search input{font-size:clamp(10px,1.8cqw,18px);border-color:#d2dfe2;padding:.55em .65em}.pc-desktop .pc-site-search button{background:#12877d;color:white;border:1px solid #0f7f76;font-weight:700;padding:.25em .7em}
+.pc-balance{display:flex;flex-direction:column;white-space:nowrap;line-height:1.2;color:#225664;font-size:.95em}.pc-balance small{color:#647a80;font-size:.75em;letter-spacing:0}.pc-balance b{font-weight:700;color:#154e50}
+.pc-site-nav{display:flex;gap:.35cqw;padding:.6cqw 2.4cqw;background:#f4f8f8;border-bottom:1px solid #d8e5e5;overflow-x:auto}
+.pc-desktop button.pc-category{font-size:.86em;color:#3b5962;padding:.5em .65em;border:0;white-space:nowrap}.pc-desktop button.pc-category.selected{color:#087b72;font-weight:700;border-bottom:2px solid #168e81;border-radius:0}.pc-desktop button.pc-category:hover{background:#e4f0ef;color:#087b72}
+.pc-site-results{display:flex;justify-content:space-between;align-items:center;padding:1.3cqw 2.4cqw .7cqw;color:#53676d;font-size:.78em}.pc-site-results h2{font:700 clamp(12px,2.1cqw,22px)/1.16 Arial;margin:0;color:#224653}
+.pc-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1cqw;padding:0 2.4cqw 2.1cqw}
+.pc-desktop button.pc-product-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;gap:.25em;background:#fff;border:1px solid #dce4e5;border-radius:5px;color:#254149;padding:.7cqw .8cqw .9cqw}
+.pc-desktop button.pc-product-card:hover{border-color:#23978b;background:#f6fcfb;box-shadow:0 2px 7px #174d4d16}
+.pc-product-img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:250/155;object-fit:contain;background:#f8fafb;border-radius:3px;image-rendering:pixelated}
+.pc-product-name{font-weight:600;font-size:.9em;line-height:1.22;min-height:2.2em}.pc-product-card strong{font-size:1.08em;color:#168275}.pc-product-stock{font-size:.75em;color:#647b80}
+.pc-breadcrumb{display:flex;align-items:center;gap:.5em;flex-wrap:wrap;color:#60767e;padding:.8cqw 2.4cqw;font-size:.88em}.pc-desktop .pc-breadcrumb button{padding:0;color:#137e75;text-decoration:underline}
+.pc-detail{display:grid;grid-template-columns:44% 1fr;gap:2.4cqw;align-items:start;padding:.6cqw 2.4cqw 2.4cqw}
+.pc-product-frame{border:1px solid #dae4e4;border-radius:5px;padding:1cqw;background:#fcfdfd}.pc-detail-img{aspect-ratio:440/340;background:white}
+.pc-detail-info{display:flex;flex-direction:column;gap:.45em;color:#41585f}.pc-detail-brand{color:#218a80;font-size:.85em}.pc-detail-info h2{font:700 clamp(15px,2.8cqw,29px)/1.15 Arial;margin:0;color:#1d3f50}.pc-detail-price{font-size:clamp(15px,3.15cqw,32px);color:#14806f;font-weight:700}.pc-detail-info p{margin:.2em 0;line-height:1.4;font-size:.95em}.pc-stock-note{font-size:.84em;color:#52767a}
+.pc-desktop button.pc-buy{display:block;width:100%;background:#168878;color:#fff;border:1px solid #0f796b;min-height:30px;font-weight:700;margin-top:.45em;padding:.7em}.pc-desktop button.pc-buy:hover:not(:disabled){background:#0f7266}.pc-desktop button.pc-buy:disabled{background:#d9e4e2;color:#657976;border-color:#cbd8d5;opacity:1}
+.pc-webpage .pc-site-foot{display:block;height:auto;margin:0;padding:1cqw 2.4cqw;border-top:1px solid #e1e8e8;color:#7a8b91;background:#f8fafb;font-size:.75em;white-space:normal}
+.pc-empty,.pc-web-error{padding:3cqw;color:#415d65;display:flex;flex-direction:column;align-items:flex-start;gap:.75em}.pc-web-error h2{font-size:1.3em;margin:0}.pc-web-error p{margin:0}
+.pc-desktop .pc-empty button,.pc-desktop .pc-web-error button{background:#f1f7f7;border:1px solid #c3dcda;color:#107f72}
+@media(orientation:portrait){.pc-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-site-head{gap:1cqw}.pc-balance{font-size:.8em}}
+@media(max-width:430px) and (orientation:portrait){.pc-site-head{flex-wrap:wrap}.pc-site-search{order:3;flex-basis:100%}.pc-detail{grid-template-columns:1fr}.pc-product-frame{max-width:55%}.pc-task-app{max-width:34%}}
 </style>
 <main><div id="screen"><canvas width="1536" height="1024"></canvas><div id="ui"></div><div id="loadOverlay"><div class="loadContent"><h2 id="loadTitle">Carregando a ESALQ...</h2><progress id="loadProgress" value="0" max="100"></progress><p id="loadMessage">Iniciando motor do jogo. Se esta tela não mudar, tente abrir o link no Chrome ou Safari.</p><button id="loadRetry" hidden>Recarregar</button><noscript>Ative o JavaScript para jogar.</noscript></div></div><div id="careerHUD" hidden><span><strong>★</strong> <b id="prestigeValue">0</b></span><span id="prestigeDelta" hidden></span><span id="cashValue">R$ 0,00</span></div><canvas id="sceneFade" width="1536" height="1024" hidden></canvas></div>
 <footer><span id="hint">Carregando a ESALQ…</span><button id="sound">Som ligado</button><button id="full">⛶ Tela cheia</button><button id="menu">Menu</button></footer></main>
@@ -201,7 +258,7 @@ function lensSwish(){if(muted||performance.now()-lastLensSwish<115)return;lastLe
 $('#sound').onclick=()=>{muted=!muted;if(openingAudio)openingAudio.muted=muted;syncFieldAudio();syncNewMusic();$('#sound').textContent=muted?'Som desligado':'Som ligado';if(muted){if(winAudio)winAudio.pause();if(audio)audio.suspend().catch(()=>{})}else{wakeAudio()}}
 function show(m,b,html,h){walking=false;c.style.touchAction=m==='inspection'?'none':'manipulation';if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
 function panel(m,b,html,h='Use o mouse ou Tab e Enter para escolher.'){show(m,b,'<section class="panel">'+html+'</section>',h)}
-function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.8 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
+function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.9 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
 function talk(b,who,lines,done){
  let j=0,clock,txt
  function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
@@ -310,9 +367,10 @@ function showLab(face=labFace,message=''){
  show('lab',18,'<div class="labhead"><b>Laboratório</b><span>'+labFaces[labFace]+'</span></div>'+
  '<button type="button" class="labturn labprev" aria-label="Virar para a esquerda" onclick="turnLab(-1)">◀</button>'+
  '<button type="button" class="labturn labnext" aria-label="Virar para a direita" onclick="turnLab(1)">▶</button>'+
- (labFace===0?'<button class="labpc" onclick="labShop()" aria-label="Usar computador e abrir a LABnelson"><span>Computador</span></button>':'')+
+ (labFace===0?'<button class="labpc" onclick="openLabPC()" aria-label="Usar computador"><span>Computador</span></button>':'')+
  '<div class="labnav"><span class="labview">'+(labFace+1)+' / 4</span><button onclick="leaveLab()">Sair</button></div>'+
  (message?'<div class="labnotice" role="status">'+message+'</div>':''),'Use as setas para explorar o laboratório.');
+ updateCareerHUD();
 }
 function turnLab(d){if(mode!=='lab'||paused)return;showLab(labFace+d);dialogClick()}
 function leaveLab(){if(mode!=='lab')return;dismiss();x=1290;y=520;dir=0;area=0;map()}
@@ -320,27 +378,113 @@ function drawProductArt(canvas,it){
  if(!canvas||!it)return;
  const ctx=canvas.getContext('2d'),[sx,sy,sw,sh]=it.sprite,W=canvas.width,H=canvas.height,k=Math.min(W*.93/sw,H*.91/sh);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;ctx.drawImage(labSprites,sx,sy,sw,sh,(W-sw*k)/2,(H-sh*k)/2,sw*k,sh*k)
 }
-function labShop(){
- if(mode!=='lab'||labFace!==0)return;
- const content=labGoods.map((it,i)=>{
-  const owned=ownsLabItem(it);
-  return '<button class="labad" onclick="labDetail('+i+')"><canvas class="labadthumb" data-lab-item="'+i+'" width="140" height="105" aria-hidden="true"></canvas><span class="labadtext"><strong>'+it.name+'</strong><span class="labprice">'+money(it.price)+'</span><small>'+(it.repeat?'Estoque: '+labPlates+' placas':owned?'✓ Adquirido':'Ver anúncio')+'</small></span></button>'
- }).join('');
- box('<div class="labcataloghead"><div><h2>LAB<span class="labnelson">nelson</span></h2><small>Materiais e equipamentos</small></div><b>Saldo: '+money(cash)+'</b><button onclick="dismiss()">Fechar ✕</button></div><div class="labgrid">'+content+'</div>','labCatalog caseChoice')
- document.querySelectorAll('.labadthumb').forEach(el=>drawProductArt(el,labGoods[Number(el.dataset.labItem)]))
+// Fictional desktop and internal browser. The only supported web address is the in-game shop.
+const pcHome='https://labnelson.local/';
+const pcCategories=[
+ ['todos','Todos'],['bancada','Bancada'],['equipamentos','Equipamentos'],['microscopia','Microscopia'],['molecular','Molecular']
+];
+const pcCategoryItems={bancada:['placas','pincas','lamparina','fosforo','verter'],equipamentos:['autoclave','bod','fluxo'],microscopia:['microscopio','laminas'],molecular:['molecular']};
+let pcState={open:false,minimized:false,start:false,history:[],cursor:-1};
+function pcEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pcClick(){
+ if(muted)return;
+ try{wakeAudio();const t=audio.currentTime,d=.034,n=audio.createBuffer(1,Math.ceil(audio.sampleRate*d),audio.sampleRate),data=n.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(data.length*.15));
+ const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
+ src.buffer=n;filter.type='bandpass';filter.frequency.value=1850;filter.Q.value=.7;gain.gain.value=.095;
+ src.connect(filter);filter.connect(gain);gain.connect(audio.destination);src.start(t);
+ }catch{}
 }
-function labDetail(i){
- if(mode!=='lab'||labFace!==0)return;
- const it=labGoods[i];if(!it)return;
- const owned=ownsLabItem(it),poor=cash<it.price,blocked=(!it.repeat&&owned)||poor;
+function openLabPC(){
+ if(mode!=='lab'||labFace!==0||paused)return;
+ pcClick();pcState={open:false,minimized:false,start:false,history:[],cursor:-1};renderPC();
+}
+function exitPC(){if(mode!=='pc')return;pcState.start=false;showLab(0)}
+function pcClock(){const d=new Date();return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function pcDate(){return new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function updatePCClock(){if(mode==='pc'){const el=$('#pcClock');if(el)el.textContent=pcClock();const date=$('#pcDate');if(date)date.textContent=pcDate()}}
+setInterval(updatePCClock,1000);
+function pcCurrent(){return pcState.history[pcState.cursor]||pcHome}
+function pcParse(address){
+ let raw=String(address||'').trim().slice(0,400);
+ if(!raw||/^labnelson\/?$/i.test(raw))return {address:pcHome,page:'catalog',category:'todos',query:''};
+ try{
+  if(!/^[a-z]+:\/\//i.test(raw))raw='https://'+raw;
+  const u=new URL(raw),host=u.hostname.toLowerCase();
+  if(!['http:','https:'].includes(u.protocol)||!['labnelson.local','www.labnelson.local','labnelson'].includes(host)||u.username||u.password||u.port)
+   return {address:raw,page:'error'};
+  const path=u.pathname.replace(/\/+$/,'')||'/';
+  if(path==='/'||path==='/produtos'){
+   const category=pcCategories.some(([k])=>k===u.searchParams.get('categoria'))?u.searchParams.get('categoria'):'todos',query=(u.searchParams.get('q')||'').slice(0,80);
+   let canon=pcHome+'produtos',params=new URLSearchParams();
+   if(category!=='todos')params.set('categoria',category);
+   if(query)params.set('q',query);
+   if(params.toString())canon+='?'+params.toString();else canon=pcHome;
+   return {address:canon,page:'catalog',category,query};
+  }
+  const match=path.match(/^\/produto\/([a-z0-9]+)$/),i=match?labGoods.findIndex(it=>it.id===match[1]):-1;
+  if(i>=0)return {address:pcHome+'produto/'+labGoods[i].id,page:'product',i};
+  return {address:raw,page:'error'};
+ }catch{return {address:raw,page:'error'}}
+}
+function pcOpenBrowser(){
+ if(mode!=='pc')return;
+ pcState.start=false;pcState.open=true;pcState.minimized=false;
+ if(pcState.cursor<0){pcState.history=[pcHome];pcState.cursor=0}
+ renderPC();
+}
+function pcNavigate(address){
+ if(mode!=='pc')return;
+ const page=pcParse(address);
+ pcState.open=true;pcState.minimized=false;pcState.start=false;
+ if(pcCurrent()!==page.address||pcState.cursor<0){pcState.history=pcState.history.slice(0,pcState.cursor+1);pcState.history.push(page.address);pcState.cursor=pcState.history.length-1}
+ renderPC();
+}
+function pcHistory(d){const next=pcState.cursor+d;if(mode!=='pc'||next<0||next>=pcState.history.length)return;pcState.cursor=next;renderPC()}
+function pcCloseBrowser(){pcState.open=false;pcState.minimized=false;pcState.start=false;pcState.history=[];pcState.cursor=-1;renderPC()}
+function pcMinimize(){pcState.minimized=true;pcState.start=false;renderPC()}
+function pcTask(){if(!pcState.open)return pcOpenBrowser();pcState.minimized=!pcState.minimized;pcState.start=false;renderPC()}
+function pcToggleStart(){pcState.start=!pcState.start;renderPC()}
+function pcGoAddress(e){e.preventDefault();const el=$('#pcAddress');pcNavigate(el?el.value:pcHome)}
+function pcSearch(e){e.preventDefault();const el=$('#pcSearch'),q=el?el.value.trim().slice(0,80):'';pcNavigate(pcHome+'produtos?q='+encodeURIComponent(q))}
+function pcCategory(k){if(pcCategories.some(([v])=>v===k))pcNavigate(k==='todos'?pcHome:pcHome+'produtos?categoria='+k)}
+function pcProduct(i){if(labGoods[i])pcNavigate(pcHome+'produto/'+labGoods[i].id)}
+function pcNormalize(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function pcProductList(page){
+ const nav=pcCategories.map(([id,label])=>'<button type="button" class="pc-category '+(page.category===id?'selected':'')+'" onclick="pcCategory(&quot;'+id+'&quot;)">'+label+'</button>').join('');
+ const goods=labGoods.map((it,i)=>({it,i})).filter(({it})=>(page.category==='todos'||pcCategoryItems[page.category]?.includes(it.id))&&(!page.query||pcNormalize(it.name+' '+it.desc).includes(pcNormalize(page.query))));
+ return '<nav class="pc-site-nav" aria-label="Categorias">'+nav+'</nav><div class="pc-site-results"><h2>'+(page.query?'Resultados para “'+pcEsc(page.query)+'”':page.category==='todos'?'Catálogo de produtos':pcCategories.find(([k])=>k===page.category)[1])+'</h2><span>'+goods.length+' produto'+(goods.length!==1?'s':'')+'</span></div>'+
+ (goods.length?'<div class="pc-product-grid">'+goods.map(({it,i})=>'<button type="button" class="pc-product-card" onclick="pcProduct('+i+')"><canvas class="pc-product-img" data-lab-item="'+i+'" width="250" height="155" aria-hidden="true"></canvas><span class="pc-product-name">'+it.name+'</span><strong>'+money(it.price)+'</strong><span class="pc-product-stock">'+(it.repeat?'Lote de 10 unidades':ownsLabItem(it)?'✓ Adquirido':'Disponível')+'</span></button>').join('')+'</div>':'<div class="pc-empty">Nenhum produto encontrado.<button onclick="pcCategory(&quot;todos&quot;)">Ver todos os produtos</button></div>');
+}
+function pcProductDetail(i){
+ const it=labGoods[i],owned=ownsLabItem(it),poor=cash<it.price,blocked=(!it.repeat&&owned)||poor;
  const label=!it.repeat&&owned?'✓ Adquirido':poor?'Saldo insuficiente':'Comprar por '+money(it.price);
- box('<div class="labcataloghead"><h2>LAB<span class="labnelson">nelson</span></h2><b>Saldo: '+money(cash)+'</b><button onclick="labShop()">◀ Anúncios</button></div>'+
- '<div class="labdetail"><div class="labproductwrap"><canvas id="labProductArt" class="labproductart" width="440" height="340" aria-label="Ilustração de '+it.name+'"></canvas></div><div class="labproductinfo"><h2>'+it.name+'</h2><strong class="labprice">'+money(it.price)+'</strong><p>'+it.desc+'</p>'+
- (it.repeat?'<p>Você tem '+labPlates+' placas.</p>':'')+'<button '+(blocked?'disabled':'')+' onclick="buyEquipment('+i+')">'+label+'</button></div></div>','labCatalog caseChoice');
- drawProductArt($('#labProductArt'),it)
+ return '<div class="pc-breadcrumb"><button onclick="pcCategory(&quot;todos&quot;)">Catálogo</button> <span>›</span> '+it.name+'</div><article class="pc-detail"><div class="pc-product-frame"><canvas class="pc-product-img pc-detail-img" data-lab-item="'+i+'" width="440" height="340" aria-label="Ilustração de '+it.name+'"></canvas></div><div class="pc-detail-info"><span class="pc-detail-brand">LABnelson</span><h2>'+it.name+'</h2><strong class="pc-detail-price">'+money(it.price)+'</strong><p>'+it.desc+'</p>'+
+ (it.repeat?'<p class="pc-stock-note">Estoque no laboratório: '+labPlates+' placas.</p>':'')+'<button class="pc-buy" '+(blocked?'disabled':'')+' onclick="buyEquipment('+i+')">'+label+'</button></div></article>';
 }
+function pcSite(page){
+ if(page.page==='error')return '<div class="pc-web-error"><h2>Não foi possível abrir a página</h2><p>Este navegador fictício acessa apenas a loja LABnelson do jogo.</p><button onclick="pcNavigate(pcHome)">Ir para LABnelson</button></div>';
+ return '<header class="pc-site-head"><button class="pc-brand" onclick="pcNavigate(pcHome)" aria-label="Página inicial LABnelson"><span>LAB</span><b>nelson</b></button><form class="pc-site-search" onsubmit="pcSearch(event)"><input id="pcSearch" aria-label="Buscar produtos" placeholder="Buscar produtos..." value="'+pcEsc(page.query||'')+'"><button type="submit" aria-label="Pesquisar">⌕</button></form><div class="pc-balance"><small>Seu saldo</small><b>'+money(cash)+'</b></div></header>'+
+ (page.page==='product'?pcProductDetail(page.i):pcProductList(page))+
+ '<footer class="pc-site-foot">LABnelson · Loja virtual do jogo</footer>';
+}
+function pcBrowser(){
+ const page=pcParse(pcCurrent());
+ return '<section class="pc-browser" aria-label="Navegador"><div class="pc-titlebar"><span class="pc-browser-symbol">◉</span><b>Navegador · '+(page.page==='error'?'Página indisponível':'LABnelson')+'</b><button aria-label="Minimizar navegador" onclick="pcMinimize()">−</button><button aria-label="Fechar navegador" onclick="pcCloseBrowser()">×</button></div>'+
+ '<div class="pc-browserbar"><button aria-label="Voltar" onclick="pcHistory(-1)" '+(pcState.cursor<=0?'disabled':'')+'>←</button><button aria-label="Avançar" onclick="pcHistory(1)" '+(pcState.cursor>=pcState.history.length-1?'disabled':'')+'>→</button><button aria-label="Recarregar" onclick="renderPC()">↻</button><button aria-label="Página inicial" onclick="pcNavigate(pcHome)">⌂</button><form class="pc-address-form" onsubmit="pcGoAddress(event)"><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" id="pcAddress" aria-label="Endereço ou link" value="'+pcEsc(page.address)+'"><button type="submit" aria-label="Abrir endereço">Ir</button></form></div>'+
+ '<div class="pc-webpage">'+pcSite(page)+'</div></section>';
+}
+function renderPC(){
+ const browser=pcState.open&&!pcState.minimized;
+ const desktop='<div class="pc-workspace">'+(browser?pcBrowser():'<div class="pc-shortcuts"><button class="pc-shortcut" onclick="pcOpenBrowser()" aria-label="Abrir site LABnelson"><span class="pc-ln-icon">LN</span><span>LABnelson</span></button><button class="pc-shortcut" onclick="pcOpenBrowser()" aria-label="Abrir navegador"><span class="pc-internet-icon">◉</span><span>Navegador</span></button></div><div class="pc-wallpaper-mark" aria-hidden="true"></div>')+'</div>';
+ const start=pcState.start?'<div class="pc-startmenu"><b>Computador do laboratório</b><button onclick="pcOpenBrowser()">◉ Navegador</button><button onclick="pcOpenBrowser()">LN &nbsp; LABnelson</button><button onclick="exitPC()">⏻ &nbsp; Sair do computador</button></div>':'';
+ show('pc',18,'<div class="pc-desktop">'+desktop+start+'<div class="pc-taskbar"><button class="pc-start" onclick="pcToggleStart()" aria-expanded="'+pcState.start+'"><span aria-hidden="true">◆</span> Iniciar</button><button class="pc-task-app" onclick="pcTask()" aria-label="Navegador">'+(pcState.open?'◉ LABnelson':'◉ Navegador')+'</button><span class="pc-task-spacer"></span><div class="pc-system-time"><span id="pcClock">'+pcClock()+'</span><small id="pcDate">'+pcDate()+'</small></div><button class="pc-exit" onclick="exitPC()" title="Voltar ao laboratório">Sair do PC</button></div></div>','Computador do laboratório · Abra o atalho LABnelson.');
+ $('#careerHUD').hidden=true;
+ document.querySelectorAll('.pc-product-img').forEach(el=>drawProductArt(el,labGoods[Number(el.dataset.labItem)]))
+}
+ui.addEventListener('click',e=>{if(mode==='pc'&&e.target.closest?.('button,input,a,select'))pcClick()},true);
 function buyEquipment(i){
- const it=labGoods[i];if(mode!=='lab'||!it||(!it.repeat&&ownsLabItem(it))||cash<it.price)return;
+ const it=labGoods[i];if(mode!=='pc'||!it||(!it.repeat&&ownsLabItem(it))||cash<it.price)return;
  cash-=it.price;
  if(it.id==='placas')labPlates+=10;
  if(!equipment.includes(it.id))equipment.push(it.id);
@@ -435,7 +579,7 @@ c.onclick=e=>{
  if(!bootReady||assetLoading||fadeStart!==null)return;
  if(mode==='lesson'){let b=c.getBoundingClientRect();if((e.clientX-b.left)/b.width>.56&&(e.clientY-b.top)/b.height<.57)enlarge();else advance();return}
  if(mode==='travel')return; if(mode==='talk')return advance()
- if(mode==='lab'){if(!paused){let r=c.getBoundingClientRect(),a=(e.clientX-r.left)*1536/r.width,b=(e.clientY-r.top)*1024/r.height;if(labFace===0&&inRect(a,b,[22,445,310,720]))labShop();else if(labFace===3&&inRect(a,b,[90,85,470,830]))leaveLab()}return}
+ if(mode==='lab'){if(!paused){let r=c.getBoundingClientRect(),a=(e.clientX-r.left)*1536/r.width,b=(e.clientY-r.top)*1024/r.height;if(labFace===0&&inRect(a,b,[22,445,310,720]))openLabPC();else if(labFace===3&&inRect(a,b,[90,85,470,830]))leaveLab()}return}
  if(mode!=='map'||escort)return
  let rooms=availableRooms();let box=c.getBoundingClientRect(),a=(e.clientX-box.left)*1536/box.width,b=(e.clientY-box.top)*(area===2?FARM_HEIGHT:1024)/box.height
  const id=rooms.findIndex((r,i)=>{const [,u,v,l,t]=r;return area===0?campusRoomHit(r,a,b):area===2?(dist(a,b,u,v)<65||dist(a,b,l,t)<65||(i>=1&&i<=4&&farmPlotAt(a,b)===i)||(i===5&&a>=450&&a<=695&&b>=965&&b<=1095)):dist(a,b,u,v)<50||Math.abs(a-l)<(i===3?225:178)&&Math.abs(b-t)<(i===3?110:155)})
@@ -491,7 +635,9 @@ function draw(now){
  if(['title','select','end','quiz'].includes(mode)){g.fillStyle='#001e19a9';g.fillRect(0,0,1536,1024)}
  drawSceneFade(now);requestAnimationFrame(draw)
 }
-window.onkeydown=e=>{if(!bootReady||assetLoading||paused||fadeStart!==null)return;if(e.key==="Escape"){if(mode==='cinematic')finishOpening();else if(mode==='travel')endTravel();else pauseMenu();return}
+window.onkeydown=e=>{if(!bootReady||assetLoading||paused||fadeStart!==null)return;
+ if(mode==='pc'){if(e.key==='Escape'){e.preventDefault();if(pcState.start){pcState.start=false;renderPC()}else if(pcState.open&&!pcState.minimized)pcCloseBrowser();else exitPC()}return}
+ if(e.key==="Escape"){if(mode==='cinematic')finishOpening();else if(mode==='travel')endTravel();else pauseMenu();return}
  if(mode==='zoom'){if(e.key==='Escape')closePhoto();return}
  let k=e.key.toLowerCase()
  if(e.target.tagName==='INPUT'&&k!=='enter')return
@@ -771,7 +917,7 @@ return (a>=205&&a<=455&&b>=435&&b<=840)||(a>=180&&a<=308&&b>=820&&b<=980)||(a>=9
 async function departFarm(){if(!await ensureFieldAssets())return;missionStage=Math.max(missionStage,6);travelReturn=false;startTravel();autoSave()}
 function startTravel(){travelElapsed=0;travelStart=performance.now();show('travel',14,'<div class="travelBanner"><b>'+ (travelReturn?'De volta à ESALQ':'A caminho da Fazenda Santa Rita')+'</b><span>Chaddad ao volante</span><button onclick="endTravel()">Pular viagem ▶</button></div>','Viagem de campo · '+(travelReturn?'Retorno':'Primeira visita técnica'));advance=endTravel}
 function endTravel(){if(mode!=='travel')return;if(travelReturn){area=1;x=875;y=590;dir=0;missionStage=10;chadReturning=true;chadReturnMoving=false;chadReturnProgress=0;map();autoSave();talk(11,'Chaddad',['Nossa, essa viagem me deixou muito cansado! Vou voltar pra minha sala e descansar um pouquinho.','Vai lá falar com o Bergamin. Até mais!'],()=>{chadReturnMoving=true;map();hint.textContent='Chaddad está voltando para a sala…';});return}area=2;x=240;y=1050;dir=2;missionStage=Math.max(7,missionStage);map();autoSave();talk(15,'Chaddad',['Chegamos! Pode ir lá, eu vou ficar descansando um pouquinho aqui.'],map)}
-function drawTravel(now){if(!paused){travelElapsed+=Math.max(0,now-travelStart)}travelStart=now;let f=Math.min(1,travelElapsed/5000);g.drawImage(roadBG,0,0,1536,1024);let w=460,h=w*carBG.naturalHeight/(carBG.naturalWidth||1),cx=-470+f*2010,cy=820-h;g.save();if(travelReturn){g.translate(1536,0);g.scale(-1,1)}g.fillStyle='#1b191b55';g.beginPath();g.ellipse(cx+w/2,820,w*.46,14,0,0,7);g.fill();g.imageSmoothingEnabled=false;g.drawImage(carBG,cx,cy,w,h);const scale=w/1983,theta=(f*2010)/(144*scale);for(const [sx,sy,r] of [[425,651,102],[1590,649,102]]){const wx=cx+sx*scale,wy=cy+sy*scale,wr=r*scale;g.save();g.translate(wx,wy);g.beginPath();g.arc(0,0,wr,0,Math.PI*2);g.clip();g.rotate(theta);g.drawImage(carBG,sx-r,sy-r,r*2,r*2,-wr,-wr,wr*2,wr*2);g.restore()}g.imageSmoothingEnabled=true;g.restore();if(f>.9){g.fillStyle='rgba(0,0,0,'+((f-.9)*10)+')';g.fillRect(0,0,1536,1024)}if(f>=1&&!paused)endTravel()}
+function drawTravel(now){if(!paused){travelElapsed+=Math.max(0,now-travelStart)}travelStart=now;let f=Math.min(1,travelElapsed/5000);g.drawImage(roadBG,0,0,1536,1024);let w=460,h=w*carBG.naturalHeight/(carBG.naturalWidth||1),cx=-470+f*2010,cy=820-h;g.save();if(travelReturn){g.translate(1536,0);g.scale(-1,1)}g.fillStyle='#1b191b55';g.beginPath();g.ellipse(cx+w/2,820,w*.46,14,0,0,7);g.fill();g.imageSmoothingEnabled=false;g.drawImage(carBG,cx,cy,w,h);const scale=w/(carBG.naturalWidth||1983),theta=(f*2010)/(136*scale);for(const [sx,sy,r] of [[428,666,91],[1582,666,91]]){const wx=cx+sx*scale,wy=cy+sy*scale,wr=r*scale;g.save();g.translate(wx,wy);g.beginPath();g.arc(0,0,wr,0,Math.PI*2);g.clip();g.rotate(theta);g.drawImage(carBG,sx-r,sy-r,r*2,r*2,-wr,-wr,wr*2,wr*2);g.restore()}g.imageSmoothingEnabled=true;g.restore();if(f>.9){g.fillStyle='rgba(0,0,0,'+((f-.9)*10)+')';g.fillRect(0,0,1536,1024)}if(f>=1&&!paused)endTravel()}
 function farmInteract(i){if(i===0)return farmer();if(i===5)return farmCar();if(missionStage===7)return talk(15,'Você',['Antes de investigar, preciso conversar com o produtor.'],map);if(missionStage>=9)return talk(15,'Você',['A visita foi concluída. Consulte o caderno para rever os achados.'],map);inspectSite(i-1)}
 let farmerTalkPoses=[];
 function farmerTalk(lines,poses,done){farmerTalkPoses=poses;farmerPose=poses[0]??0;talk(16,'Seu João',lines,done)}
