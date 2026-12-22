@@ -112,6 +112,9 @@ dialog.fieldPanel button,dialog.inventory:has(#diagnosticInput) button{display:b
 
 #careerHUD #prestigeDelta{position:absolute;right:100%;top:0;margin-right:.6cqw;padding:.35cqw .7cqw;font:bold 2.7cqw monospace;background:#10271f;border:1px solid currentColor;white-space:nowrap;pointer-events:none;animation:prestigeBlink 1.35s ease-out both}
 #prestigeDelta[hidden]{display:none!important}#prestigeDelta.gain{color:#83ff8c}#prestigeDelta.loss{color:#ff6868}
+#careerHUD #cashDelta{position:absolute;right:0;top:100%;margin-top:.55cqw;padding:.42cqw .9cqw;font:bold 2.7cqw monospace;background:#10271f;border:1px solid currentColor;white-space:nowrap;pointer-events:none;animation:cashBlink 1.85s ease-out both}
+#cashDelta[hidden]{display:none!important}#cashDelta.gain{color:#83ff8c}#cashDelta.loss{color:#ff6868}
+@keyframes cashBlink{0%,28%,52%,78%{opacity:1}14%,40%,65%{opacity:.24}100%{opacity:0}}
 @keyframes prestigeBlink{0%,35%,70%{opacity:1}18%,52%{opacity:.2}100%{opacity:0}}
 #screen dialog.caseChoice{position:absolute;inset:10% 3% 2%;margin:auto;width:94%;max-width:94%;height:max-content;max-height:88%;overflow:auto;padding:1.4cqw 2cqw;font-size:2.1cqw;text-align:left;z-index:9;box-shadow:0 4px 18px #000b}
 #screen dialog.caseChoice button{display:block;width:100%;text-align:left;margin:.35em 0;padding:.35em .65em}
@@ -173,17 +176,43 @@ input[type=text],input:not([type]),textarea{font-size:max(16px,1em)}
 .pc-workspace{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 83% 25%,#4aa9a5 0%,transparent 48%),linear-gradient(145deg,#1b3954 10%,#347c88 70%,#78afb0)}
 .pc-wallpaper-mark{position:absolute;width:53%;height:80%;right:8%;top:8%;transform:rotate(-28deg);background:linear-gradient(135deg,#b8f3ec20,#28557710);border:1px solid #bcf1ed30;border-radius:4% 60% 5% 47%;pointer-events:none}
 .pc-wallpaper-mark:after{content:"";position:absolute;inset:13%;border:1px solid #b7e4d64f;border-radius:35% 10% 45% 10%}
-.pc-shortcuts{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:1.3cqw;padding:3.2cqw 2.4cqw;width:max-content}
+.pc-shortcuts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(66px,13cqw));align-content:start;justify-items:center;gap:1.25cqw;padding:2.4cqw 1.8cqw;width:max-content;max-height:100%;overflow:auto}
 .pc-desktop button.pc-shortcut{width:13cqw;min-width:66px;min-height:65px;display:flex;flex-direction:column;align-items:center;gap:.45em;color:white;font-weight:600;text-align:center;font-size:clamp(10px,1.6cqw,17px);text-shadow:0 1px 2px #163845;padding:.65em .3em}
 .pc-desktop button.pc-shortcut:hover{background:#e9fbff20;border-color:#e1f9ff66}
 .pc-ln-icon,.pc-internet-icon{display:grid;place-items:center;width:5.8cqw;height:5.8cqw;min-width:36px;min-height:36px;border:1px solid #f1ffff88;box-shadow:0 .4cqw .75cqw #102c3c80;border-radius:13%;font:bold clamp(17px,2.5cqw,30px) Arial;background:#f4f9f9;color:#0e6570;text-shadow:none}
+.pc-desktop img.pc-ln-icon{display:block;object-fit:contain;padding:0;background:transparent;border:none;box-shadow:0 .3cqw .65cqw #102c3c70;image-rendering:pixelated;border-radius:14%}
+.pc-desktop .pc-ln-small{display:inline-block;width:3.1cqw;height:3.1cqw;min-width:20px;min-height:20px;vertical-align:middle;object-fit:contain;image-rendering:pixelated;margin-right:.45em}
+.pc-desktop button.pc-brand .pc-ln-small{margin-right:.12em;width:3.7cqw;height:3.7cqw}
 .pc-internet-icon{border-radius:50%;background:linear-gradient(145deg,#a9e5f0,#2787ba);color:#fff}
+/* Original, pixel-like system shortcuts for the fictional lab workstation. */
+.pc-system-icon,.pc-trash-icon{position:relative;display:block;flex:none;width:5.8cqw;height:5.8cqw;min-width:36px;min-height:36px;filter:drop-shadow(0 .24cqw .2cqw #17374699)}
+.pc-system-icon:before{content:"";position:absolute;top:3%;left:0;width:100%;height:75%;border:2px solid #253b43;border-radius:13%;background:linear-gradient(140deg,#a2e4da 0%,#5cb1b0 22%,#284f63 23%,#377b86 73%,#426f7a 74%);box-shadow:inset 0 0 0 .52cqw #c4c9c6,inset 0 0 0 .75cqw #607878}
+.pc-system-icon:after{content:"";position:absolute;left:18%;bottom:2%;width:64%;height:21%;background:#c0cccb;clip-path:polygon(38% 0,62% 0,62% 43%,100% 68%,100% 100%,0 100%,0 68%,38% 43%);box-shadow:inset 0 -2px #657a82}
+.pc-trash-icon:before{content:"";position:absolute;left:13%;top:25%;width:74%;height:70%;border:1px solid #86a8b1;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:repeating-linear-gradient(90deg,#a7bdc1 0 18%,#e4eeeb 18% 37%,#b6cbd0 37% 52%);box-shadow:inset 0 -3px #77969e}
+.pc-trash-icon:after{content:"";position:absolute;left:7%;top:13%;width:86%;height:17%;background:linear-gradient(#f2f8f6,#a5bdc2);border:1px solid #547b82;border-radius:16%;box-shadow:0 2px #547b8266}
+.pc-trash-icon i{position:absolute;left:36%;top:3%;width:28%;height:15%;border:2px solid #d2e1e0;border-bottom:0;border-radius:3px 3px 0 0}
+.pc-utility{position:absolute;inset:4% 4% 4%;z-index:3;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:#f7fafb;color:#2d424c;border:1px solid #829ca8;border-radius:.8cqw;box-shadow:0 .8cqw 2.4cqw #102b3d77}
+.pc-utility .pc-titlebar{flex:none;background:linear-gradient(#eaf3f5,#cbdde4)}
+.pc-utility-body{flex:1;min-height:0;overflow:auto;padding:clamp(8px,2cqw,24px) clamp(9px,2.5cqw,30px);overscroll-behavior:contain}
+.pc-utility .pc-utility-title{display:flex;align-items:center;gap:1.2cqw;margin:0 0 1.3cqw}
+.pc-utility-title h2{font:700 clamp(14px,2.5cqw,27px)/1.15 Arial,sans-serif;margin:0;color:#224656}
+.pc-utility-title p{margin:.22em 0 0;color:#637680;font-size:.9em}
+.pc-critical{padding:.7em .9em;margin:0 0 1em;background:#fff1f0;border:1px solid #d9a19a;border-left:4px solid #b72c2e;color:#9e2528;font-weight:700;border-radius:4px}
+.pc-specs{width:100%;border-collapse:collapse;font-size:clamp(10px,1.65cqw,18px);line-height:1.25;background:#fff}
+.pc-specs th,.pc-specs td{padding:.56em .7em;text-align:left;border-bottom:1px solid #dce5e8;vertical-align:middle;overflow-wrap:anywhere}
+.pc-specs thead th{background:#e4edf1;color:#3e5b68;font-size:.85em;letter-spacing:0;white-space:nowrap}
+.pc-specs tbody th{width:28%;color:#354c56;font-weight:600}.pc-specs td.pc-bad{color:#b51e25;font-weight:bold}.pc-specs td.pc-bad-status{width:23%;color:#b51e25;font-weight:700;background:#fff4f3}
+.pc-recycle-empty{display:flex;align-items:center;justify-content:center;min-height:50%;height:70%;gap:1.2cqw;flex-direction:column;color:#647984;text-align:center}
+.pc-recycle-empty b{color:#385460;font-size:1.12em}.pc-recycle-empty small{font-size:.88em}
+.pc-task-app.pc-utility-task{max-width:21cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-task-app.pc-utility-task.active{background:#cfebe9;border-color:#4d9994}
+
 .pc-taskbar{display:flex;align-items:stretch;gap:.6cqw;padding:.45cqw .6cqw;min-height:30px;height:8.7%;background:linear-gradient(#d5e2e9,#b8ceda);border-top:2px solid #ebf6f8;color:#213a4b;flex-shrink:0}
 .pc-desktop button.pc-start,.pc-desktop button.pc-task-app,.pc-desktop button.pc-exit{font-weight:600;color:#254252;background:#eaf2f6;border:1px solid #91a9b7;display:flex;align-items:center;gap:.4em;padding:.25em .8em;white-space:nowrap}
 .pc-desktop button.pc-start{background:#236e67;color:white;border-color:#1a5b55}
 .pc-desktop button.pc-start:hover,.pc-desktop button.pc-task-app:hover,.pc-desktop button.pc-exit:hover{filter:brightness(1.08)}
 .pc-task-spacer{flex:1}.pc-system-time{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:8.5cqw;white-space:nowrap;line-height:1.08;font-variant-numeric:tabular-nums;font-weight:600}.pc-system-time small{font-size:.72em;letter-spacing:0;color:#425866}
-.pc-startmenu{position:absolute;bottom:8.7%;left:.6%;z-index:5;width:min(34cqw,70%);min-width:180px;display:flex;flex-direction:column;color:#17384b;background:#f4f7fa;box-shadow:0 2px 12px #001d4255;border:1px solid #8ca8b9;padding:7px;gap:4px;border-radius:6px 6px 2px 2px}
+.pc-startmenu{position:absolute;bottom:8.7%;left:.6%;z-index:5;width:min(34cqw,70%);min-width:180px;display:flex;flex-direction:column;color:#17384b;background:#f4f7fa;box-shadow:0 2px 12px #001d4255;border:1px solid #8ca8b9;padding:7px;gap:4px;border-radius:6px 6px 2px 2px;max-height:82%;overflow:auto}
 .pc-startmenu b{padding:.7em .5em;border-bottom:1px solid #c6d3da;font-size:.92em}
 .pc-desktop .pc-startmenu button{text-align:left;padding:.7em .5em;color:#1c3c50}
 .pc-desktop .pc-startmenu button:hover{background:#d7e8ef}
@@ -221,7 +250,7 @@ input[type=text],input:not([type]),textarea{font-size:max(16px,1em)}
 @media(orientation:portrait){.pc-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-site-head{gap:1cqw}.pc-balance{font-size:.8em}}
 @media(max-width:430px) and (orientation:portrait){.pc-site-head{flex-wrap:wrap}.pc-site-search{order:3;flex-basis:100%}.pc-detail{grid-template-columns:1fr}.pc-product-frame{max-width:55%}.pc-task-app{max-width:34%}}
 </style>
-<main><div id="screen"><canvas width="1536" height="1024"></canvas><div id="ui"></div><div id="loadOverlay"><div class="loadContent"><h2 id="loadTitle">Carregando a ESALQ...</h2><progress id="loadProgress" value="0" max="100"></progress><p id="loadMessage">Iniciando motor do jogo. Se esta tela não mudar, tente abrir o link no Chrome ou Safari.</p><button id="loadRetry" hidden>Recarregar</button><noscript>Ative o JavaScript para jogar.</noscript></div></div><div id="careerHUD" hidden><span><strong>★</strong> <b id="prestigeValue">0</b></span><span id="prestigeDelta" hidden></span><span id="cashValue">R$ 0,00</span></div><canvas id="sceneFade" width="1536" height="1024" hidden></canvas></div>
+<main><div id="screen"><canvas width="1536" height="1024"></canvas><div id="ui"></div><div id="loadOverlay"><div class="loadContent"><h2 id="loadTitle">Carregando a ESALQ...</h2><progress id="loadProgress" value="0" max="100"></progress><p id="loadMessage">Iniciando motor do jogo. Se esta tela não mudar, tente abrir o link no Chrome ou Safari.</p><button id="loadRetry" hidden>Recarregar</button><noscript>Ative o JavaScript para jogar.</noscript></div></div><div id="careerHUD" hidden><span><strong>★</strong> <b id="prestigeValue">0</b></span><span id="prestigeDelta" hidden></span><span id="cashValue">R$ 0,00</span><span id="cashDelta" hidden aria-live="polite"></span></div><canvas id="sceneFade" width="1536" height="1024" hidden></canvas></div>
 <footer><span id="hint">Carregando a ESALQ…</span><button id="sound">Som ligado</button><button id="full">⛶ Tela cheia</button><button id="menu">Menu</button></footer></main>
 <script>
 (function(){
@@ -258,7 +287,7 @@ function lensSwish(){if(muted||performance.now()-lastLensSwish<115)return;lastLe
 $('#sound').onclick=()=>{muted=!muted;if(openingAudio)openingAudio.muted=muted;syncFieldAudio();syncNewMusic();$('#sound').textContent=muted?'Som desligado':'Som ligado';if(muted){if(winAudio)winAudio.pause();if(audio)audio.suspend().catch(()=>{})}else{wakeAudio()}}
 function show(m,b,html,h){walking=false;c.style.touchAction=m==='inspection'?'none':'manipulation';if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
 function panel(m,b,html,h='Use o mouse ou Tab e Enter para escolher.'){show(m,b,'<section class="panel">'+html+'</section>',h)}
-function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 0.9.9 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
+function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 1.0.1 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
 function talk(b,who,lines,done){
  let j=0,clock,txt
  function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
@@ -277,7 +306,7 @@ function intro(){
  advance=finishOpening;openingTimer=setTimeout(finishOpening,11800)
 }
 function finishOpening(){if(mode!=='cinematic')return;stopOpening();startStory()}
-function startStory(){chadReturning=false;chadReturnMoving=false;prestige=0;cash=150;equipment=[];labPlates=0;completedCases=[];field=freshField();area=0;missionStage=0;attempts=0;escort=false;started=false;lessonStarted=false;notes=0;lens=false;cafe=0;callState=0;page=0;visited.clear();fail=0;hero=0;talk(1,'Prof. Bergamin',['Seja bem-vindo ao Departamento de Fitopatologia da ESALQ! Este é nosso laboratório, onde investigamos doenças de plantas.','A partir de hoje, você é um fitopatologista. Ainda tem muito a aprender, e aqui na ESALQ terá muitas oportunidades de desenvolver habilidades técnicas e científicas.','Sua grande meta será conquistar a Bota Fitopatológica, um símbolo de reconhecimento pela contribuição à ciência.','Para chegar lá, resolva problemas dos produtores, estude e faça bons diagnósticos. Seu prestígio vai crescer e abrir oportunidades, inclusive convites para congressos.','Cada serviço concluído poderá gerar uma remuneração. Invista esse dinheiro em materiais e equipamentos do laboratório para aprimorar suas análises.','Antes de começarmos, como posso chamar você?'],choose)}
+function startStory(){chadReturning=false;chadReturnMoving=false;prestige=0;cash=150;clearCashFlash();equipment=[];labPlates=0;completedCases=[];field=freshField();area=0;missionStage=0;attempts=0;escort=false;started=false;lessonStarted=false;notes=0;lens=false;cafe=0;callState=0;page=0;visited.clear();fail=0;hero=0;talk(1,'Prof. Bergamin',['Seja bem-vindo ao Departamento de Fitopatologia da ESALQ! Este é nosso laboratório, onde investigamos doenças de plantas.','A partir de hoje, você é um fitopatologista. Ainda tem muito a aprender, e aqui na ESALQ terá muitas oportunidades de desenvolver habilidades técnicas e científicas.','Sua grande meta será conquistar a Bota Fitopatológica, um símbolo de reconhecimento pela contribuição à ciência.','Para chegar lá, resolva problemas dos produtores, estude e faça bons diagnósticos. Seu prestígio vai crescer e abrir oportunidades, inclusive convites para congressos.','Cada serviço concluído poderá gerar uma remuneração. Invista esse dinheiro em materiais e equipamentos do laboratório para aprimorar suas análises.','Antes de começarmos, como posso chamar você?'],choose)}
 function choose(){panel('select',0,'<h2>Escolha seu personagem</h2>'+['Matheus','Amanda'].map((n,i)=>'<button class="hero" onclick="pick('+i+')"><span class="portrait" style="background-image:url('+imgs[3+i].src+')"></span>'+n+'</button>').join('')+'<p><label>Nome <input maxlength="16" id="name" autocomplete="off"></label></p><button onclick="begin()">Ir ao departamento ▶</button>','Escolha a aparência e edite o nome, se quiser.');pick(0);advance=begin}
 function pick(i){hero=i;document.querySelectorAll('.hero').forEach((e,j)=>e.classList.toggle('chosen',j===i));$('#name').value=['Matheus','Amanda'][i]}
 function begin(){started=true;updateCareerHUD();nome=$('#name').value.trim()||['Matheus','Amanda'][hero];x=750;y=865;dir=2;talk(1,'Prof. Bergamin',['Vamos lá, '+nome+'! Tenho um presente para você: o Fitodex. Nele você poderá consultar as doenças que encontrar durante sua jornada.','Você também receberá ligações de produtores que precisam de ajuda para resolver problemas fitopatológicos. Fique atento às ligações!','Para começar, você terá R$ 150 de auxílio para materiais. Veja seu dinheiro e seu prestígio no canto da tela. O laboratório tem uma seção de equipamentos.','A primeira aula com a professora Lilian já vai começar. Siga pelo corredor à esquerda. E nada de parar para tomar café, para não se atrasar!'],()=>reward('dex','Fitodex','Registra doenças descobertas e recebe ligações de produtores.',()=>reward('book','Caderno de anotações','Guarda os pontos principais das aulas.',map)))}
@@ -318,7 +347,7 @@ function map(){if(area===0&&!validPosition(x,y,0)){x=750;y=855}if(!escort&&npcCo
 // Laboratory catalogue. Coordinates source (sprite crop), face, world position and width.
 const labGoods=[
  {id:'placas',name:'10 placas vertidas com BDA',price:50,face:0,sprite:[42,85,301,212],place:[295,695,145],repeat:true,desc:'Lote de dez placas de Petri com meio BDA (batata-dextrose-ágar) já vertido, para futuras atividades de isolamento e cultivo.'},
- {id:'pincas',name:'Kit de pinças e espátulas',price:25,face:0,sprite:[412,90,328,206],place:[446,707,145],desc:'Conjunto de pinças e espátulas de aço inoxidável para manuseio de amostras e materiais no laboratório.'},
+ {id:'pincas',name:'Kit de alças, pinças e espátulas',price:25,face:0,sprite:[0,0,600,300],place:[446,707,145],desc:'Alças de inoculação, pinças e espátulas de aço inoxidável organizadas em uma bandeja para manipulação de amostras e materiais.'},
  {id:'lamparina',name:'Lamparina',price:10,face:0,sprite:[863,71,202,234],place:[600,690,80],desc:'Lamparina de laboratório, representada apagada, para futuras atividades de bancada.'},
  {id:'fosforo',name:'Caixa de fósforo e álcool',price:10,face:0,sprite:[1191,37,289,253],place:[687,697,112],desc:'Uma caixa de fósforos e um frasco de álcool, para o conjunto de materiais de bancada.'},
  {id:'autoclave',name:'Autoclave',price:500,face:2,sprite:[81,352,227,314],place:[375,913,327],desc:'Autoclave vertical para esterilização de materiais e meios de cultura por vapor sob pressão.'},
@@ -330,7 +359,9 @@ const labGoods=[
  {id:'molecular',name:'Kit molecular',price:2500,face:0,sprite:[777,732,364,270],place:[1219,707,255],desc:'Termociclador para PCR, sistema de eletroforese e conjunto inicial de reagentes para análises moleculares.'}
 ];
 const labFaces=['Bancada principal','Fluxo laminar','Autoclave e BOD','Entrada e pia'];
-const labBackground=gameImage('fp098_laboratorio.webp'),labSprites=gameImage('fp098_equipamentos.webp'),labPC=gameImage('fp098_pc.webp');
+const labBackground=gameImage('fp098_laboratorio.webp'),labSprites=gameImage('fp098_equipamentos.webp'),labPC=gameImage('fp098_pc.webp'),labTools=gameImage('fp100_alcas.webp'),labLogo=gameImage('fp100_labnelson.webp');
+function labItemImage(it){return it.id==='pincas'?labTools:labSprites}
+function labItemSprite(it){return it.id==='pincas'?[0,0,labTools.naturalWidth,labTools.naturalHeight]:it.sprite}
 let labFace=0,labPlates=0,labAssetsReady=false,labLoadPromise=null;
 function ownsLabItem(it){return it.id==='placas'?labPlates>0:equipment.includes(it.id)}
 function drawLab(){
@@ -340,9 +371,9 @@ function drawLab(){
  // The computer is a fixed furnishing, present even in a brand-new laboratory.
  if(labFace===0){g.drawImage(labPC,318,126,931,796,37,478,250,214)}
  for(const it of labGoods){if(it.face!==labFace||!ownsLabItem(it))continue;
-  const [sx,sy,sw,sh]=it.sprite,[dx,base,dw]=it.place,dh=dw*sh/sw;
+  const [sx,sy,sw,sh]=labItemSprite(it),[dx,base,dw]=it.place,dh=dw*sh/sw;
   g.fillStyle='rgba(55,34,22,.20)';g.beginPath();g.ellipse(dx+dw/2,base-4,dw*.46,Math.max(4,dw*.025),0,0,Math.PI*2);g.fill();
-  g.drawImage(labSprites,sx,sy,sw,sh,dx,base-dh,dw,dh);
+  g.drawImage(labItemImage(it),sx,sy,sw,sh,dx,base-dh,dw,dh);
   if(it.id==='placas'){g.fillStyle='#173b2de8';g.fillRect(dx+dw*.52,base-30,64,30);g.font='bold 20px monospace';g.textAlign='center';g.fillStyle='#fff1cf';g.fillText(String(labPlates),dx+dw*.52+32,base-8);g.textAlign='left'}
  }
  g.imageSmoothingEnabled=true;
@@ -351,7 +382,7 @@ async function ensureLabAssets(){
  if(labAssetsReady)return true;
  if(labLoadPromise)return labLoadPromise;
  assetLoading=true;const previousHint=hint.textContent,wasPaused=paused;paused=true;
- labLoadPromise=(async()=>{try{await loadGroup([labBackground,labSprites,labPC],'Preparando o laboratório…');labAssetsReady=true;$('#loadOverlay').hidden=true;hint.textContent=previousHint;return true}
+ labLoadPromise=(async()=>{try{await loadGroup([labBackground,labSprites,labPC,labTools,labLogo],'Preparando o laboratório…');labAssetsReady=true;$('#loadOverlay').hidden=true;hint.textContent=previousHint;return true}
  catch(e){assetError(e);return false}
  finally{assetLoading=false;paused=wasPaused;labLoadPromise=null}})();
  return labLoadPromise;
@@ -376,7 +407,7 @@ function turnLab(d){if(mode!=='lab'||paused)return;showLab(labFace+d);dialogClic
 function leaveLab(){if(mode!=='lab')return;dismiss();x=1290;y=520;dir=0;area=0;map()}
 function drawProductArt(canvas,it){
  if(!canvas||!it)return;
- const ctx=canvas.getContext('2d'),[sx,sy,sw,sh]=it.sprite,W=canvas.width,H=canvas.height,k=Math.min(W*.93/sw,H*.91/sh);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;ctx.drawImage(labSprites,sx,sy,sw,sh,(W-sw*k)/2,(H-sh*k)/2,sw*k,sh*k)
+ const ctx=canvas.getContext('2d'),[sx,sy,sw,sh]=labItemSprite(it),W=canvas.width,H=canvas.height,k=Math.min(W*.93/sw,H*.91/sh);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;ctx.drawImage(labItemImage(it),sx,sy,sw,sh,(W-sw*k)/2,(H-sh*k)/2,sw*k,sh*k)
 }
 // Fictional desktop and internal browser. The only supported web address is the in-game shop.
 const pcHome='https://labnelson.local/';
@@ -384,7 +415,7 @@ const pcCategories=[
  ['todos','Todos'],['bancada','Bancada'],['equipamentos','Equipamentos'],['microscopia','Microscopia'],['molecular','Molecular']
 ];
 const pcCategoryItems={bancada:['placas','pincas','lamparina','fosforo','verter'],equipamentos:['autoclave','bod','fluxo'],microscopia:['microscopio','laminas'],molecular:['molecular']};
-let pcState={open:false,minimized:false,start:false,history:[],cursor:-1};
+let pcState={open:false,minimized:false,start:false,history:[],cursor:-1,utility:null,utilityMinimized:false};
 function pcEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function pcClick(){
  if(muted)return;
@@ -397,7 +428,7 @@ function pcClick(){
 }
 function openLabPC(){
  if(mode!=='lab'||labFace!==0||paused)return;
- pcClick();pcState={open:false,minimized:false,start:false,history:[],cursor:-1};renderPC();
+ pcClick();pcState={open:false,minimized:false,start:false,history:[],cursor:-1,utility:null,utilityMinimized:false};renderPC();
 }
 function exitPC(){if(mode!=='pc')return;pcState.start=false;showLab(0)}
 function pcClock(){const d=new Date();return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
@@ -429,21 +460,21 @@ function pcParse(address){
 }
 function pcOpenBrowser(){
  if(mode!=='pc')return;
- pcState.start=false;pcState.open=true;pcState.minimized=false;
+ pcState.start=false;pcState.open=true;pcState.minimized=false;pcState.utilityMinimized=!!pcState.utility;
  if(pcState.cursor<0){pcState.history=[pcHome];pcState.cursor=0}
  renderPC();
 }
 function pcNavigate(address){
  if(mode!=='pc')return;
  const page=pcParse(address);
- pcState.open=true;pcState.minimized=false;pcState.start=false;
+ pcState.open=true;pcState.minimized=false;pcState.start=false;pcState.utilityMinimized=!!pcState.utility;
  if(pcCurrent()!==page.address||pcState.cursor<0){pcState.history=pcState.history.slice(0,pcState.cursor+1);pcState.history.push(page.address);pcState.cursor=pcState.history.length-1}
  renderPC();
 }
 function pcHistory(d){const next=pcState.cursor+d;if(mode!=='pc'||next<0||next>=pcState.history.length)return;pcState.cursor=next;renderPC()}
 function pcCloseBrowser(){pcState.open=false;pcState.minimized=false;pcState.start=false;pcState.history=[];pcState.cursor=-1;renderPC()}
 function pcMinimize(){pcState.minimized=true;pcState.start=false;renderPC()}
-function pcTask(){if(!pcState.open)return pcOpenBrowser();pcState.minimized=!pcState.minimized;pcState.start=false;renderPC()}
+function pcTask(){if(!pcState.open)return pcOpenBrowser();pcState.minimized=!pcState.minimized;pcState.start=false;if(!pcState.minimized)pcState.utilityMinimized=!!pcState.utility;renderPC()}
 function pcToggleStart(){pcState.start=!pcState.start;renderPC()}
 function pcGoAddress(e){e.preventDefault();const el=$('#pcAddress');pcNavigate(el?el.value:pcHome)}
 function pcSearch(e){e.preventDefault();const el=$('#pcSearch'),q=el?el.value.trim().slice(0,80):'';pcNavigate(pcHome+'produtos?q='+encodeURIComponent(q))}
@@ -464,7 +495,7 @@ function pcProductDetail(i){
 }
 function pcSite(page){
  if(page.page==='error')return '<div class="pc-web-error"><h2>Não foi possível abrir a página</h2><p>Este navegador fictício acessa apenas a loja LABnelson do jogo.</p><button onclick="pcNavigate(pcHome)">Ir para LABnelson</button></div>';
- return '<header class="pc-site-head"><button class="pc-brand" onclick="pcNavigate(pcHome)" aria-label="Página inicial LABnelson"><span>LAB</span><b>nelson</b></button><form class="pc-site-search" onsubmit="pcSearch(event)"><input id="pcSearch" aria-label="Buscar produtos" placeholder="Buscar produtos..." value="'+pcEsc(page.query||'')+'"><button type="submit" aria-label="Pesquisar">⌕</button></form><div class="pc-balance"><small>Seu saldo</small><b>'+money(cash)+'</b></div></header>'+
+ return '<header class="pc-site-head"><button class="pc-brand" onclick="pcNavigate(pcHome)" aria-label="Página inicial LABnelson"><img class="pc-ln-small" src="fp100_labnelson.webp" alt=""><span>LAB<b>nelson</b></span></button><form class="pc-site-search" onsubmit="pcSearch(event)"><input id="pcSearch" aria-label="Buscar produtos" placeholder="Buscar produtos..." value="'+pcEsc(page.query||'')+'"><button type="submit" aria-label="Pesquisar">⌕</button></form><div class="pc-balance"><small>Seu saldo</small><b>'+money(cash)+'</b></div></header>'+
  (page.page==='product'?pcProductDetail(page.i):pcProductList(page))+
  '<footer class="pc-site-foot">LABnelson · Loja virtual do jogo</footer>';
 }
@@ -474,30 +505,67 @@ function pcBrowser(){
  '<div class="pc-browserbar"><button aria-label="Voltar" onclick="pcHistory(-1)" '+(pcState.cursor<=0?'disabled':'')+'>←</button><button aria-label="Avançar" onclick="pcHistory(1)" '+(pcState.cursor>=pcState.history.length-1?'disabled':'')+'>→</button><button aria-label="Recarregar" onclick="renderPC()">↻</button><button aria-label="Página inicial" onclick="pcNavigate(pcHome)">⌂</button><form class="pc-address-form" onsubmit="pcGoAddress(event)"><input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" id="pcAddress" aria-label="Endereço ou link" value="'+pcEsc(page.address)+'"><button type="submit" aria-label="Abrir endereço">Ir</button></form></div>'+
  '<div class="pc-webpage">'+pcSite(page)+'</div></section>';
 }
+// These are intentional fictional low-end specifications, not the player's device data.
+const pcHardware=[
+ ['Processador','1 núcleo · 1,2 GHz','Muito lento'],
+ ['Memória RAM','512 MB DDR2','Insuficiente'],
+ ['Armazenamento','HD de 40 GB · 900 MB livres','Quase cheio'],
+ ['Placa de vídeo','Integrada · 32 MB','Muito fraca'],
+ ['Conexão de rede','10 Mb/s','Lenta'],
+ ['Sistema operacional','Versão antiga · sem suporte','Desatualizado']
+];
+const pcUtilityLabels={computer:'Meu Computador',trash:'Lixeira'};
+function pcOpenUtility(kind){if(mode!=='pc'||!Object.prototype.hasOwnProperty.call(pcUtilityLabels,kind))return;pcState.utility=kind;pcState.utilityMinimized=false;pcState.minimized=pcState.open;pcState.start=false;renderPC()}
+function pcCloseUtility(){pcState.utility=null;pcState.utilityMinimized=false;pcState.start=false;renderPC()}
+function pcMinimizeUtility(){pcState.utilityMinimized=true;pcState.start=false;renderPC()}
+function pcUtilityTask(){if(!pcState.utility)return;if(pcState.utilityMinimized){pcState.utilityMinimized=false;pcState.minimized=pcState.open;pcState.start=false;renderPC()}else pcMinimizeUtility()}
+function pcUtilityWindow(){
+ const kind=pcState.utility,isComputer=kind==='computer',name=pcUtilityLabels[kind];
+ const icon=isComputer?'<span aria-hidden="true" class="pc-system-icon"></span>':'<span aria-hidden="true" class="pc-trash-icon"><i></i></span>';
+ const content=isComputer?'<div class="pc-utility-title">'+icon+'<div><h2>Computador do laboratório</h2><p>Propriedades e configurações do sistema</p></div></div><div class="pc-critical">⚠ Desempenho geral: péssimo</div><table class="pc-specs"><thead><tr><th scope="col">Componente</th><th scope="col">Configuração</th><th scope="col">Avaliação</th></tr></thead><tbody>'+pcHardware.map(([k,v,a])=>'<tr><th scope="row">'+k+'</th><td class="pc-bad">'+v+'</td><td class="pc-bad-status">'+a+'</td></tr>').join('')+'</tbody></table>':'<div class="pc-utility-title">'+icon+'<div><h2>Lixeira</h2><p>0 arquivos excluídos</p></div></div><div class="pc-recycle-empty">'+icon+'<b>A Lixeira está vazia.</b></div>';
+ return '<section class="pc-utility" aria-label="'+name+'"><div class="pc-titlebar"><b>'+name+'</b><button aria-label="Minimizar '+name+'" onclick="pcMinimizeUtility()">−</button><button aria-label="Fechar '+name+'" onclick="pcCloseUtility()">×</button></div><div class="pc-utility-body">'+content+'</div></section>';
+}
 function renderPC(){
- const browser=pcState.open&&!pcState.minimized;
- const desktop='<div class="pc-workspace">'+(browser?pcBrowser():'<div class="pc-shortcuts"><button class="pc-shortcut" onclick="pcOpenBrowser()" aria-label="Abrir site LABnelson"><span class="pc-ln-icon">LN</span><span>LABnelson</span></button><button class="pc-shortcut" onclick="pcOpenBrowser()" aria-label="Abrir navegador"><span class="pc-internet-icon">◉</span><span>Navegador</span></button></div><div class="pc-wallpaper-mark" aria-hidden="true"></div>')+'</div>';
- const start=pcState.start?'<div class="pc-startmenu"><b>Computador do laboratório</b><button onclick="pcOpenBrowser()">◉ Navegador</button><button onclick="pcOpenBrowser()">LN &nbsp; LABnelson</button><button onclick="exitPC()">⏻ &nbsp; Sair do computador</button></div>':'';
- show('pc',18,'<div class="pc-desktop">'+desktop+start+'<div class="pc-taskbar"><button class="pc-start" onclick="pcToggleStart()" aria-expanded="'+pcState.start+'"><span aria-hidden="true">◆</span> Iniciar</button><button class="pc-task-app" onclick="pcTask()" aria-label="Navegador">'+(pcState.open?'◉ LABnelson':'◉ Navegador')+'</button><span class="pc-task-spacer"></span><div class="pc-system-time"><span id="pcClock">'+pcClock()+'</span><small id="pcDate">'+pcDate()+'</small></div><button class="pc-exit" onclick="exitPC()" title="Voltar ao laboratório">Sair do PC</button></div></div>','Computador do laboratório · Abra o atalho LABnelson.');
+ const utility=pcState.utility&&!pcState.utilityMinimized,browser=pcState.open&&!pcState.minimized&&!utility;
+ const desktop='<div class="pc-workspace">'+(browser?pcBrowser():'<div class="pc-shortcuts"><button class="pc-shortcut" onclick="pcOpenBrowser()" aria-label="Abrir site LABnelson"><img class="pc-ln-icon" src="fp100_labnelson.webp" alt=""><span>LABnelson</span></button><button class="pc-shortcut" onclick="pcOpenBrowser()" aria-label="Abrir navegador"><span class="pc-internet-icon">◉</span><span>Navegador</span></button><button class="pc-shortcut" onclick="pcOpenUtility(&quot;computer&quot;)" aria-label="Abrir Meu Computador"><span class="pc-system-icon" aria-hidden="true"></span><span>Meu Computador</span></button><button class="pc-shortcut" onclick="pcOpenUtility(&quot;trash&quot;)" aria-label="Abrir Lixeira"><span class="pc-trash-icon" aria-hidden="true"><i></i></span><span>Lixeira</span></button></div><div class="pc-wallpaper-mark" aria-hidden="true"></div>'+(utility?pcUtilityWindow():''))+'</div>';
+ const start=pcState.start?'<div class="pc-startmenu"><b>Computador do laboratório</b><button onclick="pcOpenBrowser()">◉ Navegador</button><button onclick="pcOpenBrowser()"><img class="pc-ln-small" src="fp100_labnelson.webp" alt=""> LABnelson</button><button onclick="pcOpenUtility(&quot;computer&quot;)">Meu Computador</button><button onclick="pcOpenUtility(&quot;trash&quot;)">Lixeira</button><button onclick="exitPC()">⏻ &nbsp; Sair do computador</button></div>':'';
+ show('pc',18,'<div class="pc-desktop">'+desktop+start+'<div class="pc-taskbar"><button class="pc-start" onclick="pcToggleStart()" aria-expanded="'+pcState.start+'"><span aria-hidden="true">◆</span> Iniciar</button><button class="pc-task-app" onclick="pcTask()" aria-label="Navegador">'+(pcState.open?'◉ LABnelson':'◉ Navegador')+'</button>'+(pcState.utility?'<button class="pc-task-app pc-utility-task '+(utility?'active':'')+'" onclick="pcUtilityTask()" aria-label="'+pcUtilityLabels[pcState.utility]+'">'+pcUtilityLabels[pcState.utility]+'</button>':'')+'<span class="pc-task-spacer"></span><div class="pc-system-time"><span id="pcClock">'+pcClock()+'</span><small id="pcDate">'+pcDate()+'</small></div><button class="pc-exit" onclick="exitPC()" title="Voltar ao laboratório">Sair do PC</button></div></div>','Computador do laboratório · Escolha um atalho.');
  $('#careerHUD').hidden=true;
  document.querySelectorAll('.pc-product-img').forEach(el=>drawProductArt(el,labGoods[Number(el.dataset.labItem)]))
 }
 ui.addEventListener('click',e=>{if(mode==='pc'&&e.target.closest?.('button,input,a,select'))pcClick()},true);
 function buyEquipment(i){
  const it=labGoods[i];if(mode!=='pc'||!it||(!it.repeat&&ownsLabItem(it))||cash<it.price)return;
- cash-=it.price;
+ changeCash(-it.price);
  if(it.id==='placas')labPlates+=10;
  if(!equipment.includes(it.id))equipment.push(it.id);
  updateCareerHUD();dismiss();showLab(it.face,it.id==='placas'?'10 placas adquiridas · Estoque: '+labPlates:'Adquirido: '+it.name);
- autoSave();victory()
+ autoSave()
 }
 let prestige=0,cash=150,equipment=[],completedCases=[];
+let cashFlashTimer;
+function clearCashFlash(){clearTimeout(cashFlashTimer);$('#cashDelta').hidden=true}
+function cashRegister(){
+ if(muted)return;
+ try{wakeAudio();if(!audio)return;
+ const play=()=>{if(muted)return;const t=audio.currentTime+.015,d=.065,buf=audio.createBuffer(1,Math.ceil(audio.sampleRate*d),audio.sampleRate),data=buf.getChannelData(0);
+ for(let i=0;i<data.length;i++){const u=i/data.length;data[i]=(Math.random()*2-1)*(Math.exp(-u*10)+.45*Math.exp(-Math.abs(u-.42)*42))*.65}
+ const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();src.buffer=buf;filter.type='bandpass';filter.frequency.value=1250;filter.Q.value=.85;gain.gain.value=.16;src.connect(filter);filter.connect(gain);gain.connect(audio.destination);src.start(t);
+ // Short metal chime, like a cash register opening; quiet enough under the game music.
+ tone(89,t+.065,.16,.095,'triangle');tone(96,t+.12,.27,.075,'sine');tone(101,t+.12,.19,.023,'sine');
+ };if(audio.state==='suspended')audio.resume().then(play).catch(()=>{});else play();
+ }catch{}
+}
+function changeCash(delta){
+ if(!Number.isSafeInteger(delta)||delta===0||cash+delta<0||!Number.isSafeInteger(cash+delta))return false;
+ cash+=delta;updateCareerHUD();const el=$('#cashDelta');clearCashFlash();el.className=delta>0?'gain':'loss';el.textContent=(delta>0?'+':'-')+money(Math.abs(delta));el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';cashFlashTimer=setTimeout(()=>{el.hidden=true},1900);cashRegister();return true;
+}
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function updateCareerHUD(){$('#careerHUD').hidden=!started;$('#prestigeValue').textContent=prestige;$('#cashValue').textContent=money(cash)}
 function careerTier(){return prestige>=100?'Candidato à Bota':prestige>=50?'Pesquisador de referência':prestige>=20?'Fitopatologista reconhecido':prestige>=10?'Fitopatologista em ascensão':'Fitopatologista iniciante'}
 function analysisLevel(){return labGoods.filter(ownsLabItem).length}
 function addPrestige(points){prestige=Math.max(0,prestige+points);updateCareerHUD();autoSave()}
-function finishCase(caseId,basePay,points=5){if(completedCases.includes(caseId))return false;const payout=Math.round(basePay*(1+Math.min(prestige,100)/100));completedCases.push(caseId);cash+=payout;prestige+=points;updateCareerHUD();autoSave();return true}
+function finishCase(caseId,basePay,points=5){if(completedCases.includes(caseId))return false;const payout=Math.round(basePay*(1+Math.min(prestige,100)/100));completedCases.push(caseId);prestige+=points;changeCash(payout);updateCareerHUD();autoSave();return true}
 function career(){box('<h2>Minha carreira</h2><div class="careerGoal"><img src="'+trophyArt+'" alt="Bota Fitopatológica"><p><b>Conquistar a Bota Fitopatológica</b><br>'+careerTier()+'<br>★ '+prestige+' / 100</p></div><progress class="careerprogress" max="100" value="'+Math.min(100,prestige)+'"></progress><p>Saldo: '+money(cash)+' · Equipamentos: '+analysisLevel()+'/'+labGoods.length+'</p><p>★ 10 — ampliar chamados de produtores<br>★ 20 — convites para congressos<br>★ 50 — serviços de maior valor<br>★ 100 — candidatura à Bota</p><p><small>Metas do jogo. Novos casos, congressos e a premiação entram nos próximos capítulos.</small></p><button onclick="pauseMenu()">◀ Voltar</button>','inventory')}
 function interact(){if(mode!=='map'||active<0||escort||chadReturning)return
  let r=availableRooms()[active];if(!r)return;
@@ -636,7 +704,7 @@ function draw(now){
  drawSceneFade(now);requestAnimationFrame(draw)
 }
 window.onkeydown=e=>{if(!bootReady||assetLoading||paused||fadeStart!==null)return;
- if(mode==='pc'){if(e.key==='Escape'){e.preventDefault();if(pcState.start){pcState.start=false;renderPC()}else if(pcState.open&&!pcState.minimized)pcCloseBrowser();else exitPC()}return}
+ if(mode==='pc'){if(e.key==='Escape'){e.preventDefault();if(pcState.start){pcState.start=false;renderPC()}else if(pcState.utility&&!pcState.utilityMinimized)pcCloseUtility();else if(pcState.open&&!pcState.minimized)pcCloseBrowser();else exitPC()}return}
  if(e.key==="Escape"){if(mode==='cinematic')finishOpening();else if(mode==='travel')endTravel();else pauseMenu();return}
  if(mode==='zoom'){if(e.key==='Escape')closePhoto();return}
  let k=e.key.toLowerCase()
@@ -733,7 +801,7 @@ function loadGameCore(s){
  if(s?.v===3&&(s.area??0)===0&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!validPosition(s.x,s.y,0))s={...s,x:750,y:855};
  if(s?.v===3&&s.area===1&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!parkingGround(s.x,s.y))s={...s,x:s.missionStage>=5?875:740,y:s.missionStage>=5?590:905};
  if(!s||s.v!==3||typeof s.nome!=='string'||s.nome.length>16||![0,1].includes(s.hero)||!Number.isInteger(s.page)||!cards[s.page]||!Number.isInteger(s.notes)||s.notes<0||s.notes>9||!Array.isArray(s.visited)||!Number.isFinite(s.x)||!Number.isFinite(s.y)||!validPosition(s.x,s.y,s.area===2?2:s.area===1?1:0,s.missionStage??0)||![0,1,2,3].includes(s.dir))throw Error()
- stopOpening();dismiss();started=true;prestige=Number.isSafeInteger(s.prestige)&&s.prestige>=0?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>id==='coleta'||labGoods.some(it=>it.id===id)))]:[];labPlates=Number.isSafeInteger(s.labPlates)&&s.labPlates>=0?s.labPlates:equipment.includes('placas')?10:0;if(labPlates>0&&!equipment.includes('placas'))equipment.push('placas');completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}return map()};
+ stopOpening();dismiss();clearCashFlash();started=true;prestige=Number.isSafeInteger(s.prestige)&&s.prestige>=0?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>id==='coleta'||labGoods.some(it=>it.id===id)))]:[];labPlates=Number.isSafeInteger(s.labPlates)&&s.labPlates>=0?s.labPlates:equipment.includes('placas')?10:0;if(labPlates>0&&!equipment.includes('placas'))equipment.push('placas');completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}return map()};
  if(s.pos==='end')return end()
  if(s.pos==='coffee'&&!lessonStarted&&!cafe)return coffee()
  if(!lens&&(s.pos==='lesson'||s.pos==='quiz')){lesson();return}
@@ -997,7 +1065,7 @@ const managementQuestions=[
 function management(msg=''){if(missionStage!==8||!field.diagnosis)return;if(field.manejo>=4)return finishSantaRita();const q=managementQuestions[field.manejo];box('<h2>'+q[0]+'</h2><p>Etapa '+(field.manejo+1)+' de 4</p><p>'+(msg||q[1])+'</p>'+q[2].map((v,i)=>'<button onclick="chooseManagement('+i+')">'+v+'</button>').join('')+'<button onclick="dismiss();map()">◀ Voltar</button>','fieldPanel')}
 function chooseManagement(i){if(missionStage!==8||!field.diagnosis||field.manejo>=4)return;const q=managementQuestions[field.manejo];if(i!==q[3]){field.wrongManagement++;casePoints(-1);dismiss();return farmerTalk(['Tá certo isso, moço?'],[2],()=>management())}field.manejo++;casePoints(2);victory();box('<h2>✓ Recomendação correta!</h2><p>'+q[4]+'</p><p>★ +2 prestígio</p><button onclick="managementReaction()">Continuar ▶</button>','inventory caseChoice')}
 function managementReaction(){dismiss();const q=managementQuestions[field.manejo-1];farmerTalk([q[6]],[0],managementIntro)}
-function finishSantaRita(){if(missionStage!==8)return;missionStage=9;let pay=0;if(!completedCases.includes('santa-rita')){completedCases.push('santa-rita');cash+=50;pay=50}field.report={score:100,pay,points:field.earned-field.lost};updateCareerHUD();autoSave();dismiss();victory();farmerTalk(['Desgrama, cumpadi! Num sabia de nada disso, não! É por isso que num consigo produzí essa danada de soja.','Toma aqui cinquenta real, cumpadi. É pouquinho, mas num tô conseguindo produzí direito. Brigadão, viu!'],[2,0],fieldResult)}
+function finishSantaRita(){if(missionStage!==8)return;missionStage=9;let pay=0;if(!completedCases.includes('santa-rita')){completedCases.push('santa-rita');pay=50;changeCash(pay)}field.report={score:100,pay,points:field.earned-field.lost};updateCareerHUD();autoSave();dismiss();if(pay){setTimeout(victory,450)}else victory();farmerTalk(['Desgrama, cumpadi! Num sabia de nada disso, não! É por isso que num consigo produzí essa danada de soja.','Toma aqui cinquenta real, cumpadi. É pouquinho, mas num tô conseguindo produzí direito. Brigadão, viu!'],[2,0],fieldResult)}
 function fieldResult(){let r=field.report;box('<h2>✓ Missão concluída!</h2><p>Fazenda Santa Rita · Ferrugem-asiática da soja</p>'+(r?'<p>Prestígio líquido: '+r.points+' · +'+money(r.pay)+'</p>':'')+'<p>Nova doença registrada no Fitodex. As observações estão no caderno.</p><button onclick="dismiss();map()">Continuar ▶</button>','inventory')}
 function farmCar(){if(missionStage<9)return talk(15,'Chaddad',['Pode ir lá, eu tô descansando um pouquinho aqui. Quando terminar, me chama.'],map);panel('returnFarm',15,'<h2>Voltar à ESALQ?</h2><p>Chaddad está pronto para voltar.</p><button onclick="travelReturn=true;startTravel()">Entrar no carro</button><button onclick="map()">Ficar na fazenda</button>','Visita concluída.')}
 function drawLowerPlotDamage(){
