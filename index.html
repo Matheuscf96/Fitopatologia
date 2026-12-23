@@ -285,6 +285,31 @@ dialog.fitodexPanel .dex-housing-controls .dex-home-key{border-radius:18px;backg
 @media (orientation:portrait){dialog.fitodexPanel{height:min(83dvh,630px);width:min(93vw,510px);font-size:clamp(12px,3.3vw,17px)}.dex-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dex-media-view img{max-height:40dvh}}
 @media(max-height:430px) and (orientation:landscape){dialog.fitodexPanel{height:94dvh;max-height:94dvh;padding:6px;gap:4px;font-size:12px}.dex-housing-top{font-size:13px}.dex-lcd{border-width:4px}.dex-lcd-body{padding:6px 8px}.dex-housing-controls button{min-height:25px}.dex-media-view img{max-height:40dvh}}
 
+/* First-person paper exam; the scene behind the questions is the new red polo artwork. */
+.exam-paper{position:absolute;left:28.4%;top:4.6%;width:43%;height:82%;color:#302c26;display:flex;flex-direction:column;text-align:left;gap:.36cqw;padding:.65cqw 1.1cqw .6cqw;pointer-events:auto;font:normal clamp(9px,1.28cqw,15px)/1.15 Arial,sans-serif;overflow:hidden}
+.exam-header{flex:none;border-bottom:1px solid #9f8e70;padding-bottom:.45cqw}
+.exam-header>div:first-child{font-size:.72em;letter-spacing:.09em;font-weight:bold;text-align:center}
+.exam-header h2{font:bold 1.22em/1.12 Georgia,serif;margin:.3em 0;text-align:center;color:#26302a}
+.exam-student{display:flex;align-items:center;gap:.3em;font-size:.9em}.exam-student #examName{flex:1;border-bottom:1px dotted #736651}
+.exam-grade-inline{text-align:right;font:bold 1.1em Georgia;color:#973c35}
+.exam-questions{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;justify-content:flex-start;gap:.4cqw;touch-action:pan-y}
+.exam-question{flex:none;min-height:0;border-bottom:1px dotted #b0a68f;padding:0 0 .25cqw;display:flex;flex-direction:column;gap:.2cqw}
+.exam-question b{font-weight:700;line-height:1.15}
+.exam-options{display:flex;flex-wrap:wrap;column-gap:.7em;row-gap:0}
+.exam-paper button.exam-choice{display:inline-flex;align-items:baseline;gap:.3em;text-align:left;font:inherit;color:#302c26;background:transparent;border:none;border-radius:0;box-shadow:none;margin:0;padding:.15em .15em;min-width:0;line-height:1.18;white-space:normal;max-width:100%}
+.exam-paper button.exam-choice:focus-visible,.exam-paper button.exam-choice:hover{outline:1px solid #b18d49;background:#c8ad6e28;color:#292b27}
+.exam-mark{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;width:.9em;height:.9em;border:1px solid #59574d;font:bold 1.04em/1 Arial;color:#123a86}
+.exam-choice.marked{font-weight:bold!important;color:#123a86!important}.exam-choice.correct .exam-mark,.exam-check{color:#236b39}.exam-choice.incorrect .exam-mark{color:#b12620}.exam-choice:disabled{opacity:1;cursor:default}
+.exam-paper-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.35em;border-top:1px solid #aa9a7b;padding-top:.3em;font-size:.9em;font-weight:bold;color:#564735}
+.exam-paper-nav button{background:#e5d4ac;color:#554220;border:1px solid #9b835b;box-shadow:none;border-radius:2px;font:inherit;margin:0;padding:.35em .55em;white-space:nowrap}
+.exam-paper-nav button:disabled{opacity:.5}
+.exam-controls,.exam-report{position:absolute;right:1%;top:33%;width:24.5%;display:flex;flex-direction:column;gap:.45cqw;align-items:stretch;padding:.8cqw;border:.22cqw solid #ad8353;border-radius:.55cqw;background:#153c2fea;color:#fff0c9;pointer-events:auto;font:bold clamp(10px,1.48cqw,19px)/1.2 monospace;text-align:center;z-index:3}
+.exam-controls button,.exam-report button{margin:0;padding:.55cqw .4cqw;font:inherit;white-space:normal}
+.exam-report{top:20%;gap:.4cqw}.exam-report small{font-size:.8em;letter-spacing:0}.exam-score{font:900 4cqw Georgia,serif;color:#ffe3a2}.exam-gain{color:#a8ed9c}.exam-loss{color:#ff9b87}.exam-net{border-top:1px solid #a17d52;padding-top:.4em}
+.exam-paper.enlarged{left:4%;top:3%;width:68.5%;height:94%;background:linear-gradient(25deg,#fff6db,#fff9e8 48%,#fff0cf);border:1px solid #a69673;box-shadow:0 5px 14px #0008;z-index:2;padding:1.25cqw 1.7cqw;font-size:clamp(12px,1.7cqw,21px)}
+.exam-paper.enlarged .exam-questions{gap:.55cqw}.exam-paper.enlarged .exam-options{column-gap:1em}.exam-paper.enlarged .exam-choice{min-height:1.55em}.ivan-viewer .koch-full{width:63%;height:auto;max-height:94%;object-fit:contain;image-rendering:pixelated}.ivan-viewer div{width:31%!important}
+@media(max-width:600px) and (orientation:portrait){.exam-paper{font-size:8.5px}.exam-paper.enlarged{font-size:11px}.exam-controls,.exam-report{font-size:9px}}
+
 </style>
 <main><div id="screen"><canvas width="1536" height="1024"></canvas><div id="ui"></div><div id="loadOverlay"><div class="loadContent"><h2 id="loadTitle">Carregando a ESALQ...</h2><progress id="loadProgress" value="0" max="100"></progress><p id="loadMessage">Iniciando motor do jogo. Se esta tela não mudar, tente abrir o link no Chrome ou Safari.</p><button id="loadRetry" hidden>Recarregar</button><noscript>Ative o JavaScript para jogar.</noscript></div></div><div id="careerHUD" hidden><span><strong>★</strong> <b id="prestigeValue">0</b></span><span id="prestigeDelta" hidden></span><span id="cashValue">R$ 0,00</span><span id="cashDelta" hidden aria-live="polite"></span></div><div id="dexUnlock" role="status" aria-live="polite" hidden><b>FITODEX · NOVO REGISTRO</b><span>Ferrugem-asiática da soja desbloqueada!</span><small>Consulte a ficha no seu Fitodex.</small></div><canvas id="sceneFade" width="1536" height="1024" hidden></canvas></div>
 <footer><span id="hint">Carregando a ESALQ…</span><button id="sound">Som ligado</button><button id="full">⛶ Tela cheia</button><button id="menu">Menu</button></footer></main>
@@ -323,10 +348,10 @@ function lensSwish(){if(muted||performance.now()-lastLensSwish<115)return;lastLe
 $('#sound').onclick=()=>{muted=!muted;if(openingAudio)openingAudio.muted=muted;syncFieldAudio();syncNewMusic();$('#sound').textContent=muted?'Som desligado':'Som ligado';if(muted){if(winAudio)winAudio.pause();if(audio)audio.suspend().catch(()=>{})}else{wakeAudio()}}
 function show(m,b,html,h){walking=false;c.style.touchAction=m==='inspection'?'none':'manipulation';if(mode&&b!==scene)beginSceneFade();mode=m;scene=b;keys={};route=[];active=-1;ui.innerHTML=html;hint.textContent=h;advance=null;syncFieldAudio();syncNewMusic()}
 function panel(m,b,html,h='Use o mouse ou Tab e Enter para escolher.'){show(m,b,'<section class="panel">'+html+'</section>',h)}
-function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 1.0.2 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
+function title(){stopOpening();started=false;updateCareerHUD();panel('title',0,'<small>PIRACICABA • ESALQ</small><h1>FITOPATOLOGIA</h1><p>A jornada de um cientista</p><button class="start" onclick="newGame()">▶ Novo jogo</button>'+(readSlot()?'<button class="start" onclick="loadGame()">Continuar</button>':'')+'<button class="start" onclick="transfer()">Restaurar backup</button><br><small>CAPÍTULO 01 · O PRIMEIRO DIA</small>','Versão 1.0.3 · Web · Protótipo independente com diálogos fictícios.');advance=newGame}
 function talk(b,who,lines,done){
  let j=0,clock,txt
- function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
+ function line(){show('talk',b,'<div class="talk"><span class="label">◆ '+who+'</span><span id="line"></span><span class="next">▼</span></div>','Clique, toque ou pressione Enter para avançar.');if(b===16)farmerPose=farmerTalkPoses[j]??0;if(b===15&&who==='Chaddad')ui.querySelector('.talk').classList.add('outsideTalk');concern=b===1&&lines[j].includes("nada de parar para tomar café");if(b===19)ivanPose=ivan.step==='intro'?[0,1,2][j%3]:[3,1][j%2];if(b===2)pose=lines[j].startsWith('Isso')?3:1;txt=$('#line');clock=performance.now()
  advance=()=>{dialogClick();if(txt.textContent!==lines[j]){clock=-1e6;txt.textContent=lines[j];return}if(++j<lines.length)line();else done()};ui.querySelector('.talk').onclick=advance}
  line();function type(){if(mode!=='talk'||txt!==$('#line'))return;txt.textContent=lines[j].slice(0,Math.floor((performance.now()-clock)/17));requestAnimationFrame(type)}type()
 }
@@ -342,7 +367,7 @@ function intro(){
  advance=finishOpening;openingTimer=setTimeout(finishOpening,11800)
 }
 function finishOpening(){if(mode!=='cinematic')return;stopOpening();startStory()}
-function startStory(){chadReturning=false;chadReturnMoving=false;prestige=0;cash=150;clearCashFlash();clearDexNotice();equipment=[];labPlates=0;completedCases=[];field=freshField();area=0;missionStage=0;attempts=0;escort=false;started=false;lessonStarted=false;notes=0;lens=false;cafe=0;callState=0;page=0;visited.clear();fail=0;hero=0;talk(1,'Prof. Bergamin',['Seja bem-vindo ao Departamento de Fitopatologia da ESALQ! Este é nosso laboratório, onde investigamos doenças de plantas.','A partir de hoje, você é um fitopatologista. Ainda tem muito a aprender, e aqui na ESALQ terá muitas oportunidades de desenvolver habilidades técnicas e científicas.','Sua grande meta será conquistar a Bota Fitopatológica, um símbolo de reconhecimento pela contribuição à ciência.','Para chegar lá, resolva problemas dos produtores, estude e faça bons diagnósticos. Seu prestígio vai crescer e abrir oportunidades, inclusive convites para congressos.','Cada serviço concluído poderá gerar uma remuneração. Invista esse dinheiro em materiais e equipamentos do laboratório para aprimorar suas análises.','Antes de começarmos, como posso chamar você?'],choose)}
+function startStory(){ivan=freshIvan();ivanProjected=null;examZoom=false;chadReturning=false;chadReturnMoving=false;prestige=0;cash=150;clearCashFlash();clearDexNotice();equipment=[];labPlates=0;completedCases=[];field=freshField();area=0;missionStage=0;attempts=0;escort=false;started=false;lessonStarted=false;notes=0;lens=false;cafe=0;callState=0;page=0;visited.clear();fail=0;hero=0;talk(1,'Prof. Bergamin',['Seja bem-vindo ao Departamento de Fitopatologia da ESALQ! Este é nosso laboratório, onde investigamos doenças de plantas.','A partir de hoje, você é um fitopatologista. Ainda tem muito a aprender, e aqui na ESALQ terá muitas oportunidades de desenvolver habilidades técnicas e científicas.','Sua grande meta será conquistar a Bota Fitopatológica, um símbolo de reconhecimento pela contribuição à ciência.','Para chegar lá, resolva problemas dos produtores, estude e faça bons diagnósticos. Seu prestígio vai crescer e abrir oportunidades, inclusive convites para congressos.','Cada serviço concluído poderá gerar uma remuneração. Invista esse dinheiro em materiais e equipamentos do laboratório para aprimorar suas análises.','Antes de começarmos, como posso chamar você?'],choose)}
 function choose(){panel('select',0,'<h2>Escolha seu personagem</h2>'+['Matheus','Amanda'].map((n,i)=>'<button class="hero" onclick="pick('+i+')"><span class="portrait" style="background-image:url('+imgs[3+i].src+')"></span>'+n+'</button>').join('')+'<p><label>Nome <input maxlength="16" id="name" autocomplete="off"></label></p><button onclick="begin()">Ir ao departamento ▶</button>','Escolha a aparência e edite o nome, se quiser.');pick(0);advance=begin}
 function pick(i){hero=i;document.querySelectorAll('.hero').forEach((e,j)=>e.classList.toggle('chosen',j===i));$('#name').value=['Matheus','Amanda'][i]}
 function begin(){started=true;updateCareerHUD();nome=$('#name').value.trim()||['Matheus','Amanda'][hero];x=750;y=865;dir=2;talk(1,'Prof. Bergamin',['Vamos lá, '+nome+'! Tenho um presente para você: o Fitodex. Nele você poderá consultar as doenças que encontrar durante sua jornada.','Você também receberá ligações de produtores que precisam de ajuda para resolver problemas fitopatológicos. Fique atento às ligações!','Para começar, você terá R$ 150 de auxílio para materiais. Veja seu dinheiro e seu prestígio no canto da tela. O laboratório tem uma seção de equipamentos.','A primeira aula com a professora Lilian já vai começar. Siga pelo corredor à esquerda. E nada de parar para tomar café, para não se atrasar!'],()=>reward('dex','Fitodex','Registra doenças descobertas e recebe ligações de produtores.',()=>reward('book','Caderno de anotações','Guarda os pontos principais das aulas.',map)))}
@@ -597,7 +622,7 @@ function changeCash(delta){
  cash+=delta;updateCareerHUD();const el=$('#cashDelta');clearCashFlash();el.className=delta>0?'gain':'loss';el.textContent=(delta>0?'+':'-')+money(Math.abs(delta));el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';cashFlashTimer=setTimeout(()=>{el.hidden=true},1900);cashRegister();return true;
 }
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function updateCareerHUD(){$('#careerHUD').hidden=!started;$('#prestigeValue').textContent=prestige;$('#cashValue').textContent=money(cash)}
+function updateCareerHUD(){$('#careerHUD').hidden=!started;$('#prestigeValue').textContent=prestige.toLocaleString('pt-BR',{maximumFractionDigits:1});$('#cashValue').textContent=money(cash)}
 function careerTier(){return prestige>=100?'Candidato à Bota':prestige>=50?'Pesquisador de referência':prestige>=20?'Fitopatologista reconhecido':prestige>=10?'Fitopatologista em ascensão':'Fitopatologista iniciante'}
 function analysisLevel(){return labGoods.filter(ownsLabItem).length}
 function addPrestige(points){prestige=Math.max(0,prestige+points);updateCareerHUD();autoSave()}
@@ -625,7 +650,7 @@ const lessonArt=["fp094_16.webp","fp094_17.webp","fp094_18.webp","fp094_19.webp"
 const artForPage=[0,0,1,2,3,4,5,6,7];
 const names=["Introdução à ferrugem-asiática","Agente causal","Vento e molhamento foliar","Manchas, amarelecimento e desfolha","Danos à produção","Inspeção das plantas","Urédias na face inferior","Controle cultural","Manejo integrado"];
 let page=0,photo=0,zoom=false
-function aula(){if(missionStage===10)return talk(0,'Anfiteatro',['Antes da próxima aula, converse com o professor Bergamin no jardim.'],map);if(missionStage>=11)return talk(0,'Anfiteatro',['Aula 02 — Patologia de Sementes. Professora Daiana Bampi.','O conteúdo desta aula será disponibilizado no próximo capítulo.'],map);if(lessonStarted||lens)return talk(0,'Anfiteatro',['Esta aula já terminou. Consulte o conteúdo no caderno de anotações.'],map);lessonStarted=true;page=0;if(cafe===1)return talk(2,'Profa. Lilian Amorim',['Chegando atrasado já na primeira aula, '+nome+'? Pode se sentar, vamos começar.'],lesson);lesson()}
+function aula(){if(missionStage===10)return talk(0,'Anfiteatro',['Antes da próxima aula, converse com o professor Bergamin no jardim.'],map);if(missionStage>=11)return enterIvan();if(lessonStarted||lens)return talk(0,'Anfiteatro',['Esta aula já terminou. Consulte o conteúdo no caderno de anotações.'],map);lessonStarted=true;page=0;if(cafe===1)return talk(2,'Profa. Lilian Amorim',['Chegando atrasado já na primeira aula, '+nome+'? Pode se sentar, vamos começar.'],lesson);lesson()}
 function photoRender(ctx,id,w,h,sharp){
  const im=lessonArt[artForPage[id]];if(!im||!im.naturalWidth)return;
  const sw=im.naturalWidth,sh=im.naturalHeight,scale=Math.min(w/sw,h/sh),dw=Math.round(sw*scale),dh=Math.round(sh*scale)
@@ -681,7 +706,7 @@ function end(){if(callState===2)return startField();panel('end',0,'<small>PRÓLO
 const dist=(a,b,u,v)=>Math.hypot(a-u,b-v)
 c.onclick=e=>{
  if(!bootReady||assetLoading||fadeStart!==null)return;
- if(mode==='lesson'){let b=c.getBoundingClientRect();if((e.clientX-b.left)/b.width>.56&&(e.clientY-b.top)/b.height<.57)enlarge();else advance();return}
+ if(mode==='ivanLesson'){let b=c.getBoundingClientRect();if((e.clientX-b.left)/b.width>.53&&(e.clientY-b.top)/b.height<.57)enlargeIvan();else advance?.();return}if(mode==='lesson'){let b=c.getBoundingClientRect();if((e.clientX-b.left)/b.width>.56&&(e.clientY-b.top)/b.height<.57)enlarge();else advance();return}
  if(mode==='travel')return; if(mode==='talk')return advance()
  if(mode==='lab'){if(!paused){let r=c.getBoundingClientRect(),a=(e.clientX-r.left)*1536/r.width,b=(e.clientY-r.top)*1024/r.height;if(labFace===0&&inRect(a,b,[22,445,310,720]))openLabPC();else if(labFace===3&&inRect(a,b,[90,85,470,830]))leaveLab()}return}
  if(mode!=='map'||escort)return
@@ -721,7 +746,7 @@ function draw(now){
  let dt=Math.min(40,now-t0);t0=now
  if(mode==='cinematic'){g.fillStyle='#000';g.fillRect(0,0,1536,1024);drawSceneFade(now);requestAnimationFrame(draw);return}
  if(!paused&&mode==='map'&&fadeStart===null)walk(dt)
- if(scene===14)drawTravel(now);else if(scene===15)drawFarm();else if(scene===16)drawFarmerPortrait();else if(scene===17)drawInspection(now);else if(scene===18)drawLab();else if(scene===11)drawParking();else if(scene===12)drawOffice();else if(scene===13)drawGarden();else g.drawImage(imgs[scene===1&&concern?8:scene],0,0)
+ if(scene===19)drawIvan();else if(scene===20){g.imageSmoothingEnabled=false;g.drawImage(examArt,0,0,1536,1024);g.imageSmoothingEnabled=true}else if(scene===14)drawTravel(now);else if(scene===15)drawFarm();else if(scene===16)drawFarmerPortrait();else if(scene===17)drawInspection(now);else if(scene===18)drawLab();else if(scene===11)drawParking();else if(scene===12)drawOffice();else if(scene===13)drawGarden();else g.drawImage(imgs[scene===1&&concern?8:scene],0,0)
  if(scene===0){
  if(mode==='map'||mode==='talk'){drawMapActors();drawPortalForeground()}else if(bergPresent())drawNpcActor({x:bergX,y:bergY,dir:0,kind:'berg'})
  if(bergPresent()&&(missionStage<=1||missionStage===10))markTarget(bergX,bergY,'Bergamin')
@@ -741,9 +766,9 @@ function draw(now){
 }
 window.onkeydown=e=>{if(!bootReady||assetLoading||paused||fadeStart!==null)return;
  if(mode==='pc'){if(e.key==='Escape'){e.preventDefault();if(pcState.start){pcState.start=false;renderPC()}else if(pcState.utility&&!pcState.utilityMinimized)pcCloseUtility();else if(pcState.open&&!pcState.minimized)pcCloseBrowser();else exitPC()}return}
- if(e.key==="Escape"){if(mode==='cinematic')finishOpening();else if(mode==='travel')endTravel();else pauseMenu();return}
+ if(e.key==='Escape'&&mode==='ivanZoom'){closeIvanPhoto();return}if(e.key==="Escape"){if(mode==='cinematic')finishOpening();else if(mode==='travel')endTravel();else pauseMenu();return}
  if(mode==='zoom'){if(e.key==='Escape')closePhoto();return}
- let k=e.key.toLowerCase()
+ if(['ivanExam','ivanResult','ivanZoom'].includes(mode))return;let k=e.key.toLowerCase()
  if(e.target.tagName==='INPUT'&&k!=='enter')return
  if(mode==='lab'&&(k==='arrowleft'||k==='a'||k==='arrowright'||k==='d')){if(!e.repeat)turnLab(k==='arrowleft'||k==='a'?-1:1);e.preventDefault();return}
  if(mode==='map'&&/^(arrowup|arrowdown|arrowleft|arrowright|w|a|s|d)$/.test(k)){keys[k]=1;e.preventDefault();return}
@@ -806,7 +831,7 @@ function loadMenu(msg=''){
 }
 async function restoreLocal(){if(started&&!confirm('Carregar o último salvamento? O progresso atual será substituído.'))return;try{await loadGame()}catch{loadMenu('O salvamento não pôde ser carregado. Tente restaurar um backup.')}}
 function state(){
- return {v:3,field,prestige,cash,labPlates,equipment:[...equipment],completedCases:[...completedCases],area,missionStage,attempts,lessonStarted,callState,hero,nome,x,y,dir,cafe,notes,lens,page,fail,visited:[...visited],pos:lens&&scene===2?'end':scene===2&&!['refs'].includes(mode)?(mode==='quiz'?'quiz':'lesson'):['end','refs'].includes(mode)?'end':mode==='coffee'?'coffee':'map',date:new Date().toLocaleString('pt-BR')}
+ return {v:3,field,ivan,prestige,cash,labPlates,equipment:[...equipment],completedCases:[...completedCases],area,missionStage,attempts,lessonStarted,callState,hero,nome,x,y,dir,cafe,notes,lens,page,fail,visited:[...visited],pos:([19,20].includes(scene)?'ivan':lens&&scene===2?'end':scene===2&&!['refs'].includes(mode)?(mode==='quiz'?'quiz':'lesson'):['end','refs'].includes(mode)?'end':mode==='coffee'?'coffee':'map'),date:new Date().toLocaleString('pt-BR')}
 }
 function autoSave(){try{localStorage.setItem(slot,JSON.stringify(state()))}catch{}}
 function saveGame(){
@@ -837,7 +862,7 @@ function loadGameCore(s){
  if(s?.v===3&&(s.area??0)===0&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!validPosition(s.x,s.y,0))s={...s,x:750,y:855};
  if(s?.v===3&&s.area===1&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&!parkingGround(s.x,s.y))s={...s,x:s.missionStage>=5?875:740,y:s.missionStage>=5?590:905};
  if(!s||s.v!==3||typeof s.nome!=='string'||s.nome.length>16||![0,1].includes(s.hero)||!Number.isInteger(s.page)||!cards[s.page]||!Number.isInteger(s.notes)||s.notes<0||s.notes>9||!Array.isArray(s.visited)||!Number.isFinite(s.x)||!Number.isFinite(s.y)||!validPosition(s.x,s.y,s.area===2?2:s.area===1?1:0,s.missionStage??0)||![0,1,2,3].includes(s.dir))throw Error()
- stopOpening();dismiss();clearCashFlash();clearDexNotice();started=true;prestige=Number.isSafeInteger(s.prestige)&&s.prestige>=0?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>id==='coleta'||labGoods.some(it=>it.id===id)))]:[];labPlates=Number.isSafeInteger(s.labPlates)&&s.labPlates>=0?s.labPlates:equipment.includes('placas')?10:0;if(labPlates>0&&!equipment.includes('placas'))equipment.push('placas');completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}return map()};
+ stopOpening();dismiss();clearCashFlash();clearDexNotice();started=true;ivan=restoreIvan(s.ivan);ivanProjected=null;examZoom=false;prestige=Number.isFinite(s.prestige)&&s.prestige>=0&&Number.isSafeInteger(s.prestige*2)?s.prestige:(s.lens?1:0);cash=Number.isSafeInteger(s.cash)&&s.cash>=0?s.cash:150;equipment=Array.isArray(s.equipment)?[...new Set(s.equipment.filter(id=>id==='coleta'||labGoods.some(it=>it.id===id)))]:[];labPlates=Number.isSafeInteger(s.labPlates)&&s.labPlates>=0?s.labPlates:equipment.includes('placas')?10:0;if(labPlates>0&&!equipment.includes('placas'))equipment.push('placas');completedCases=Array.isArray(s.completedCases)?[...new Set(s.completedCases.filter(id=>typeof id==='string'))]:[];updateCareerHUD();({hero,nome,x,y,dir,cafe,notes,lens,page,fail}=s);lessonStarted=s.lessonStarted??(lens||notes>0||s.pos==='lesson'||s.pos==='quiz');visited=new Set(s.visited);callState=s.callState??(lens?2:0);step=0;field=restoreField(s.field);area=s.area===2?2:s.area===1?1:0;missionStage=Number.isInteger(s.missionStage)?Math.max(0,Math.min(12,s.missionStage)):(callState===2?1:0);if(missionStage===9&&area!==2)missionStage=10;if(missionStage===12&&!ivan.homework)missionStage=11;if(ivan.homework&&missionStage>=11)missionStage=12;attempts=Number.isInteger(s.attempts)?Math.max(0,s.attempts):0;escort=false;if(callState===2&&missionStage===0)missionStage=1;if(s.pos==='ivan'&&missionStage>=11&&area===0&&ivan.step!=='done')return enterIvan();if(missionStage===4&&area===1)return beginEscort();if(missionStage>=1&&callState===2){if(npcCollision(x,y)){if(area===1){x=875;y=590}else if(area===2){x=300;y=690}else{x=760;y=600}}return map()};
  if(s.pos==='end')return end()
  if(s.pos==='coffee'&&!lessonStarted&&!cafe)return coffee()
  if(!lens&&(s.pos==='lesson'||s.pos==='quiz')){lesson();return}
@@ -847,7 +872,7 @@ const itemIcons={dex:'<img class="itemicon" alt="" src="fp094_24.webp">',book:'<
 function bag(){box('<h2>Inventário</h2><button onclick="fitodex()">'+itemIcons.dex+'Fitodex</button><button onclick="book()">'+itemIcons.book+'Caderno de anotações</button>'+(lens?'<button onclick="lensInfo()">'+itemIcons.lens+'Lupa de bolso</button>':'')+'<button onclick="pauseMenu()">◀ Voltar</button>','inventory')}
 function lensInfo(){box('<h2>Lupa de bolso</h2><div class="itemdetail">'+itemIcons.lens+'</div><p>Utilizada para analisar mais de perto a doença.</p><button onclick="bag()">Voltar</button>')}
 const noteLines=['Ferrugem-asiática da soja.','Agente causal: <i>Phakopsora pachyrhizi</i> — necessita de tecido vivo.','Dispersão pelo vento; molhamento foliar favorece a infecção.','Manchas pequenas, amarelecimento e queda precoce das folhas.','Perdas de até 90% em casos extremos; prejudica o enchimento dos grãos.','Inspecionar vários pontos da lavoura, inclusive baixadas úmidas.','Urédias na face inferior do folíolo: sinais do fungo; usar lupa.','Vazio sanitário, eliminar soja voluntária, respeitar janela de semeadura.','Monitoramento, cultivares resistentes e fungicidas registrados; alternar modos de ação.'];
-function book(){box('<h2>Caderno de anotações</h2>'+(notes?'<button onclick="lessonNotes()">Aula 1</button>':'<p>Nenhuma aula anotada.</p>')+(missionStage>=7?'<button onclick="fieldNotes()">Visita · Fazenda Santa Rita</button>':'')+'<button onclick="bag()">◀ Voltar</button>','inventory')}
+function book(){box('<h2>Caderno de anotações</h2>'+(notes?'<button onclick="lessonNotes()">Aula 1</button>':'<p>Nenhuma aula anotada.</p>')+(missionStage>=7?'<button onclick="fieldNotes()">Visita · Fazenda Santa Rita</button>':'')+(ivan.score!==null?'<button onclick="ivanNotes()">Aula 2 · Postulados de Koch</button>':'')+'<button onclick="bag()">◀ Voltar</button>','inventory')}
 function lessonNotes(){box('<h2>Aula 1 — Ferrugem-asiática da soja</h2><div class="sheet"><ul>'+noteLines.slice(0,notes).map(n=>'<li>'+n+'</li>').join('')+'</ul></div><button onclick="book()">Voltar</button>','notebook')}
 const dexRustMedia=[
  {src:'fp094_42.webp',label:'Sintomas na lavoura',alt:'Folhas de soja com manchas e amarelecimento em uma lavoura',caption:'Manchas foliares, amarelecimento e desfolha precoce. As plantas afetadas foram observadas na baixada da Fazenda Santa Rita.'},
@@ -887,7 +912,7 @@ let newMusic=null,newTrackKey='',audioUnlocked=false,winUntil=0,winAudio=null;
 const winSound='fp094_27.wav';
 function syncNewMusic(){
  if(typeof Audio==='undefined')return;
- const key=mode==='cinematic'||[14,15,16,17].includes(scene)?'':scene===2?'classroom':mode==='title'||mode==='select'||scene===1?'journey':'campus';
+ const key=mode==='cinematic'||[14,15,16,17].includes(scene)?'':[2,19,20].includes(scene)?'classroom':mode==='title'||mode==='select'||scene===1?'journey':'campus';
  if(newTrackKey!==key){if(newMusic)newMusic.pause();newMusic=null;newTrackKey=key;if(key){newMusic=new Audio(newTracks[key]);newMusic.loop=true;newMusic.volume=.25}}
  if(!newMusic)return;
  if(muted||document.hidden||!audioUnlocked){newMusic.pause();return}
@@ -938,9 +963,9 @@ function npcPositions(){
  return []
 }
 function npcCollision(a,b){return npcPositions().some(n=>((a-n.x)/53)**2+((b-n.y)/39)**2<1)}
-function objective(){return ['Aguarde o chamado do produtor.','Encontre o professor Bergamin no centro do jardim.','Vá ao estacionamento pelo corredor à esquerda, entre o anfiteatro e a copa.','Converse com Chaddad na salinha e peça uma carona.','Acompanhe Chaddad até o carro.','Entre no carro e prepare-se para a viagem.','Partida para a Fazenda Santa Rita.','Converse com João, perto da casa.','Investigue os talhões e entregue o diagnóstico ao João.','✓ Visita concluída. Volte para a ESALQ pelo carro.','Volte ao departamento e converse com Bergamin no jardim.','Vá ao anfiteatro para a aula de Patologia de Sementes.','Aula 02 · Patologia de Sementes.'][missionStage]||''}
+function objective(){return ['Aguarde o chamado do produtor.','Encontre o professor Bergamin no centro do jardim.','Vá ao estacionamento pelo corredor à esquerda, entre o anfiteatro e a copa.','Converse com Chaddad na salinha e peça uma carona.','Acompanhe Chaddad até o carro.','Entre no carro e prepare-se para a viagem.','Partida para a Fazenda Santa Rita.','Converse com João, perto da casa.','Investigue os talhões e entregue o diagnóstico ao João.','✓ Visita concluída. Volte para a ESALQ pelo carro.','Volte ao departamento e converse com Bergamin no jardim.','Vá ao anfiteatro para a aula do professor Ivan · Postulados de Koch.','Lição de casa · Realizar os postulados de Koch em goiaba.'][missionStage]||''}
 function startField(){area=0;missionStage=Math.max(1,missionStage);map();autoSave()}
-function meetBergamin(){if(missionStage===9&&area===0)missionStage=10;if(missionStage===10)return talk(13,'Prof. Bergamin',['Parabéns, '+nome+'! Você realizou sua primeira recomendação de campo. Muito bem!','Agora precisamos continuar sua formação. A professora Daiana Bampi vai ministrar uma nova aula, sobre Patologia de Sementes.','Vá ao anfiteatro. A próxima aula já vai começar!'],()=>{missionStage=11;map();autoSave()});if(missionStage>=11)return talk(13,'Prof. Bergamin',['A próxima aula é sobre Patologia de Sementes, com a professora Daiana Bampi.'],map);if(callState!==2)return talk(13,'Prof. Bergamin',['Parabéns pela primeira aula, '+nome+'! Fique atento ao Fitodex. Parece que há uma ligação de um produtor esperando por você.'],map);if(missionStage>=2)return talk(13,'Prof. Bergamin',[missionStage>=5?'Boa viagem! Observe as plantas com atenção quando chegar.':'O Chaddad está no estacionamento. Fale com ele para organizar a visita.'],map);talk(13,'Prof. Bergamin',['Ah, '+nome+'! Já recebeu o chamado do produtor? Muito bem, chegou a hora da sua primeira visita técnica.','Pegue sua lupa e seu caderno. Antes de ir, passe no estacionamento. Lá fica a sala do técnico Chaddad.','O Chaddad é um pouco preguiçoso, então você vai precisar insistir um pouquinho para ele te levar. Você não pode dirigir sozinho porque ainda não tem prestígio suficiente.'],()=>{missionStage=2;map();autoSave()})}
+function meetBergamin(){if(missionStage===9&&area===0)missionStage=10;if(missionStage===10)return talk(13,'Prof. Bergamin',['Parabéns, '+nome+'! Você realizou sua primeira recomendação de campo. Muito bem!','Agora precisamos continuar sua formação. O professor Ivan vai ministrar uma nova aula, sobre os postulados de Koch.','Vá ao anfiteatro. A próxima aula já vai começar!'],()=>{missionStage=11;map();autoSave()});if(missionStage>=11)return talk(13,'Prof. Bergamin',[ivan.homework?'Agora é hora de realizar o teste de patogenicidade. Confira a atividade no seu caderno.':'A próxima aula é sobre os postulados de Koch, com o professor Ivan.'],map);if(callState!==2)return talk(13,'Prof. Bergamin',['Parabéns pela primeira aula, '+nome+'! Fique atento ao Fitodex. Parece que há uma ligação de um produtor esperando por você.'],map);if(missionStage>=2)return talk(13,'Prof. Bergamin',[missionStage>=5?'Boa viagem! Observe as plantas com atenção quando chegar.':'O Chaddad está no estacionamento. Fale com ele para organizar a visita.'],map);talk(13,'Prof. Bergamin',['Ah, '+nome+'! Já recebeu o chamado do produtor? Muito bem, chegou a hora da sua primeira visita técnica.','Pegue sua lupa e seu caderno. Antes de ir, passe no estacionamento. Lá fica a sala do técnico Chaddad.','O Chaddad é um pouco preguiçoso, então você vai precisar insistir um pouquinho para ele te levar. Você não pode dirigir sozinho porque ainda não tem prestígio suficiente.'],()=>{missionStage=2;map();autoSave()})}
 function enterParking(){if(missionStage<2)return talk(0,'Estacionamento',['Antes de sair do departamento, fale com o professor Bergamin.'],map);area=1;x=740;y=905;dir=2;missionStage=Math.max(3,missionStage);map();autoSave()}
 function leaveParking(){area=0;x=150;y=520;dir=3;map();autoSave()}
 function snore(){if(muted)return;try{wakeAudio();const t=audio.currentTime;for(let i=0;i<3;i++){const a=t+i*1.25,o=audio.createOscillator(),v=audio.createGain(),f=audio.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(72,a);o.frequency.linearRampToValueAtTime(43,a+.65);f.type='lowpass';f.frequency.value=240;v.gain.setValueAtTime(.0001,a);v.gain.linearRampToValueAtTime(.09,a+.18);v.gain.exponentialRampToValueAtTime(.0001,a+.85);o.connect(f);f.connect(v);v.connect(audio.destination);o.start(a);o.stop(a+.9)}}catch{}}
@@ -1148,6 +1173,133 @@ function drawFarm(){g.save();g.scale(1,1024/FARM_HEIGHT);g.imageSmoothingEnabled
  g.drawImage(parkedCar,450,965,245,123);g.imageSmoothingEnabled=true;for(let i=0;i<farmRooms.length;i++){let r=farmRooms[i];if(i===0){markTarget(285,465,'João');continue}if(i===5){g.fillStyle='#173b2d';g.fillRect(320,930,175,30);g.strokeStyle='#daba71';g.strokeRect(320,930,175,30);g.font='bold 18px monospace';g.textAlign='center';g.fillStyle='#ffefc2';g.fillText('Chaddad · Carro',407,951);g.textAlign='left';continue}let [a,b]=[[730,525],[1250,525],[730,978],[1250,978]][i-1];g.fillStyle='#173b2d';g.fillRect(a-54,b-47,108,26);g.strokeStyle='#daba71';g.strokeRect(a-54,b-47,108,26);g.font='bold 16px monospace';g.textAlign='center';g.fillStyle='#ffefc2';g.fillText('Talhão '+String.fromCharCode(64+i)+(field.sites[i-1].length?' ✓':''),a,b-29);g.textAlign='left'}if(mode==='map'||mode==='talk')drawMapActors();else npcPositions().forEach(drawNpcActor);g.restore()}
 
 function markTarget(x,y,label){g.fillStyle='#173b2d';g.fillRect(x-100,y-151,200,32);g.strokeStyle='#daba71';g.lineWidth=3;g.strokeRect(x-100,y-151,200,32);g.fillStyle='#ffefc2';g.font='bold 18px monospace';g.textAlign='center';g.fillText(label,x,y-128);g.textAlign='left'}
+
+// Aula 02 — Postulados de Koch. All dialogue and gameplay are fictional.
+const ivanArt=gameImage('fp103_ivan.webp'),examArt=gameImage('fp103_prova.webp');
+const kochSlides=[
+ {title:'Postulados de Koch',lead:'Como demonstrar a causa de uma doença?',img:'fp103_associacao.webp',pose:0,line:'Detectar um microrganismo numa lesão não basta para provar que ele é o agente causal. Hoje vamos investigar a antracnose da goiaba, associada a espécies de Colletotrichum.'},
+ {title:'1 · Associação constante',lead:'Observe os frutos doentes',img:'fp103_associacao.webp',pose:1,line:'O primeiro postulado estabelece a associação do suspeito com a doença. No pomar, observamos lesões escuras e deprimidas em goiabas. Examinamos várias amostras, comparando frutos doentes e aparentemente sadios.'},
+ {title:'2 · Isolamento',lead:'Obtenha uma cultura pura',img:'fp103_isolamento.webp',pose:1,line:'Coletamos tecido da margem da lesão, realizamos o isolamento em meio de cultura e purificamos a cultura do fungo. Assim, podemos trabalhar com o isolado suspeito sem outros microrganismos.'},
+ {title:'3 · Inoculação',lead:'Teste a patogenicidade',img:'fp103_inoculacao.webp',pose:1,line:'Introduzimos o isolado em frutos sadios suscetíveis. Mantemos outro grupo, a testemunha, nas mesmas condições, mas sem o patógeno. Isso ajuda a separar o efeito da inoculação de outros fatores.'},
+ {title:'3 · Reprodução dos sintomas',lead:'Compare com a testemunha',img:'fp103_sintomas.webp',pose:2,line:'Após um período de incubação, os frutos inoculados desenvolvem sintomas semelhantes aos originais. A testemunha permanece sadia. A reprodução dos sintomas é uma evidência de patogenicidade.'},
+ {title:'4 · Reisolamento',lead:'Confirme a identidade do fungo',img:'fp103_reisolamento.webp',pose:3,line:'Reisolamos o fungo dos frutos que adoeceram após a inoculação. Comparamos suas características e, quando necessário, dados moleculares para confirmar que corresponde ao isolado original.'},
+ {title:'Limitações do método',lead:'Nem todos os patógenos são cultiváveis',img:'fp103_limites.webp',pose:2,line:'Os postulados clássicos têm exceções. A ferrugem-asiática da soja depende de tecido vivo para se multiplicar; infecções latentes também podem ocorrer. Adaptamos o teste à biologia do patógeno, mantendo controles adequados.'},
+ {title:'Lição de casa',lead:'Planeje um teste de patogenicidade',img:'fp103_reisolamento.webp',pose:3,line:'Agora é sua vez: realize os postulados de Koch para investigar a antracnose da goiaba. Registre a associação, o isolamento, a inoculação com testemunha, os sintomas e o reisolamento. Não conclua a causa sem evidências.'}
+];
+const kochImages=new Map([...new Set(kochSlides.map(s=>s.img))].map(src=>[src,gameImage(src)]));
+const ivanAssets=[ivanArt,examArt,...kochImages.values()];
+const rustExam=[
+ {q:'Qual é o agente causal da ferrugem-asiática da soja?',a:['Phakopsora pachyrhizi','Colletotrichum spp.','Fusarium spp.'],ok:0},
+ {q:'Como os urediniósporos se dispersam principalmente?',a:['Pelas raízes','Pelo vento','Pelas sementes'],ok:1},
+ {q:'O que favorece a infecção?',a:['Solo seco','Ausência de luz','Molhamento foliar'],ok:2},
+ {q:'Qual é um sintoma da ferrugem?',a:['Amarelecimento foliar','Fruto apodrecido','Galhas nas raízes'],ok:0},
+ {q:'Qual estrutura é um sinal do fungo?',a:['Clorose','Urédias','Murcha'],ok:1},
+ {q:'Onde procurar as urédias durante a inspeção?',a:['Na raiz','No caule','Na face inferior do folíolo'],ok:2},
+ {q:'O que ajuda a observar as urédias no campo?',a:['Lupa de bolso','Balança','Termômetro'],ok:0},
+ {q:'A queda precoce de folhas afeta principalmente:',a:['O número de raízes','O enchimento dos grãos','A cor das sementes'],ok:1},
+ {q:'Qual medida reduz a sobrevivência do patógeno na entressafra?',a:['Manter soja voluntária','Plantio contínuo','Vazio sanitário'],ok:2},
+ {q:'Qual estratégia é indicada para o manejo?',a:['Monitorar e integrar medidas','Ignorar lavouras resistentes','Usar sempre um único modo de ação'],ok:0}
+];
+function freshIvan(){return {step:'intro',answers:Array(10).fill(-1),side:0,slide:0,score:null,delta:0,homework:false}}
+function restoreIvan(s){const f=freshIvan();if(!s||typeof s!=='object')return f;
+ f.answers=f.answers.map((_,i)=>Number.isInteger(s.answers?.[i])&&s.answers[i]>=0&&s.answers[i]<rustExam[i].a.length?s.answers[i]:-1);
+ f.side=s.side===1?1:0;f.slide=Math.max(0,Math.min(kochSlides.length-1,Number.isInteger(s.slide)?s.slide:0));
+ if(['quiz','result','lesson','done','intro'].includes(s.step))f.step=s.step;
+ if(Number.isInteger(s.score)&&s.score>=0&&s.score<=10&&f.answers.every(i=>i>=0)){f.score=rustExam.filter((q,i)=>f.answers[i]===q.ok).length;f.delta=Number.isFinite(s.delta)?Math.max(-10,Math.min(5,s.delta)):0}
+ else if(['result','lesson','done'].includes(f.step))f.step='quiz';
+ f.homework=f.step==='done'&&s.homework===true;return f}
+let ivan=freshIvan(),ivanPose=0,ivanProjected=null,ivanReady=false,ivanLoading=null,examZoom=false;
+async function ensureIvanAssets(){
+ if(ivanReady)return true;
+ if(ivanLoading)return ivanLoading;
+ assetLoading=true;const lastHint=hint.textContent,wasPaused=paused;paused=true;
+ ivanLoading=(async()=>{try{await loadGroup(ivanAssets,'Preparando a aula do professor Ivan…');ivanReady=true;$('#loadOverlay').hidden=true;hint.textContent=lastHint;return true}catch(e){assetError(e);return false}finally{assetLoading=false;paused=wasPaused;ivanLoading=null}})();
+ return ivanLoading
+}
+async function enterIvan(){
+ if(assetLoading||area!==0||missionStage<11)return;
+ if(ivan.step==='done')return talk(0,'Anfiteatro',['A aula sobre os postulados de Koch já terminou. Consulte sua nota, a lição de casa e o conteúdo no caderno.'],map);
+ route=[];keys={};walking=false;
+ if(!await ensureIvanAssets())return;
+ if(ivan.step==='quiz')return showExam();
+ if(ivan.step==='result')return showExamResult();
+ if(ivan.step==='lesson')return ivanLesson();
+ ivanProjected=null;ivanPose=0;ivan.step='intro';
+ talk(19,'Prof. Ivan',['Bom dia, pessoal! Eu sou o professor Ivan. Hoje vamos estudar os postulados de Koch e como demonstrar que um microrganismo causa uma doença.','Antes de começar, a professora Lilian me pediu para aplicar uma provinha sobre a ferrugem-asiática da soja. São dez questões, cinco na frente e cinco no verso.','Marquem uma alternativa com X em cada questão. Cada acerto vale 0,5 de prestígio e cada erro desconta 1 ponto. A nota vai de zero a dez. Boa prova!'],()=>{ivan.step='quiz';ivan.side=0;showExam();autoSave()});
+ autoSave()
+}
+function examAnswer(i,j){if(mode!=='ivanExam'||ivan.step!=='quiz'||!rustExam[i]||!Number.isInteger(j)||j<0||j>=rustExam[i].a.length)return;
+ ivan.answers[i]=j;dialogClick();const group=$('#examQ'+i);if(group){group.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('marked',k===j);b.setAttribute('aria-pressed',String(k===j));b.querySelector('.exam-mark').textContent=k===j?'X':''})}
+ const count=ivan.answers.filter(a=>a>=0).length;$('#examCount').textContent=count+' / 10 respondidas';$('#examSend').disabled=count!==10;autoSave()
+}
+function examSide(side){if(mode!=='ivanExam')return;ivan.side=side===1?1:0;dialogClick();showExam();autoSave()}
+function examZoomToggle(){if(!['ivanExam','ivanResult'].includes(mode))return;examZoom=!examZoom;dialogClick();if(mode==='ivanExam')showExam();else showExamResult()}
+function examFmt(n){return n.toLocaleString('pt-BR',{maximumFractionDigits:1})}
+function examQuestions(marked=false){
+ return rustExam.slice(ivan.side*5,ivan.side*5+5).map((q,k)=>{const i=ivan.side*5+k;
+ return '<div class="exam-question" id="examQ'+i+'"><b>'+(i+1)+'. '+q.q+'</b><div class="exam-options">'+q.a.map((a,j)=>'<button type="button" '+(marked?'disabled':'onclick="examAnswer('+i+','+j+')"')+' aria-pressed="'+(ivan.answers[i]===j)+'" class="exam-choice'+(ivan.answers[i]===j?' marked':'')+(marked&&q.ok===j?' correct':'')+(marked&&ivan.answers[i]===j&&q.ok!==j?' incorrect':'')+'"><span class="exam-mark">'+(ivan.answers[i]===j?'X':'')+'</span><span>'+a+'</span>'+(marked&&q.ok===j?' <span class="exam-check">✓</span>':'')+'</button>').join('')+'</div></div>'}).join('')
+}
+function examHeader(result=false){return '<header class="exam-header"><div>FITOPATOLOGIA · AVALIAÇÃO 01</div><h2>Ferrugem-asiática da soja</h2><div class="exam-student">Nome: <span id="examName"></span> <span>'+ (ivan.side?'Verso':'Frente')+'</span></div>'+(result?'<div class="exam-grade-inline">Nota: '+ivan.score+'/10 · gabarito</div>':'')+'</header>'}
+function examNav(result=false){return '<div class="exam-paper-nav"><button onclick="exam'+(result?'Review':'Side')+'(0)" '+(ivan.side===0?'disabled':'')+'>◀ Frente</button><span>'+(ivan.side+1)+' / 2</span><button onclick="exam'+(result?'Review':'Side')+'(1)" '+(ivan.side===1?'disabled':'')+'>Verso ▶</button></div>'}
+function showExam(){
+ ivan.step='quiz';const count=ivan.answers.filter(a=>a>=0).length;
+ show('ivanExam',20,'<section class="exam-paper'+(examZoom?' enlarged':'')+'" aria-label="Folha da prova">'+examHeader()+ '<div class="exam-questions">'+examQuestions()+'</div>'+examNav()+'</section><aside class="exam-controls"><span id="examCount">'+count+' / 10 respondidas</span><button onclick="examZoomToggle()">'+(examZoom?'Reduzir':'＋ Ampliar prova')+'</button><button id="examSend" onclick="submitExam()" '+(count!==10?'disabled':'')+'>Entregar prova ▶</button></aside>','Marque um X por questão. Vire a folha para responder as questões 6 a 10.');
+ $('#examName').textContent=nome;
+}
+function submitExam(){
+ if(mode!=='ivanExam'||ivan.step!=='quiz'||ivan.score!==null||ivan.answers.some(a=>a<0))return false;
+ const correct=rustExam.filter((q,i)=>q.ok===ivan.answers[i]).length,before=prestige;
+ ivan.score=correct;ivan.step='result';ivan.side=0;examZoom=false;
+ prestige=Math.max(0,prestige+correct*.5-(10-correct));ivan.delta=prestige-before;
+ updateCareerHUD();autoSave();showExamResult();flashExamPrestige(ivan.delta);
+ if(ivan.delta<0)defeat();else if(ivan.delta>0)victory();else dialogClick();
+ return true
+}
+function flashExamPrestige(delta){if(!delta)return;const el=$('#prestigeDelta');clearTimeout(prestigeFlashTimer);el.hidden=false;el.className=delta>0?'gain':'loss';el.textContent=(delta>0?'+':'−')+examFmt(Math.abs(delta));el.style.animation='none';void el.offsetWidth;el.style.animation='';prestigeFlashTimer=setTimeout(()=>{el.hidden=true},2200)}
+function examReview(side){if(mode!=='ivanResult')return;ivan.side=side===1?1:0;dialogClick();showExamResult();autoSave()}
+function showExamResult(){
+ if(ivan.score===null)return showExam();
+ const score=ivan.score,wrong=10-score,raw=score*.5-wrong;
+ show('ivanResult',20,'<section class="exam-paper'+(examZoom?' enlarged':'')+'" aria-label="Prova corrigida">'+examHeader(true)+'<div class="exam-questions">'+examQuestions(true)+'</div>'+examNav(true)+'</section><aside class="exam-report"><small>PROVA CORRIGIDA</small><strong class="exam-score">'+score+'/10</strong><span>Nota final</span><div class="exam-gain">+'+examFmt(score*.5)+' · '+score+' acertos</div><div class="exam-loss">−'+wrong+' · '+wrong+' erros</div><div class="exam-net">Prestígio: '+(ivan.delta>=0?'+':'−')+examFmt(Math.abs(ivan.delta))+'</div>'+(raw!==ivan.delta?'<small>Prestígio mínimo: 0</small>':'')+'<button onclick="examZoomToggle()">'+(examZoom?'Reduzir':'＋ Gabarito')+'</button><button onclick="afterExam()">Começar aula ▶</button></aside>','Veja sua nota e confira o gabarito na frente e no verso.');
+ $('#examName').textContent=nome;
+}
+function afterExam(){if(ivan.step!=='result'||ivan.score===null)return;dialogClick();ivan.step='lesson';ivan.slide=0;examZoom=false;ivanLesson()}
+function wrapKoch(ctx,t,x,y,w,step){let row='';for(const word of t.split(' ')){const candidate=row?row+' '+word:word;if(row&&ctx.measureText(candidate).width>w){ctx.fillText(row,x,y);y+=step;row=word}else row=candidate;}if(row)ctx.fillText(row,x,y);return y+step}
+function projectIvan(){
+ const slide=document.createElement('canvas');slide.width=920;slide.height=466;const a=slide.getContext('2d'),s=kochSlides[ivan.slide];
+ a.fillStyle='#fff2d0';a.fillRect(0,0,920,466);a.fillStyle='#163c2e';a.font='bold 21px monospace';a.fillText('AULA 02 · FITOPATOLOGIA',30,41);a.fillStyle='#9c6c32';a.fillRect(30,54,860,3);
+ a.fillStyle='#154b32';a.font='bold 33px sans-serif';let y=wrapKoch(a,s.title,30,106,335,37);
+ a.fillStyle='#634b2b';a.font='bold 26px sans-serif';wrapKoch(a,s.lead,30,Math.max(219,y+34),330,34);
+ a.fillStyle='#133c2d';a.fillRect(375,70,520,345);const im=kochImages.get(s.img);if(im&&im.naturalWidth){a.imageSmoothingEnabled=false;const k=Math.min(520/im.naturalWidth,345/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;a.drawImage(im,375+(520-w)/2,70+(345-h)/2,w,h)}
+ for(let i=0;i<kochSlides.length;i++){a.fillStyle=i<=ivan.slide?'#367849':'#cbbc96';a.fillRect(30+i*40,414,28,9)}
+ a.fillStyle='#73562f';a.font='17px sans-serif';a.fillText('Ilustração didática',375,440);
+ return slide
+}
+function ivanLesson(){
+ if(ivan.step!=='lesson')return;
+ ivanProjected=projectIvan();const slide=kochSlides[ivan.slide];ivanPose=slide.pose;
+ show('ivanLesson',19,'<button id="magnify" onclick="enlargeIvan()">＋ Ampliar imagem</button><div class="talk" id="speech"><span class="label">◆ Prof. Ivan</span><span id="line"></span><span class="next">▼</span></div>','Aula 02 · '+(ivan.slide+1)+'/'+kochSlides.length+' · Toque na fala para avançar.');
+ const el=$('#line'),msg=slide.line;let start=performance.now();function typeLine(){if(mode!=='ivanLesson'||el!==$('#line'))return;el.textContent=msg.slice(0,Math.floor((performance.now()-start)/14));if(el.textContent!==msg)requestAnimationFrame(typeLine)}typeLine();
+ advance=()=>{dialogClick();if(el.textContent!==msg){el.textContent=msg;start=-1e6;return}if(ivan.slide+1<kochSlides.length){ivan.slide++;ivanLesson()}else finishIvan()};$('#speech').onclick=advance;autoSave()
+}
+function enlargeIvan(){
+ if(mode!=='ivanLesson')return;mode='ivanZoom';const s=kochSlides[ivan.slide],d=document.createElement('section');d.id='viewer';d.className='ivan-viewer';d.innerHTML='<img class="koch-full" src="'+s.img+'" alt="'+s.title+'"><div><small>ILUSTRAÇÃO DIDÁTICA</small><h2>'+s.title+'</h2><button onclick="closeIvanPhoto()">Voltar à aula</button></div>';ui.appendChild(d);dialogClick()
+}
+function closeIvanPhoto(){if(mode!=='ivanZoom')return;$('#viewer').remove();mode='ivanLesson';dialogClick()}
+function finishIvan(){
+ if(ivan.step!=='lesson')return;ivanPose=3;
+ talk(19,'Prof. Ivan',['Muito bem, pessoal! A atividade de casa está registrada no caderno de anotações.','Vocês vão investigar a antracnose da goiaba aplicando os postulados de Koch. Não esqueçam da testemunha e da confirmação do isolado. Até a próxima aula!'],()=>{ivan.step='done';ivan.homework=true;missionStage=12;ivanProjected=null;map();autoSave();box('<h2>Nova missão · Postulados de Koch</h2><p>Realizar um teste de patogenicidade com <i>Colletotrichum</i> em goiaba.</p><p>Consulte as etapas e a nota da prova no caderno.</p><button onclick="dismiss()">Continuar ▶</button>','inventory');victory()})
+}
+function drawIvan(){
+ g.drawImage(imgs[2],0,0,1536,1024);
+ // The screen is the same one used in Lilian’s classroom; teacher is drawn separately.
+ if(ivanProjected)g.drawImage(ivanProjected,370,88,911,467);
+ else {g.fillStyle='#fff2d0';g.fillRect(370,88,911,467);g.fillStyle='#234b36';g.font='bold 54px sans-serif';g.textAlign='center';g.fillText('FITOPATOLOGIA',825,257);g.font='bold 43px sans-serif';g.fillText('Postulados de Koch',825,327);g.font='27px sans-serif';g.fillText('Aula 02 · Professor Ivan',825,387);g.textAlign='left'}
+ const crops=[[15,0,350,1086],[373,0,401,1086],[774,0,287,1086],[1090,0,355,1086]],p=crops[ivanPose]||crops[0],h=482,w=p[2]*h/p[3];
+ g.fillStyle='#19171255';g.beginPath();g.ellipse(260,615,60,10,0,Math.PI*2);g.fill();g.imageSmoothingEnabled=false;g.drawImage(ivanArt,...p,260-w/2,620-h,w,h);g.imageSmoothingEnabled=true;
+ g.fillStyle='#04291f';g.fillRect(0,748,1536,276)
+}
+function ivanNotes(){const seen=ivan.step==='done'?kochSlides.length:ivan.step==='lesson'?ivan.slide+1:0;box('<h2>Aula 2 — Postulados de Koch</h2>'+(ivan.score!==null?'<p>Nota da provinha: <b>'+ivan.score+'/10</b> · Prestígio: '+(ivan.delta>=0?'+':'')+examFmt(ivan.delta)+'</p>':'')+'<div class="sheet"><ul>'+kochSlides.slice(0,seen).map(s=>'<li><b>'+s.title+':</b> '+s.lead+'</li>').join('')+'</ul></div>'+(ivan.homework?'<p><b>Lição de casa:</b> realizar os postulados de Koch para a antracnose da goiaba. Comparar frutos inoculados e testemunhas; confirmar o reisolado.</p>':'')+'<p><small>Referências: <a href="https://doi.org/10.1080/03235408.2013.850198" target="_blank" rel="noopener">Anuar et al. (2014)</a>; <a href="https://www.scielo.br/scielo.php?pid=S0100-29452013000200039&amp;script=sci_arttext" target="_blank" rel="noopener">Histopatologia da antracnose em goiaba (2013)</a>. Imagens ilustrativas, não são dados experimentais.</small></p><button onclick="book()">Voltar</button>','notebook')}
 
 // Load only the first chapter at startup, without forcing all images to decode at once.
 const campusAssets=[...walkAtlases.map(a=>a.image),...imgs,...lessonArt,parkingBG,officeBG,npcSheet,chadPortrait,gardenBG];
